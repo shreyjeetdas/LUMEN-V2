@@ -1,0 +1,311 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "median_s": 1.694,
+  "passed": 10,
+  "references": 16,
+  "valid": 16,
+  "results": [
+    {
+      "id": 1,
+      "question": "What is RAG?",
+      "expected": [
+        "retrieval",
+        "augmented",
+        "generation",
+        "passages|evidence|document"
+      ],
+      "lines": [
+        2
+      ],
+      "seconds": 1.546,
+      "status": "answered",
+      "passed": true,
+      "answer": "RAG, or Retrieval‑Augmented Generation, is a system that first pulls relevant text passages from an external collection and then feeds those passages to a language model which generates the final answer, often citing the sources. [S1]\n\nThe RAG architecture consists of two main components: a retriever that searches a document index (e.g., a railway handbook) for pertinent passages, and a generator that reads the question together with those passages and produces a response. [S2]",
+      "source_lines": {
+        "S1": [
+          1,
+          2
+        ],
+        "S2": [
+          3,
+          4
+        ]
+      },
+      "words": 72,
+      "missing": [],
+      "references": 2,
+      "valid": 2,
+      "calls": 1,
+      "warning": null
+    },
+    {
+      "id": 2,
+      "question": "Explain the methodology of this paper.",
+      "expected": [
+        "100",
+        "review",
+        "five|5"
+      ],
+      "lines": [
+        6
+      ],
+      "seconds": 1.46,
+      "status": "answered",
+      "passed": true,
+      "answer": "The study evaluated 100 questions using a fixed railway handbook; two reviewers independently checked each answer against the handbook and resolved any disagreements through discussion. For each question, the same generator was run with five retrieved passages per approach, comparing BM25 keyword search, dense vector semantic search, and a hybrid that combines both rankings. [S1]",
+      "source_lines": {
+        "S1": [
+          5,
+          6
+        ]
+      },
+      "words": 54,
+      "missing": [],
+      "references": 1,
+      "valid": 1,
+      "calls": 1,
+      "warning": null
+    },
+    {
+      "id": 3,
+      "question": "Summarise this paper in 200 words.",
+      "expected": [
+        "100",
+        "68",
+        "74",
+        "82",
+        "english|language|domain"
+      ],
+      "lines": [
+        2,
+        6,
+        10,
+        12
+      ],
+      "seconds": 3.48,
+      "status": "answered",
+      "passed": true,
+      "answer": "The study evaluates Retrieval‑Augmented Generation (RAG) for answering railway handbook questions, asking whether combining keyword and semantic search improves accuracy compared with either method alone. [S1]\n\nRAG consists of a retriever that fetches passages from the handbook and a generator that reads the question plus those passages to produce an answer with source citations; the index can be updated without retraining the generator. [S2]\n\nThe experiment used 100 fixed questions, with two reviewers checking each answer against the handbook and resolving disagreements; each approach supplied five passages per question, using BM25 for exact term matching, dense vector search for semantic similarity, and a hybrid that merges both rankings. [S3]\n\nThe dense retriever scores passages by cosine similarity, while the hybrid combines rankings via reciprocal rank fusion, adding 1 / (60 + rank) for each list, giving higher‑ranked passages more weight without mixing raw scores. [S4]\n\nResults show BM25 yielded 68 correct answers, dense vector search 74, and the hybrid method 82, making the hybrid the best performer; keyword search excelled at exact station codes, whereas semantic search captured paraphrased requests. [S5]\n\nLimitations include the small 100‑question sample, focus on a single English railway handbook, and lack of latency measurement or analysis of citation completeness, so findings may not generalize to other languages or domains. [S6]",
+      "source_lines": {
+        "S1": [
+          1,
+          2
+        ],
+        "S2": [
+          3,
+          4
+        ],
+        "S3": [
+          5,
+          6
+        ],
+        "S4": [
+          7,
+          8
+        ],
+        "S5": [
+          9,
+          10
+        ],
+        "S6": [
+          11,
+          12
+        ]
+      },
+      "words": 209,
+      "missing": [],
+      "references": 6,
+      "valid": 6,
+      "calls": 2,
+      "warning": null
+    },
+    {
+      "id": 4,
+      "question": "Explain the mathematical concepts in this paper.",
+      "expected": [
+        "cosine",
+        "dot product",
+        "60",
+        "rank"
+      ],
+      "lines": [
+        8
+      ],
+      "seconds": 1.353,
+      "status": "answered",
+      "passed": true,
+      "answer": "The paper uses cosine similarity, which is computed as the dot product of two vectors divided by the product of their magnitudes, to measure how closely a retrieved passage aligns with the query in dense vector space; a higher cosine score means the vectors point in more similar directions. It also applies Reciprocal Rank Fusion, adding a term `1/(60+rank)` for each occurrence of a passage in a ranked list, so items appearing earlier (lower rank) contribute more to the combined score, allowing keyword and semantic rankings to be merged without directly comparing their raw scores. [S1]",
+      "source_lines": {
+        "S1": [
+          7,
+          8
+        ]
+      },
+      "words": 95,
+      "missing": [],
+      "references": 1,
+      "valid": 1,
+      "calls": 1,
+      "warning": null
+    },
+    {
+      "id": 5,
+      "question": "What are the experimental results?",
+      "expected": [
+        "68",
+        "74",
+        "82",
+        "hybrid"
+      ],
+      "lines": [
+        10
+      ],
+      "seconds": 1.692,
+      "status": "answered",
+      "passed": true,
+      "answer": "The experiment on 100 questions showed that BM25 keyword search gave 68 correct answers, dense vector search gave 74 correct answers, and the hybrid retrieval method achieved the highest performance with 82 correct answers. [S1]",
+      "source_lines": {
+        "S1": [
+          9,
+          10
+        ]
+      },
+      "words": 34,
+      "missing": [],
+      "references": 1,
+      "valid": 1,
+      "calls": 1,
+      "warning": null
+    },
+    {
+      "id": 6,
+      "question": "What are the limitations?",
+      "expected": [
+        "english|language",
+        "handbook|domain",
+        "latency|citation"
+      ],
+      "lines": [
+        12
+      ],
+      "seconds": 1.696,
+      "status": "answered",
+      "passed": true,
+      "answer": "The study’s limitations are that it only uses a sample of 100 questions from a single English railway handbook, so its findings may not generalize to other languages or domains, and it does not assess response latency or how often a generated citation fully supports the answer. [S1]",
+      "source_lines": {
+        "S1": [
+          11,
+          12
+        ]
+      },
+      "words": 47,
+      "missing": [],
+      "references": 1,
+      "valid": 1,
+      "calls": 1,
+      "warning": null
+    },
+    {
+      "id": 7,
+      "question": "Compare two approaches discussed in the paper.",
+      "expected": [
+        "bm25|keyword",
+        "dense|vector|semantic|hybrid"
+      ],
+      "lines": [
+        6
+      ],
+      "seconds": 8.445,
+      "status": "answered",
+      "passed": true,
+      "answer": "BM25 keyword search retrieves passages by matching exact terms such as station codes, while dense vector search ranks passages by semantic similarity, allowing it to find paraphrased requests. [S1]\n\nIn the 100‑question test, BM25 yielded 68 correct answers and dense vector retrieval yielded 74 correct answers, showing the semantic approach outperformed the exact‑match method. [S5]",
+      "source_lines": {
+        "S1": [
+          5,
+          6
+        ],
+        "S5": [
+          9,
+          10
+        ]
+      },
+      "words": 53,
+      "missing": [],
+      "references": 2,
+      "valid": 2,
+      "calls": 2,
+      "warning": null
+    },
+    {
+      "id": 8,
+      "question": "Explain the architecture in simple language.",
+      "expected": [
+        "retriev|look",
+        "generat|writ",
+        "passage|section|evidence"
+      ],
+      "lines": [
+        4
+      ],
+      "seconds": 8.426,
+      "status": "answered",
+      "passed": true,
+      "answer": "The RAG architecture consists of two main parts: a retriever that searches the railway handbook for relevant passages, and a generator that reads the question together with those passages and writes an answer, including citations. Updating the handbook’s index changes what the retriever can find without needing to retrain the generator. [S1]",
+      "source_lines": {
+        "S1": [
+          3,
+          4
+        ]
+      },
+      "words": 51,
+      "missing": [],
+      "references": 1,
+      "valid": 1,
+      "calls": 2,
+      "warning": null
+    },
+    {
+      "id": 9,
+      "question": "Cite the source of your answer.",
+      "expected": [
+        "Handbook.md"
+      ],
+      "lines": [
+        4
+      ],
+      "seconds": 0.008,
+      "status": "answered",
+      "passed": true,
+      "answer": "- Handbook.md · line 3 [S1]",
+      "source_lines": {
+        "S1": [
+          3,
+          4
+        ]
+      },
+      "words": 5,
+      "missing": [],
+      "references": 1,
+      "valid": 1,
+      "calls": 0,
+      "warning": null
+    },
+    {
+      "id": 10,
+      "question": "According to this paper, what is the grant identification number?",
+      "expected": [],
+      "lines": [],
+      "seconds": 8.88,
+      "status": "insufficient",
+      "passed": true,
+      "answer": "I couldn't find enough evidence in the selected documents to answer this question.",
+      "source_lines": {},
+      "words": 13,
+      "missing": [],
+      "references": 0,
+      "valid": 0,
+      "calls": 2,
+      "warning": null
+    }
+  ]
+}

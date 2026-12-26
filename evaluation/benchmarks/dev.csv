@@ -1,0 +1,33 @@
+id,mode,question,ms,failure,Hit@1,Hit@5,MRR,MRR@5,NDCG@5,Precision@5,Recall@5
+1,bm25,What does HTTP 429 mean?,3.74,,1,1,1.0,1.0,1.0,0.2,1.0
+2,bm25,Why are samples kept cold?,1.15,Incomplete retrieval,0,0,0,0,0.0,0.0,0.0
+3,bm25,Give the OR-492 pressure and the cargo ferry fuel consumption.,1.09,,1,1,1.0,1.0,,0.4,1.0
+4,bm25,How many varieties does the seed vault store?,1.09,,1,1,1.0,1.0,1.0,0.2,1.0
+5,bm25,Compare Delta pump cooldown instructions by year.,1.1,,1,1,1.0,1.0,,0.4,1.0
+6,bm25,Who painted the courthouse?,1.1,,,,,,,,
+7,bm25,What is the Cliff departure?,1.26,,1,1,1.0,1.0,1.0,0.2,1.0
+8,bm25,What color is the lighthouse lens?,1.09,,1,1,1.0,1.0,1.0,0.2,1.0
+1,vector,What does HTTP 429 mean?,11.45,,1,1,1.0,1.0,1.0,0.2,1.0
+2,vector,Why are samples kept cold?,9.12,,1,1,1.0,1.0,1.0,0.2,1.0
+3,vector,Give the OR-492 pressure and the cargo ferry fuel consumption.,9.44,,1,1,1.0,1.0,,0.4,1.0
+4,vector,How many varieties does the seed vault store?,9.79,,1,1,1.0,1.0,1.0,0.2,1.0
+5,vector,Compare Delta pump cooldown instructions by year.,8.63,,1,1,1.0,1.0,,0.4,1.0
+6,vector,Who painted the courthouse?,9.98,,,,,,,,
+7,vector,What is the Cliff departure?,8.43,,1,1,1.0,1.0,1.0,0.2,1.0
+8,vector,What color is the lighthouse lens?,10.1,,1,1,1.0,1.0,1.0,0.2,1.0
+1,hybrid,What does HTTP 429 mean?,18.24,,1,1,1.0,1.0,1.0,0.2,1.0
+2,hybrid,Why are samples kept cold?,9.17,,1,1,1.0,1.0,1.0,0.2,1.0
+3,hybrid,Give the OR-492 pressure and the cargo ferry fuel consumption.,9.31,,1,1,1.0,1.0,,0.4,1.0
+4,hybrid,How many varieties does the seed vault store?,10.23,,1,1,1.0,1.0,1.0,0.2,1.0
+5,hybrid,Compare Delta pump cooldown instructions by year.,9.77,,1,1,1.0,1.0,,0.4,1.0
+6,hybrid,Who painted the courthouse?,11.22,,,,,,,,
+7,hybrid,What is the Cliff departure?,17.11,,1,1,1.0,1.0,1.0,0.2,1.0
+8,hybrid,What color is the lighthouse lens?,9.71,,1,1,1.0,1.0,1.0,0.2,1.0
+1,rerank,What does HTTP 429 mean?,91.33,,1,1,1.0,1.0,1.0,0.2,1.0
+2,rerank,Why are samples kept cold?,48.33,,1,1,1.0,1.0,1.0,0.2,1.0
+3,rerank,Give the OR-492 pressure and the cargo ferry fuel consumption.,59.1,,1,1,1.0,1.0,,0.4,1.0
+4,rerank,How many varieties does the seed vault store?,48.23,,1,1,1.0,1.0,1.0,0.2,1.0
+5,rerank,Compare Delta pump cooldown instructions by year.,50.58,,1,1,1.0,1.0,,0.4,1.0
+6,rerank,Who painted the courthouse?,45.28,,,,,,,,
+7,rerank,What is the Cliff departure?,54.99,,1,1,1.0,1.0,1.0,0.2,1.0
+8,rerank,What color is the lighthouse lens?,47.54,,1,1,1.0,1.0,1.0,0.2,1.0

@@ -1,0 +1,33 @@
+name: LUMEN checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: astral-sh/setup-uv@v6
+      - run: make setup
+      - run: make models
+      - name: Python lint, backend tests and frontend type check
+        run: make test
+      - name: Production frontend
+        run: make build
+      - name: Retrieval and regression check
+        env:
+          REGRESSION_THRESHOLD: '0.05'
+        working-directory: backend
+        run: |
+          .venv/bin/python -m app.evaluate --check --snapshot
+          SPLIT=heldout .venv/bin/python -m app.evaluate --snapshot
+      - uses: actions/upload-artifact@v4
+        with:
+          name: measured-retrieval
+          path: |
+            evaluation/benchmarks/dev.*
+            evaluation/benchmarks/heldout.*

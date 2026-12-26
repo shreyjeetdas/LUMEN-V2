@@ -1,0 +1,16 @@
+.venv/
+.cache/
+.python/
+.env*
+!.env.example
+node_modules/
+dist/
+data/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+evaluation/results/
+evaluation/reports/
+*.log
+backend/.env

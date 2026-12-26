@@ -1,0 +1,10 @@
+{"id": 1, "question": "What is RAG?", "expected": ["retrieval", "augmented", "generation", "passages|evidence|document"], "lines": [2]}
+{"id": 2, "question": "Explain the methodology of this paper.", "expected": ["100", "review", "five|5"], "lines": [6]}
+{"id": 3, "question": "Summarise this paper in 200 words.", "expected": ["100", "68", "74", "82", "english|language|domain"], "lines": [2, 6, 10, 12]}
+{"id": 4, "question": "Explain the mathematical concepts in this paper.", "expected": ["cosine", "dot product", "60", "rank"], "lines": [8]}
+{"id": 5, "question": "What are the experimental results?", "expected": ["68", "74", "82", "hybrid"], "lines": [10]}
+{"id": 6, "question": "What are the limitations?", "expected": ["english|language", "handbook|domain", "latency|citation"], "lines": [12]}
+{"id": 7, "question": "Compare two approaches discussed in the paper.", "expected": ["bm25|keyword", "dense|vector|semantic|hybrid"], "lines": [6]}
+{"id": 8, "question": "Explain the architecture in simple language.", "expected": ["retriev|look", "generat|writ", "passage|section|evidence"], "lines": [4]}
+{"id": 9, "question": "Cite the source of your answer.", "expected": ["Handbook.md"], "lines": [4]}
+{"id": 10, "question": "According to this paper, what is the grant identification number?", "expected": [], "lines": []}

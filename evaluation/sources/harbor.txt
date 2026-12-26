@@ -1,0 +1,1 @@
+Harbor radio channel 16 is reserved for distress calls.

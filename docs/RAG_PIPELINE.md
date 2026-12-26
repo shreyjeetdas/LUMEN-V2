@@ -1,0 +1,9 @@
+# Following one question
+
+1. Ingestion stores bytes under a random name. SHA-256 detects exact copies. Parsing runs in one worker. PDF page offsets are relative to cleaned page text, DOCX headings and tables are linearized, and text line numbers start at one.
+2. The splitter respects headings and pages, then favors sentences and newlines near the token budget. Each chunk stores its original cleaned slice, offsets, token count, section, version and lexical terms. Long tables and code can span chunks.
+3. On a question, selected documents intersect the union of selected collections. Empty selectors mean all eligible documents. Follow-up markers trigger a bounded prefix of recent questions with exactly the same version scope. This heuristic can miss implicit references.
+4. [Document summaries](INFERENCE.md) use ordered active chunks and can combine cited section notes. Ordinary search builds the eligible corpus, obtains lexical and/or dense ranks, fuses hybrid results and optionally reranks. Identical text appears once. See [BM25](BM25.md), [vectors](EMBEDDINGS.md), [fusion](RRF.md) and [reranking](RERANKING.md).
+5. For document modes, context preparation removes near duplicates and budgets full passages. It assigns server-side IDs. General AI skips retrieval.
+6. The generator sends structured claims to the validator. Paraphrases use source, terminology and numeric checks. Quoted words are checked against normalized source text. Supported claims can survive a failed retry. Strict mode abstains when nothing checks out. Conversational mode can explain educational topics separately as general knowledge.
+7. The server rechecks active IDs before committing. Chat renders Markdown and expandable evidence. [Answer policies and diagnostic details](ANSWER_QUALITY.md) cover the model configuration, limitations and original failure.

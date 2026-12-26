@@ -1,0 +1,530 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+:root {
+  color-scheme: dark;
+  --bg: #0e1115;
+  --panel: #15191e;
+  --btn: #1c2229;
+  --border: #293037;
+  --ink: #edf2f5;
+  --sub: #99a6b3;
+  --mint: #65dbca;
+  --wash: #18302f;
+}
+.light {
+  color-scheme: light;
+  --bg: #f6f8fa;
+  --panel: white;
+  --btn: #edf1f5;
+  --border: #dce2e8;
+  --ink: #17202d;
+  --sub: #596874;
+  --mint: #10736a;
+  --wash: #dcf5f0;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    14px/1.55 Inter,
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+}
+aside {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: 232px;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+  padding: 24px 14px;
+}
+main {
+  margin-left: 232px;
+}
+.brand,
+button,
+header,
+.line,
+footer,
+.row,
+form,
+.pill,
+label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand {
+  font-weight: 750;
+  letter-spacing: 0.17em;
+  font-size: 20px;
+  padding: 1px 12px 22px;
+}
+small {
+  display: block;
+  color: var(--sub);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+aside > small,
+.hero small {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  margin: 26px 12px 12px;
+}
+button,
+input:not([type="checkbox"]),
+select,
+summary {
+  padding: 9px 13px;
+  border-radius: 8px;
+  background: var(--btn);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  min-width: 0;
+  max-width: 100%;
+}
+button,
+summary {
+  cursor: pointer;
+  font-weight: 550;
+  transition:
+    background 0.16s,
+    border-color 0.16s;
+  overflow-wrap: anywhere;
+}
+button:hover,
+summary:hover {
+  border-color: var(--mint);
+  color: var(--mint);
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+button svg,
+header svg,
+.row svg,
+footer svg,
+.line svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  stroke-width: 1.8;
+}
+.nav,
+.plain,
+.link {
+  background: none;
+  border-color: transparent;
+  justify-content: flex-start;
+  text-align: left;
+}
+.nav {
+  color: var(--sub);
+  gap: 12px;
+  margin: 2px 0;
+  font-size: 14px;
+  padding: 11px;
+}
+.nav:hover,
+.active {
+  background: var(--wash);
+  color: var(--mint);
+  border-color: transparent;
+}
+footer {
+  margin-top: auto;
+  font-size: 13px;
+  border-top: 1px solid var(--border);
+  padding: 20px 10px 0;
+}
+footer svg,
+.link,
+.stats svg,
+.hero small,
+.row > svg {
+  color: var(--mint);
+}
+header {
+  height: 64px;
+  padding: 0 4%;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border);
+}
+header span,
+header svg,
+p,
+.stats,
+.empty {
+  color: var(--sub);
+}
+.pill {
+  font-size: 12px;
+  gap: 8px;
+}
+i {
+  display: block;
+  background: gray;
+  height: 7px;
+  width: 7px;
+  border-radius: 100%;
+}
+i.on {
+  background: var(--mint);
+  box-shadow: 0 0 0 4px #38cfac14;
+}
+.wrap {
+  max-width: 1440px;
+  margin: auto;
+  padding: 32px 4% 60px;
+}
+h1,
+h2,
+h3,
+strong {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+h1 {
+  font-size: 27px;
+}
+h2 {
+  font-size: clamp(23px, 2.2vw, 32px);
+}
+h3 {
+  font-size: 17px;
+}
+.heading,
+.line,
+section > .row:first-child {
+  justify-content: space-between;
+}
+.row {
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.heading {
+  margin: 0 0 24px;
+}
+article,
+section,
+.hero,
+.drop,
+form {
+  display: block;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: 13px;
+  padding: 22px;
+  min-width: 0;
+  margin: 18px 0;
+  overflow-wrap: anywhere;
+}
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 32px;
+  background: linear-gradient(105deg, var(--panel) 35%, var(--wash));
+  border-color: #43877f50;
+}
+.hero > div {
+  position: relative;
+}
+.waves {
+  position: absolute;
+  right: -1%;
+  height: 100%;
+  width: 52%;
+  top: 0;
+  color: var(--mint);
+  mask-image: linear-gradient(90deg, transparent, #000);
+}
+.hero small {
+  margin: 0 0 8px;
+}
+.hero p {
+  margin: 4px 0 24px;
+}
+.hero .row,
+section .row:first-child {
+  margin: 0;
+}
+.primary {
+  background: #65dbca;
+  color: #092420;
+  border-color: transparent;
+}
+.primary:hover {
+  background: #90eade;
+  color: #092420;
+}
+.stats,
+.grid2,
+.workspace {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 20px 0;
+}
+.stats article,
+.grid2 > section,
+.workspace > section {
+  margin: 0;
+}
+.stats .row {
+  margin: 0 0 10px;
+  font-size: 13px;
+}
+.stats b {
+  font-weight: 550;
+  display: block;
+  color: var(--ink);
+  font-size: 27px;
+}
+.grid2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.empty,
+.drop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 176px;
+  flex-direction: column;
+  font-size: 13px;
+  gap: 5px;
+}
+.empty svg,
+.drop svg {
+  width: 30px;
+  height: 30px;
+  color: var(--mint);
+  margin-bottom: 10px;
+}
+.drop {
+  border-style: dashed;
+  width: 100%;
+}
+.line {
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.line button,
+.link {
+  padding: 6px;
+}
+.line .grow {
+  width: 90px;
+}
+.workspace {
+  grid-template-columns: 235px 1fr;
+}
+.workspace section {
+  padding: 12px;
+}
+.workspace section .primary {
+  width: 100%;
+  margin-bottom: 14px;
+}
+form {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+}
+form input {
+  flex: 1;
+}
+pre {
+  font:
+    13px/1.7 ui-monospace,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 12px 0;
+}
+p,
+.prose,
+details > pre,
+label {
+  margin: 14px 0;
+}
+.prose p {
+  color: var(--ink);
+}
+.prose pre {
+  background: var(--bg);
+  padding: 14px;
+  overflow: auto;
+}
+.prose ul,
+.prose ol {
+  list-style: revert;
+  padding-left: 20px;
+}
+mark {
+  background: var(--wash);
+  color: var(--mint);
+}
+.shade {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  background: #0007;
+}
+.drawer {
+  background: var(--bg);
+  width: min(550px, 95%);
+  margin-left: auto;
+  padding: 28px;
+  overflow: auto;
+  height: 100%;
+}
+.drawer > button {
+  margin-left: auto;
+}
+.error {
+  color: #ef897d;
+}
+.loading {
+  color: var(--mint);
+}
+details {
+  position: relative;
+  margin: 10px 0;
+}
+details section {
+  position: absolute;
+  z-index: 2;
+  min-width: 240px;
+  max-height: 320px;
+  overflow: auto;
+  box-shadow: 0 8px 30px #0004;
+  margin: 4px 0;
+}
+label {
+  justify-content: space-between;
+  overflow-wrap: anywhere;
+}
+label input[type="number"] {
+  width: 95px;
+}
+@media (max-width: 1100px) {
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .waves {
+    width: 36%;
+  }
+  .workspace,
+  .grid2 {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  aside {
+    position: static;
+    flex-direction: row;
+    width: auto;
+    overflow: auto;
+    padding: 6px;
+  }
+  .brand {
+    padding: 6px;
+  }
+  .nav {
+    white-space: nowrap;
+  }
+  main {
+    margin: 0;
+  }
+  footer,
+  aside small,
+  .waves {
+    display: none;
+  }
+  .hero,
+  section,
+  article {
+    padding: 16px;
+  }
+  .stats {
+    gap: 8px;
+  }
+}
+.answer .prose {
+  font:
+    15px/1.75 system-ui,
+    sans-serif;
+  overflow-x: auto;
+}
+.prose h1,
+.prose h2,
+.prose h3 {
+  font-weight: 650;
+  margin: 1.1em 0 0.4em;
+  line-height: 1.35;
+}
+.prose h1 {
+  font-size: 1.45em;
+}
+.prose h2 {
+  font-size: 1.25em;
+}
+.prose h3 {
+  font-size: 1.12em;
+}
+.prose table {
+  border-collapse: collapse;
+  margin: 1em 0;
+}
+.prose td,
+.prose th {
+  padding: 7px 12px;
+  border: 1px solid var(--border);
+  text-align: left;
+}
+.prose th {
+  background: var(--btn);
+}
+.prose pre {
+  white-space: pre;
+  overflow: auto;
+}
+.prose :not(pre) > code {
+  background: var(--btn);
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+.answer .badge {
+  display: inline-flex;
+  vertical-align: middle;
+  padding: 0 6px;
+  margin: 0 2px;
+  font-size: 11px;
+  background: var(--wash);
+  color: var(--mint);
+}
+.answer .notice {
+  border-left: 2px solid var(--mint);
+  padding-left: 10px;
+}
+.diagnostics summary {
+  background: none;
+  border: none;
+  color: var(--sub);
+  padding: 0;
+}
+.diagnostics pre {
+  max-height: 260px;
+  overflow: auto;
+}

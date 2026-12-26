@@ -1,0 +1,11 @@
+# Engineering decisions
+- Use uv and npm lockfiles to keep installation local and repeatable.
+- Serialize CPU inference and load models on demand to avoid parallel copies.
+- Publish a version in SQLite only after vector writes succeed. Filter by active IDs and reconcile orphan vectors on restart.
+- Keep cloud consent per request. Preserve retrieval when generation is offline.
+- BM25Plus with zero delta gives positive IDF on small selected corpora. Stored terms simplify consistency after deletes.
+- Deterministic chunk IDs derive from file hash, version, index signature and position. Rank-based fusion avoids assuming comparable dense and lexical scales.
+- Live Ollama testing succeeded with CPU JSON mode after the first schema-mode request failed. Pydantic checks structured data before display.
+- A constrained byte budget leaves room for generation without relying on a remote tokenizer. The UI reports omitted passages.
+- Retrieval-only benchmarks keep CI independent of local generator availability. Missing measures stay null.
+- The frontend uses a local Node 22 fallback for dependency compatibility. The model weights, Python interpreter and all caches stay outside version control.

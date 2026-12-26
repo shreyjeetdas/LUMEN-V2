@@ -1,0 +1,80 @@
+{
+  "rubric": "Each cited prose paragraph must be supported by the cited evidence for the answer. A single unsupported factual detail fails the paragraph. Exclude the source listing and abstention.",
+  "paper_sha256": "c49c71c29cf1e6341f164e3335a93698b63b27c0f60fc218d332bc0ebe508b98",
+  "judgments": [
+    {
+      "id": 1,
+      "answer_sha256": "c4da4b66981d1effa2d542012c5b7aaabd7a9343f61a0c4c02cd64472164d0fd",
+      "supported": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": 2,
+      "answer_sha256": "88bcb3bdd9418b355e4dabe06b71134b5344756f5e2e7261bf6b164237c487b9",
+      "supported": [
+        false
+      ],
+      "note": "The methodology states that two reviewers checked answers and resolved disagreements. It does not establish that the reviews were independent."
+    },
+    {
+      "id": 3,
+      "answer_sha256": "3c017498ba30830cb5c2e4a36eb87dbda80ae639df513ef2571aa0e16d29a308",
+      "supported": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": 4,
+      "answer_sha256": "c4495d90c039cf5ff83ce4bb4e29bc78bf17d3872641ac35c53010769c370919",
+      "supported": [
+        true
+      ]
+    },
+    {
+      "id": 5,
+      "answer_sha256": "3fab8147162219a1373f5c8fde0165307dcca317f03f751ae5fe3bfa490a2129",
+      "supported": [
+        true
+      ]
+    },
+    {
+      "id": 6,
+      "answer_sha256": "d2be56c08af6dc9bf22c3c9aa23c071266d6ff7595b3f979d1134961c159704f",
+      "supported": [
+        true
+      ]
+    },
+    {
+      "id": 7,
+      "answer_sha256": "3b5f08a4b3ab5b2e882a4519d12cfb5d09643a894f8fe3379cafb4e041256fcf",
+      "supported": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": 8,
+      "answer_sha256": "6e1fcad95927400e5818300bf3c59c6fc072a53d899b156b732f6d6bb4c595c8",
+      "supported": [
+        true
+      ]
+    },
+    {
+      "id": 9,
+      "answer_sha256": "6012014255830a87df08c3527af6e239030447564768b3c0f4b1ea7149433e36",
+      "supported": []
+    },
+    {
+      "id": 10,
+      "answer_sha256": "e5ff5daed15c4b3214813329780a0fd613a7daf0787722d96ff7804dc1d78a61",
+      "supported": []
+    }
+  ]
+}
