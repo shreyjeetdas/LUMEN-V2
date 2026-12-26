@@ -1,0 +1,21 @@
+id,mode,question,ms,failure,Context coverage,Hit@1,Hit@5,MRR,MRR@5,NDCG@5,Precision@5,Recall@5
+sbert-01,rerank,What network structures does Sentence-BERT use to derive sentence embeddings?,441.85,,1.0,1,1,1.0,1.0,1.0,0.2,1.0
+sbert-02,rerank,Which similarity measure compares SBERT sentence embeddings in the abstract?,385.87,Incomplete retrieval,0.0,0,0,0.07692307692307693,0,0.0,0.0,0.0
+sbert-03,rerank,What is shared between the two BERT networks in the SBERT classification architecture?,409.05,,1.0,1,1,1.0,1.0,1.0,0.2,1.0
+sbert-04,rerank,Which pooling strategy is the SBERT default?,401.65,,1.0,1,1,1.0,1.0,1.0,0.2,1.0
+sbert-05,rerank,What distance metric and margin does the SBERT triplet objective use in the experiments?,410.58,,1.0,1,1,1.0,1.0,1.0,0.2,1.0
+sbert-06,rerank,Compare SNLI and MultiNLI training set sizes in Sentence-BERT.,396.32,,1.0,1,1,1.0,1.0,,0.2,1.0
+sbert-07,rerank,How long did finding the most similar pair take with BERT versus SBERT?,410.61,,1.0,0,1,0.5,0.5,0.6309297535714575,0.2,1.0
+sbert-08,rerank,"Why is conventional BERT impractical for similarity search over 10,000 sentences?",414.93,,1.0,0,1,0.5,0.5,0.6309297535714575,0.2,1.0
+sbert-09,rerank,What default pooling and similarity measure are used for SBERT embeddings?,407.75,Incomplete retrieval,0.5,0,1,0.5,0.5,,0.2,0.5
+sbert-10,rerank,How much did the Sentence-BERT authors pay for their office rent?,373.48,,,,,,,,,
+dpr-01,rerank,What does DPR stand for in open-domain QA?,435.6,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0
+dpr-02,rerank,Which encoders does DPR use for questions and passages?,425.62,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0
+dpr-03,rerank,Which token representation and output dimension are used in DPR?,410.67,,1.0,0,1,0.5,0.5,0.6309297535714575,0.2,1.0
+dpr-04,rerank,How does DPR compute similarity between a question and a passage?,434.65,,1.0,1,1,1.0,1.0,1.0,0.2,1.0
+dpr-05,rerank,How does DPR choose BM25 negative examples?,412.69,Incomplete retrieval,0.0,0,0,0.09090909090909091,0,0.0,0.0,0.0
+dpr-06,rerank,How do random and gold negative passages differ in DPR training?,432.09,,0.0,0,1,0.2,0.2,,0.2,1.0
+dpr-07,rerank,What absolute top-20 passage retrieval accuracy improvement over Lucene BM25 does DPR report?,453.48,Citation validation failed,1.0,0,1,0.5,0.5,0.6309297535714575,0.2,1.0
+dpr-08,rerank,Why could lexical overlap favor sparse retrieval on SQuAD in the DPR study?,401.5,,1.0,0,1,0.5,0.5,0.6309297535714575,0.2,1.0
+dpr-09,rerank,What Wikipedia snapshot and indexing library does DPR use?,405.19,Incomplete retrieval,0.0,0,0,0.07142857142857142,0,,0.0,0.0
+dpr-10,rerank,Which exact electricity tariff per kilowatt hour did the DPR authors pay?,450.11,,,,,,,,,

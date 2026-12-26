@@ -6,13 +6,14 @@ from collections import OrderedDict
 
 from . import generate
 from .config import cfg
+from .intent import clean
 
 CACHE = OrderedDict()
 MAP = "Summarize the key evidence from these sections for a later synthesis. Preserve the important findings, quantities and caveats. Be concise."
 
 
 HEADING = re.compile(
-    r"(?im)^\s*(?:\d+(?:\.\d+)*[. ]+)?(abstract|introduction|background|related work|method(?:s|ology)?|approach|experiments?|experimental results|evaluation|results|discussion|limitations|conclusions?|references)\s*$"
+    r"(?im)^\s*(?:\d+(?:\.\d+)*[. ]+)?(abstract|introduction|background|related work|method(?:s|ology)?|approach|experiments?|experimental results|model architecture|architecture|evaluation|results|discussion|limitations|conclusions?|references|bibliography|works cited)\s*$"
 )
 
 
@@ -27,6 +28,95 @@ def sections(rows):
         elif detected:
             current[doc] = detected[1].title()
         yield dict(row, section=current.get(doc, ""))
+
+
+def short_summary(question):
+    words = re.search(r"\b(\d+)\s*[- ]?words?\b", question, re.I)
+    if words:
+        return int(words[1][:6]) <= 300
+    return not re.search(
+        r"\b(?:comprehensive(?:ly)?|detailed|exhaustive|in[ -]depth|every section|section[ -]by[ -]section|full)\b",
+        question,
+        re.I,
+    )
+
+
+def representative(rows, question, window, output, mode):
+    """Prefer section openings, then fill remaining space across the paper."""
+    system = generate.instructions(question, mode)
+
+    def fit(candidates):
+        return list(
+            generate.context(question, candidates, window, system, output)[1].values()
+        )
+
+    full = fit(rows)
+    if len(full) == len(rows):
+        return rows
+    candidates = []
+    headings = {}
+    documents = {}
+    seen = set()
+    previous = {}
+    for row in rows:
+        title = row["section"].lower().strip()
+        if title in ("references", "bibliography", "works cited"):
+            continue
+        body = clean(row["body"])
+        identity = (row["doc"], body)
+        if identity in seen:
+            continue
+        # Avoid paying twice for a short tail that mostly repeats its neighbour.
+        page = (row["doc"], row["page"])
+        if "start" in row and "end" in row:
+            overlap = previous.get(page, 0) - row["start"]
+            if overlap > 0.75 * (row["end"] - row["start"]):
+                continue
+            previous[page] = row["end"]
+        seen.add(identity)
+        if len(body) < 70 and len(row["body"].split()) < 10:
+            continue
+        documents.setdefault(row["doc"], len(candidates))
+        for priority, pattern in enumerate(
+            (
+                "abstract",
+                "conclusion",
+                "method|approach|architecture",
+                "result|evaluation",
+                "limitation|discussion",
+                "experiment",
+                "introduction",
+            )
+        ):
+            if re.search(pattern, title):
+                headings.setdefault((priority, row["doc"]), len(candidates))
+                break
+        candidates.append(row)
+    if not candidates:
+        return [
+            r
+            for r in full
+            if r["section"].lower().strip()
+            not in ("references", "bibliography", "works cited")
+        ]
+    indices = list(
+        dict.fromkeys(
+            [
+                *documents.values(),
+                *(headings[k] for k in sorted(headings)),
+                len(candidates) - 1,
+            ]
+        )
+    )
+    # Uniformly spaced alternatives avoid spending the remaining budget on page one.
+    n = len(candidates)
+    i = 2
+    while i < 2 * n:
+        indices.extend(round(j * (n - 1) / i) for j in range(1, i, 2))
+        i *= 2
+    selected = fit([candidates[i] for i in dict.fromkeys(indices)])
+    chosen = {r["id"] for r in selected}
+    return [r for r in rows if r["id"] in chosen]
 
 
 def batches(rows, question, window, output, mode):
@@ -121,7 +211,9 @@ async def summarize(
     if key in CACHE:
         CACHE.move_to_end(key)
         generate.metrics(diagnostics, times)
-        return CACHE[key]
+        result, coverage = CACHE[key]
+        diagnostics.update(coverage, planned_requests=0, planned_tokens=0)
+        return result
     window, output = generate.limits(question, provider)
     rows = list(sections(hits))
     saved = []
@@ -163,10 +255,22 @@ async def summarize(
     try:
         async with asyncio.timeout(cfg.summary_timeout):
             cloud = provider == "groq"
+            short = short_summary(question)
+            if short:
+                rows = representative(rows, question, window, output, mode)
+                if not rows:
+                    return (
+                        "No complete passage fit the summary budget.",
+                        {},
+                        "unavailable",
+                        "Increase the summary input budget.",
+                        len(hits),
+                    )
+                incomplete = len(rows) < len(hits)
             for level in range(2 if cloud else 8):
                 groups = (
                     [rows]
-                    if cloud and level
+                    if (cloud and level) or (short and not level)
                     else batches(rows, question, window, output, mode)
                 )
                 if cloud and len(groups) > 4:
@@ -176,9 +280,29 @@ async def summarize(
                     ]
                     incomplete = True
                 if not level:
-                    diagnostics.update(
-                        selected_chunks=sum(map(len, groups)), total_chunks=len(rows)
+                    coverage = dict(
+                        selected_chunks=sum(map(len, groups)), total_chunks=len(hits)
                     )
+                    requests = len(groups) + int(len(groups) > 1)
+                    prompt = question if len(groups) == 1 else MAP
+                    system = generate.instructions(prompt, mode)
+                    planned = sum(
+                        generate.input_cost(
+                            system,
+                            generate.context(prompt, g, window, system, output)[0],
+                        )
+                        + output
+                        for g in groups
+                    )
+                    if len(groups) > 1:
+                        planned += window
+                    diagnostics.update(
+                        coverage, planned_requests=requests, planned_tokens=planned
+                    )
+                    if requests > 1:
+                        progress(
+                            f"Planning {requests} summary requests, approximately {planned} tokens including output budgets"
+                        )
                 if len(groups) == 1:
                     progress(
                         "Synthesizing summary" if level else "Summarizing document"
@@ -195,10 +319,31 @@ async def summarize(
                     if saved and result[2] not in ("answered", "partial"):
                         return partial(saved, result[3])
                     text, links, status, warning, omitted = result
+                    cacheable = (
+                        status == "answered"
+                        and not warning
+                        and (not incomplete or short)
+                        and not omitted
+                    )
+                    skipped = coverage["total_chunks"] - coverage["selected_chunks"]
+                    if skipped:
+                        omitted += skipped
+                        if status == "insufficient":
+                            return (
+                                "The sampled sections do not establish an answer.",
+                                {},
+                                "unavailable",
+                                "Document coverage was incomplete.",
+                                omitted,
+                            )
                     if (incomplete or omitted) and status in ("answered", "partial"):
                         status, warning = (
                             "partial",
-                            "Some sections could not be summarized."
+                            (
+                                f"Sampled sections across the document ({coverage['selected_chunks']} of {len(hits)} passages). Coverage is incomplete."
+                                if skipped
+                                else "Some sections could not be summarized."
+                            )
                             + (f" {warning}" if warning else ""),
                         )
                     result = (
@@ -208,8 +353,8 @@ async def summarize(
                         warning,
                         omitted,
                     )
-                    if status == "answered" and not warning:
-                        CACHE[key] = result
+                    if cacheable:
+                        CACHE[key] = result, coverage
                         if len(CACHE) > 16:
                             CACHE.popitem(last=False)
                     return result

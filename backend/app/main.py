@@ -22,7 +22,7 @@ from .config import ROOT, Tuning, cfg
 from .db import init, lock, one, query, timed, transaction, tuning, uid, update
 from .evaluate import Benchmark, benchmark, previous
 from .inference import direct_stream
-from .intent import classify
+from .intent import classify, reference_text
 from .retrieve import active, corpus, search, vectors
 
 logging.basicConfig(level=cfg.log_level, format="%(message)s")
@@ -366,17 +366,25 @@ def retrieve_chat(q, times, progress=None):
             re.I,
         ):
             previous = query(
-                "select id,status from messages where conversation=:c and scope=:s order by rowid desc limit 1",
+                "select id,status,details from messages where conversation=:c and scope=:s order by rowid desc limit 1",
                 c=q.conversation,
                 s=key,
             )
             links = {}
-            if previous and previous[0]["status"] in ("answered", "partial"):
+            preview = (
+                json.loads(previous[0]["details"] or "{}").get("excerpt")
+                if previous
+                else None
+            )
+            if previous and (
+                preview or previous[0]["status"] in ("answered", "partial")
+            ):
                 for citation in query(
                     "select source,data from citations where message=:m",
                     m=previous[0]["id"],
                 ):
-                    links[citation["source"]] = json.loads(citation["data"])
+                    if not preview or citation["source"] == preview["source"]:
+                        links[citation["source"]] = json.loads(citation["data"])
             return (
                 key,
                 question,
@@ -414,7 +422,7 @@ def retrieve_chat(q, times, progress=None):
             )
         if q.conversation and re.search(
             followup,
-            question,
+            reference_text(question),
             re.IGNORECASE,
         ):
             past = query(
@@ -760,6 +768,9 @@ async def run_chat(q, req, notify=None):
                 mode=None if q.answer_mode == "general" else q.mode,
                 answer_mode=q.answer_mode,
                 generation=diag,
+                excerpt=generate.excerpt(q.question, result[1])
+                if result[2] in ("excerpts", "unavailable") and not data.get("summary")
+                else None,
                 retrieval=data["diagnostics"],
                 warning=data["warning"],
                 timings=times,

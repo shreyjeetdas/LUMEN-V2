@@ -17,3 +17,7 @@ stop:
 	@touch data/stop
 browser:
 	$(PY) scripts/browser.py
+
+.PHONY: demo
+demo:
+	./scripts/demo.sh

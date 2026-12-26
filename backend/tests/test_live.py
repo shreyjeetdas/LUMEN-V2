@@ -191,3 +191,55 @@ def test_local_boundary(monkeypatch):
         r = c.patch("/api/v1/settings", json={"groq_api_key": "overridden"})
         assert r.status_code == 422
         assert cfg.groq_api_key.get_secret_value() == "test-only-credential"
+
+
+def test_offline_excerpt_and_source_followup(monkeypatch):
+    import httpx
+
+    from app import generate
+
+    with TestClient(app) as client:
+        doc = upload(
+            client,
+            "offline.txt",
+            b"The RX-341 controller supports a pressure of 53 kPa.",
+        )["doc"]
+        question = dict(
+            question="What pressure does RX-341 support?",
+            docs=[doc],
+            answer_mode="strict",
+            mode="bm25",
+        )
+
+        async def timeout(*args, **kwargs):
+            raise httpx.ReadTimeout("simulated")
+
+        monkeypatch.setattr(generate.httpx.AsyncClient, "post", timeout)
+        for provider in ("retrieval", "ollama"):
+            response = client.post(
+                "/api/v1/chat", json=dict(question, provider=provider)
+            ).json()
+            preview = response["details"]["excerpt"]
+            assert preview["text"] in response["sources"][preview["source"]]["body"]
+            assert "53 kPa" in preview["text"] and "53 kPa" not in response["answer"]
+            if provider == "ollama":
+                assert (
+                    response["status"] == "unavailable"
+                    and response["details"]["generation_warning"]
+                    == "Provider timed out"
+                )
+            else:
+                assert response["status"] == "excerpts"
+            follow = client.post(
+                "/api/v1/chat",
+                json=dict(
+                    question,
+                    question="Cite the source of your answer.",
+                    conversation=response["conversation"],
+                ),
+            ).json()
+            assert (
+                "offline.txt" in follow["answer"]
+                and follow["details"]["generation"]["model_calls"] == 0
+            )
+        client.delete("/api/v1/documents/" + doc)

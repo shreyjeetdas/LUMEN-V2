@@ -14,3 +14,16 @@ evaluation/results/
 evaluation/reports/
 *.log
 backend/.env
+
+# Local paper imports, database sidecars and model artifacts
+*.pdf
+*.sqlite*
+*.db
+*.db-wal
+*.db-shm
+*.safetensors
+*.onnx
+*.pt
+*.pth
+*.gguf
+*.bin

@@ -15,6 +15,27 @@ make models
 
 Open [the workspace](http://127.0.0.1:5173) and [the API explorer](http://127.0.0.1:8000/docs). Use Ctrl+C in the original terminal or `make stop` in another terminal. The script checks ports, starts one backend and Vite, probes readiness, lists available models and only terminates its own children. Run `make dev` for the same startup. After installation and model download, local retrieval works offline. The optional API explorer may load Swagger assets from a CDN.
 
+### Two-minute demo without a key
+
+After setup and model download, run `make demo` instead of `./start.sh`. This imports the ten bundled synthetic documents into a separate workspace under `.cache/demo/`. The first import takes time. Subsequent launches reuse that index. Open [LUMEN](http://127.0.0.1:5173) and select **Retrieval only** if your browser remembers a different model. The launcher disables Groq for this session.
+
+1. **0–40 seconds** — In Chat Workspace ask “What pressure does OR-492 tolerate?” Open the badge on the labelled source excerpt and check the 47 kPa statement.
+2. **40–80 seconds** — Ask “Cite the source of your answer.” Open the saved reference. Then compare “Why are samples kept cold?” in Retrieval Playground. Look for the sentence about refrigerating specimens in `lab.txt`.
+3. **80–120 seconds** — In Evaluation import `evaluation/datasets/starter.jsonl` and run the development split. Show how exact terms, paraphrases and latency change the choice of retrieval method.
+
+Stop with Ctrl+C. For normal use run `./start.sh`. The default workspace stores originals, SQLite metadata, conversations, evidence snapshots and Chroma vectors under `data/`. Keep backups private. Only the two pinned model revisions are downloaded by `make models` into `data/models/`. An initial install needs network access or pre-populated caches.
+
+### Optional Docker demo
+
+The single-container path serves the built React files and API on the same port. Build requires network access for the locked packages and pinned retrieval models. Docker support is experimental. The local Bash path is the verified setup.
+
+```bash
+docker build -t lumen-local .
+docker run --rm -p 127.0.0.1:8000:8000 -v lumen-workspace:/workspace lumen-local
+```
+
+Open [the container UI](http://127.0.0.1:8000) and upload `evaluation/sources/atlas.md`. The named volume keeps documents, SQLite and Chroma across restarts. The image defaults to retrieval only. Use the native launcher for host Ollama. Secrets and local data are excluded from the build context.
+
 ### Groq document answers
 
 Keep GROQ_API_KEY in `backend/.env`. Never commit this file. After setup start a cloud-enabled session from the repository root with
@@ -133,15 +154,36 @@ make build                # frontend/dist
 make browser              # Chrome or Chromium, isolated temporary workspace, free ports
 make eval                 # isolated synthetic development benchmark
 SPLIT=heldout make eval   # separate split
-(cd backend && .venv/bin/python -m app.evaluate --check)
+(cd backend && FINAL_CONTEXT_K=5 .venv/bin/python -m app.evaluate --check)
 (cd backend && PYTHONPATH=. .venv/bin/python ../scripts/local_generation.py)
 ```
 
 The last command expects a running Ollama and configured model. Other tests require only the installed project and retrieval models. The browser suite expects Chrome or Chromium. The CI workflow runs the backend suite, type check, build and regression check without paid services.
 
-### Final review
+### Public research papers
 
-The [measured report](evaluation/benchmarks/README.md) includes the two retrieval splits, live Groq responses, expected facts, verified source lines and a paragraph-level faithfulness review. The local suite passed 96 tests. All ten live prompts passed their content checks, including a 209-word response to the 200-word request and an abstention for a missing fact. All 16 citations resolved. The review found support for 14 of 15 factual paragraphs. Median chat latency was 1.694 seconds on this small public fixture.
+The [real-paper benchmark](evaluation/real-papers/README.md) uses five versioned PDFs, 50 assistant-reviewed questions, 52 positive evidence labels and five missing-information cases. The same five documents are searchable throughout. The held-out questions concern Sentence-BERT and DPR exclusively. No ranking changes were fitted to those questions.
+
+| Split | Method | Hit@1 | Hit@5 | Recall@5 | MRR | NDCG@5 | Coverage@4 | Incomplete | Median ms | P95 ms |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| dev | BM25 | 0.370 | 0.667 | 0.630 | 0.482 | 0.547 | 0.611 | 11 | 29.70 | 38.29 |
+| dev | Vector | 0.370 | 0.519 | 0.500 | 0.447 | 0.465 | 0.463 | 14 | 30.90 | 31.77 |
+| dev | Hybrid | 0.407 | 0.630 | 0.611 | 0.512 | 0.556 | 0.574 | 11 | 41.00 | 60.52 |
+| dev | Reranked hybrid | 0.407 | 0.704 | 0.685 | 0.543 | 0.608 | 0.685 | 9 | 383.12 | 431.80 |
+| heldout | BM25 | 0.444 | 0.667 | 0.639 | 0.556 | 0.590 | 0.639 | 7 | 29.98 | 45.94 |
+| heldout | Vector | 0.167 | 0.278 | 0.250 | 0.234 | 0.242 | 0.194 | 14 | 31.18 | 32.40 |
+| heldout | Hybrid | 0.222 | 0.556 | 0.528 | 0.345 | 0.411 | 0.417 | 9 | 59.20 | 62.22 |
+| heldout | Reranked hybrid | 0.333 | 0.722 | 0.694 | 0.524 | 0.582 | 0.639 | 6 | 399.03 | 432.00 |
+
+In a [separate local generation run](evaluation/real-papers/README.md#answer-generation), Qwen2.5 7B returned 41 cited replies, seven abstentions and two citation failures. The assistant review counted 29/50 correct outcomes and 20/41 fully supported paragraphs. All 41 displayed source links resolved. Median generation latency was 35.36 seconds. Use the evidence drawer to verify claims.
+
+The main trade-off is the cost of running the cross-encoder. A retrieved passage can answer a question while missing a specific labelled passage. A high retrieval score also cannot prove the model used its evidence faithfully. See [the release report](FINAL_REPORT.md) for answer review and measured limitations.
+
+Ordinary short summaries use a section sample when the full document exceeds budget. Five offline 200-word requests used 5 mock completions, down from 25 under the baseline. Estimated input fell from 63,919 to 21,854 tokens. This trades coverage for fewer calls. The estimates come from real PDF prompts with simulated completions. No Groq consumption was measured.
+
+### Historical synthetic fixtures
+
+The [measured report](evaluation/benchmarks/README.md) includes the two retrieval splits, live Groq responses, expected facts, verified source lines and a paragraph-level faithfulness review. That earlier suite passed 96 tests. All ten live prompts passed their content checks, including a 209-word response to the 200-word request and an abstention for a missing fact. All 16 citations resolved. The review found support for 14 of 15 factual paragraphs. Median chat latency was 1.694 seconds on this small public fixture.
 
 | Development method | Hit Rate@5 | Recall@5 | MRR | Median ms |
 |---|---:|---:|---:|---:|
@@ -158,6 +200,13 @@ Keep both services on loopback. There is no user authentication, tenant separati
 
 Only use trusted local model installations. Evidence is untrusted. The validator checks source existence, quotation and numeric strings. Misleading context, unsupported reasoning and unit changes remain possible. Review high-impact claims manually. Tables and code may split. OCR is not installed. BM25 rebuilding, corpus scans, model memory and serialized inference constrain library size. Follow-up resolution is heuristic. See [troubleshooting](docs/TROUBLESHOOTING.md).
 
+## Interview notes
+
+- **Why reciprocal rank fusion?** Lexical and cosine scores have different scales. Adding reciprocal rank contributions rewards overlap without treating the scores as comparable probabilities.
+- **Why keep both SQLite and Chroma?** SQLite owns document versions and eligibility. Chroma finds neighbours. Publishing an active version after vector writes keeps unfinished imports out of retrieval.
+- **What does validation establish?** It checks IDs, exact quotes, units and numeric support. Reading a claim against its source is still necessary to check entailment and scope.
+- **What would improve the evaluation?** Have independent reviewers add alternate supporting spans and adjudicate model answers. Measure on more held-out papers and separately test multi-column tables and scanned pages.
+
 ## Repository layout
 
 - `backend/app/` contains ingestion, retrieval, validation, generation, summary and evaluation code.
@@ -165,6 +214,7 @@ Only use trusted local model installations. Evidence is untrusted. The validator
 - `frontend/src/` contains the existing React workspace.
 - `evaluation/sources/` and `evaluation/datasets/` contain the retrieval fixtures and labels.
 - `evaluation/acceptance/` contains the fictional paper and ten questions.
+- `evaluation/real-papers/` contains the paper manifest, labels and separate runs.
 - `evaluation/benchmarks/` contains reviewable snapshots and the faithfulness judgments.
 - `scripts/` contains model setup, browser checks and the opt-in Groq acceptance runner.
 - `.github/workflows/ci.yml` runs the checks without cloud credentials.

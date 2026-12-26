@@ -19,6 +19,7 @@ MODES = ["bm25", "vector", "hybrid", "rerank"]
 
 
 class Evidence(BaseModel):
+    page: int | None = Field(None, ge=1, exclude_if=lambda value: value is None)
     file: str = ""
     line: int | None = None
     text: str = ""
@@ -42,6 +43,8 @@ class Benchmark(BaseModel):
 def matches(e, r):
     if e.file and e.file not in (r["filename"], r.get("name")):
         return False
+    if e.page and e.page != r.get("page"):
+        return False
     if e.line and not r["line"] <= e.line <= r["line"] + r["body"].count("\n"):
         return False
     if e.text and " ".join(e.text.split()) not in " ".join(r["body"].split()):
@@ -51,7 +54,7 @@ def matches(e, r):
 
 def score(evidence, hits):
     # Credit each labelled fact once, even with overlapping windows.
-    labels = list({(x.file, x.line, x.text): x for x in evidence}.values())
+    labels = list({(x.file, x.page, x.line, x.text): x for x in evidence}.values())
     if not labels:
         return {}
     first = next(
@@ -126,7 +129,7 @@ def digest(data):
     ).hexdigest()
 
 
-def benchmark(spec, generate=False):
+def benchmark(spec, generate=False, *, papers=False):
     import numpy as np
 
     from .db import lock, transaction, tuning, uid
@@ -167,13 +170,25 @@ def benchmark(spec, generate=False):
                 hits = output["hits"][:5]
                 ms = (time.perf_counter() - start) * 1000
                 scores = score(c.evidence, output["hits"])
+                if papers and scores:
+                    scores["Context coverage"] = score(
+                        c.evidence, hits[: cfg.final_context_k]
+                    )["Recall@5"]
                 row = dict(
                     **c.model_dump(),
                     mode=mode,
                     ms=round(ms, 2),
                     scores=scores,
                     passages=[
-                        dict(file=r["filename"], line=r["line"], body=r["body"])
+                        dict(
+                            file=r["filename"],
+                            line=r["line"],
+                            **(
+                                dict(page=r["page"], position=r["position"])
+                                if papers
+                                else {"body": r["body"]}
+                            ),
+                        )
                         for r in hits
                     ],
                     failed="Incomplete retrieval"
@@ -186,18 +201,44 @@ def benchmark(spec, generate=False):
                     from .generate import answer
 
                     audit = []
+                    diag = {}
+                    started = time.perf_counter()
                     body, links, status, warning, _ = asyncio.run(
                         answer(
                             c.question,
-                            hits,
+                            hits[: cfg.final_context_k] if papers else hits,
                             "ollama",
                             cfg.ollama_model,
                             {},
                             audit,
                             mode="strict",
+                            diagnostics=diag,
                         )
                     )
-                    if (
+                    if papers:
+                        row.update(
+                            generation_ms=round(
+                                (time.perf_counter() - started) * 1000, 2
+                            ),
+                            warning=warning,
+                            provider_error=diag.get("exception")
+                            if diag.get("failure_stage")
+                            in ("model discovery", "generation", "correction")
+                            else None,
+                            completion_attempts=diag["model_calls"],
+                            prompt_tokens=diag["prompt_tokens"],
+                            generated_tokens=diag["generated_tokens"],
+                            citations={
+                                k: [r["filename"], r["page"], r["position"]]
+                                for k, r in links.items()
+                            }
+                            if status in ("answered", "partial")
+                            else {},
+                        )
+                        print(c.id, status, row["generation_ms"], flush=True)
+                        if status == "unavailable":
+                            row["failed"] = warning or "unavailable"
+                    elif (
                         warning
                         and status in ("insufficient", "partial")
                         and warning.startswith("Citation")
@@ -214,7 +255,9 @@ def benchmark(spec, generate=False):
                             for key in ("claims", "references", "valid", "covered")
                         },
                     )
-                    if (status == "insufficient") != (not c.evidence):
+                    if status != "unavailable" and (status == "insufficient") != (
+                        not c.evidence
+                    ):
                         row["failed"] = "Abstention error"
                 group.append(row)
             rows.extend(group)
@@ -229,6 +272,33 @@ def benchmark(spec, generate=False):
                     float(np.percentile([r["ms"] for r in group], percentile)), 2
                 )
             summary.update(generation_scores(group if generate else []))
+            if papers and generate:
+                summary.update(
+                    provider_errors=sum(bool(r["provider_error"]) for r in group),
+                    unavailable=sum(r["status"] == "unavailable" for r in group),
+                    correctness=None,
+                    completeness=None,
+                    claim_faithfulness=None,
+                )
+                for field in (
+                    "completion_attempts",
+                    "prompt_tokens",
+                    "generated_tokens",
+                ):
+                    summary[field] = (
+                        sum(r[field] for r in group)
+                        if all(r[field] is not None for r in group)
+                        else None
+                    )
+                for percentile in (50, 95):
+                    summary[f"generation p{percentile} ms"] = round(
+                        float(
+                            np.percentile(
+                                [r["generation_ms"] for r in group], percentile
+                            )
+                        ),
+                        2,
+                    )
             meta["summary"][mode] = summary
         with transaction() as run:
             run(
@@ -304,8 +374,54 @@ def verify_sources(cases, source_dir):
                 )
 
 
+def paper_files(folder, download=False):
+    from urllib.request import urlopen
+
+    manifest = json.loads((BASE / "real-papers/manifest.json").read_text())
+    for name, entry in manifest.items():
+        file = folder / name
+        if not file.exists() and download:
+            folder.mkdir(exist_ok=True, parents=True)
+            with urlopen(entry["url"], timeout=60) as response:
+                data = response.read(25_000_001)
+            if hashlib.sha256(data).hexdigest() != entry["sha256"]:
+                raise ValueError(f"Unexpected PDF bytes for {name}")
+            with file.open("xb") as dest:
+                dest.write(data)
+        if (
+            not file.exists()
+            or hashlib.sha256(file.read_bytes()).hexdigest() != entry["sha256"]
+        ):
+            raise ValueError(
+                f"Missing or mismatched {file}. Check manifest version and hash."
+            )
+        yield file
+
+
+def verify_papers(cases, rows):
+    for case in cases:
+        if bool(case.evidence) != (case.expected is not None):
+            raise ValueError(f"Incomplete label {case.id}")
+        for e in case.evidence:
+            if (
+                not e.file
+                or not e.page
+                or not e.text
+                or not any(matches(e, r) for r in rows)
+            ):
+                raise ValueError(
+                    f"Invalid indexed PDF reference for {case.id} page {e.page}: {e.text}"
+                )
+
+
 def main():
     import sys
+    from pathlib import Path
+
+    papers = "--papers" in sys.argv
+    if papers and ("--snapshot" in sys.argv or "--check" in sys.argv):
+        raise SystemExit("Synthetic baseline flags cannot be used with --papers")
+    generating = "--generate" in sys.argv
 
     with tempfile.TemporaryDirectory() as tmp:
         cfg.database_url = "sqlite:///" + tmp + "/eval.db"
@@ -315,7 +431,15 @@ def main():
         from .library import process, queue
 
         init()
-        for file in sorted((BASE / "sources").iterdir()):
+        files = (
+            paper_files(
+                Path(os.getenv("PAPER_DIR", ROOT / ".cache/papers")),
+                "--download" in sys.argv,
+            )
+            if papers
+            else sorted((BASE / "sources").iterdir())
+        )
+        for file in files:
             queue(file.name, file.read_bytes())
             process(one("select * from jobs where status='queued'"))
         if query("select * from documents where status!='ready'"):
@@ -323,19 +447,40 @@ def main():
         spec = Benchmark(
             records=[
                 Case.model_validate_json(line)
-                for line in (BASE / "datasets/starter.jsonl").read_text().splitlines()
+                for line in (
+                    BASE
+                    / (
+                        "real-papers/questions.jsonl"
+                        if papers
+                        else "datasets/starter.jsonl"
+                    )
+                )
+                .read_text()
+                .splitlines()
             ],
             split=os.getenv("SPLIT", "dev"),
-            mode=os.getenv("MODE", "all"),
+            mode=os.getenv("MODE", "rerank" if papers and generating else "all"),
         )
-        verify_sources(spec.records, BASE / "sources")
-        result = benchmark(spec, "--generate" in sys.argv)
+        if papers:
+            from .retrieve import corpus
+
+            verify_papers(spec.records, list(corpus([], []).values()))
+        else:
+            verify_sources(spec.records, BASE / "sources")
+        result = benchmark(spec, generating, papers=papers)
         for directory in ["results", "reports"]:
             (BASE / directory).mkdir(exist_ok=True)
         snapshot = "--snapshot" in sys.argv
         folder = BASE / "benchmarks" if snapshot else BASE / "results"
         folder.mkdir(exist_ok=True)
         path = folder / (spec.split if snapshot else "results")
+        if papers:
+            if spec.split not in ("dev", "heldout"):
+                raise ValueError("Unknown split")
+            # Keep reviewed records immutable when someone reproduces the run.
+            directory = BASE / "results/real-papers"
+            directory.mkdir(exist_ok=True)
+            path = directory / (("local-" if generating else "retrieval-") + spec.split)
         path.with_suffix(".json").write_text(json.dumps(result, indent=2) + "\n")
         path.with_suffix(".csv").write_text(result["csv"])
         report = (
@@ -362,7 +507,7 @@ def main():
         )
         (
             path.with_suffix(".md")
-            if snapshot
+            if snapshot or papers
             else BASE / "reports/benchmark_report.md"
         ).write_text(report)
         print(report)

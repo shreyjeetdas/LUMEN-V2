@@ -1,0 +1,31 @@
+id,mode,question,ms,failure,Context coverage,Hit@1,Hit@5,MRR,MRR@5,NDCG@5,Precision@5,Recall@5
+rag-01,rerank,What two forms of memory does retrieval-augmented generation combine?,606.21,,1.0,0,1,0.5,0.5,0.6309297535714575,0.2,1.0
+rag-02,rerank,Which generator model and parameter count does the RAG paper specify?,659.11,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0
+rag-03,rerank,What architecture does the DPR retriever in RAG follow?,705.42,,1.0,0,1,0.5,0.5,0.6309297535714575,0.2,1.0
+rag-04,rerank,How does RAG-Token differ from RAG-Sequence in passage selection?,616.19,,1.0,0,1,0.5,0.5,0.6309297535714575,0.2,1.0
+rag-05,rerank,Which search operation retrieves the top K documents for a RAG query?,646.09,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0
+rag-06,rerank,Which components are fine-tuned and which remain fixed in RAG?,602.63,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0
+rag-07,rerank,What NQ test score does RAG-Sequence achieve in Table 1?,547.6,Citation validation failed,0.0,0,0,0.125,0,0.0,0.0,0.0
+rag-08,rerank,What factuality and bias risk remains with RAG's external knowledge?,504.65,,1.0,1,1,1.0,1.0,1.0,0.2,1.0
+rag-09,rerank,Which Wikipedia snapshot and generator does the RAG study use?,612.53,Abstention error,0.0,0,0,0.125,0,,0.0,0.0
+rag-10,rerank,What exact electricity bill in dollars did the RAG training run incur?,440.97,,,,,,,,,
+attention-01,rerank,What mechanisms does the Transformer dispense with in favor of attention?,408.62,,1.0,1,1,1.0,1.0,1.0,0.2,1.0
+attention-02,rerank,How many identical layers form the Transformer encoder stack?,404.97,,1.0,1,1,1.0,1.0,1.0,0.2,1.0
+attention-03,rerank,"How many parallel attention heads does the paper use, and what is each key dimension?",418.14,,1.0,1,1,1.0,1.0,1.0,0.2,1.0
+attention-04,rerank,How are query-key dot products scaled and converted into attention weights?,418.44,,1.0,1,1,1.0,1.0,1.0,0.2,1.0
+attention-05,rerank,How are the Transformer's fixed positional encodings constructed?,463.07,,1.0,1,1,1.0,1.0,1.0,0.2,1.0
+attention-06,rerank,What BLEU score did the Transformer achieve on WMT 2014 English to German?,994.29,,1.0,1,1,1.0,1.0,1.0,0.2,1.0
+attention-07,rerank,What extra sub-layer does the Transformer decoder have relative to the encoder?,446.92,,1.0,0,1,0.5,0.5,0.6309297535714575,0.2,1.0
+attention-08,rerank,What trade-off did label smoothing introduce for Transformer translation?,376.69,,1.0,1,1,1.0,1.0,1.0,0.2,1.0
+attention-09,rerank,How many heads did the Transformer use and how did it encode positions?,381.43,Incomplete retrieval,0.5,1,1,1.0,1.0,,0.2,0.5
+attention-10,rerank,What exact annual salary did the first Transformer author receive?,367.32,,,,,,,,,
+bert-01,rerank,What does BERT stand for?,397.97,Abstention error,0.0,0,0,0,0,0.0,0.0,0.0
+bert-02,rerank,How large is BERT's WordPiece vocabulary?,368.07,,1.0,0,1,0.5,0.5,0.6309297535714575,0.2,1.0
+bert-03,rerank,How many layers and attention heads are in BERT LARGE?,370.28,,1.0,1,1,1.0,1.0,1.0,0.2,1.0
+bert-04,rerank,What proportion of WordPiece tokens does BERT select for masked language modeling?,423.97,,1.0,1,1,1.0,1.0,1.0,0.2,1.0
+bert-05,rerank,How does BERT construct positive and random examples for next sentence prediction?,578.49,,1.0,0,1,0.25,0.25,0.43067655807339306,0.2,1.0
+bert-06,rerank,Compare BERT BASE and LARGE parameter counts.,501.15,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0
+bert-07,rerank,What GLUE score does the BERT abstract report?,425.71,,1.0,0,1,0.3333333333333333,0.3333333333333333,0.5,0.2,1.0
+bert-08,rerank,Why can the BERT mask token cause a pretraining and fine-tuning mismatch?,384.17,,1.0,0,1,0.3333333333333333,0.3333333333333333,0.5,0.2,1.0
+bert-09,rerank,Which two corpora were used for BERT pretraining and what masking rate was used?,384.78,Incomplete retrieval,0.0,0,0,0,0,,0.0,0.0
+bert-10,rerank,What was the precise carbon tax paid for pretraining BERT?,375.13,,,,,,,,,

@@ -206,7 +206,13 @@ def test_bounded_summary(monkeypatch):
     d = {}
     result = asyncio.run(
         summary.summarize(
-            "Summarise this paper.", rows, "groq", "bounded", {}, d, lambda s: None
+            "Summarise this paper comprehensively, section by section.",
+            rows,
+            "groq",
+            "bounded",
+            {},
+            d,
+            lambda s: None,
         )
     )
     assert len(seen) == 5 and "Part 0" in seen[0] and "Part 11" in seen[-2]

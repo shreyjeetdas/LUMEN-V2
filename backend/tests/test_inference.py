@@ -188,7 +188,7 @@ def test_summary_hierarchy_and_cache(monkeypatch):
         d = {}
         result = asyncio.run(
             summary.summarize(
-                "Summarise this paper.",
+                "Summarise this paper comprehensively, section by section.",
                 rows,
                 "groq",
                 "fixture",
@@ -296,7 +296,7 @@ def test_summary_deadline_keeps_section_notes(monkeypatch):
     diag = {}
     result = asyncio.run(
         summary.summarize(
-            "Summarise this paper.",
+            "Summarise this paper comprehensively, section by section.",
             sample(6),
             "groq",
             "timeout-test",

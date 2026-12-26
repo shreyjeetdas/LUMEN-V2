@@ -100,6 +100,18 @@ export function Answer({
           {rendered}
         </Markdown>
       </div>
+      {d.excerpt && sources[d.excerpt.source] && (
+        <blockquote>
+          <strong>Source excerpt · No generated answer</strong>
+          <p>{d.excerpt.text}</p>
+          <button
+            className="badge"
+            onClick={() => show(sources[d.excerpt.source])}
+          >
+            {d.excerpt.source}
+          </button>
+        </blockquote>
+      )}
       <div className="row">
         {Object.keys(sources).length > 0 && (
           <details className="grow">

@@ -1,3 +1,4 @@
+import json
 import re
 from functools import lru_cache
 
@@ -34,7 +35,7 @@ def index(rows, times):
 def active(docs, collections):
     selected = {
         r["doc"]
-        for r in query("select * from members")
+        for r in (query("select * from members") if collections else ())
         if r["collection"] in collections
     }
     return [
@@ -47,14 +48,23 @@ def active(docs, collections):
 
 
 def corpus(docs, collections):
+    selected = active(docs, collections)
+    if not selected:
+        return {}
+    # Preserve document order and active versions without one round trip per file.
+    keys = [(d["id"], d["active"]) for d in selected]
+    passages = query(
+        """select c.*, s.key as ordinal from json_each(:keys) s
+           join chunks c on c.doc=json_extract(s.value,'$[0]')
+                        and c.version=json_extract(s.value,'$[1]')
+           order by s.key,c.position""",
+        keys=json.dumps(keys),
+    )
     rows = {}
-    for d in active(docs, collections):
-        for r in query(
-            "select * from chunks where doc=:d and version=:v order by position",
-            d=d["id"],
-            v=d["active"],
-        ):
-            rows[r["id"]] = dict(r, name=d["name"], filename=d["filename"])
+    for row in passages:
+        doc = selected[row.pop("ordinal")]
+        row.update(name=doc["name"], filename=doc["filename"])
+        rows[row["id"]] = row
     return rows
 
 
@@ -146,7 +156,7 @@ def search(
     strict_question=None,
 ):
     from .models import rerank
-    from .ranking import fuse, lexical
+    from .ranking import fuse, lexical, lexical_winner
 
     if times is None:
         times = {}
@@ -200,6 +210,7 @@ def search(
         if hits and mode == "rerank":
             with timed(times, "reranking"):
                 try:
+                    winner = lexical_winner(q, hits)
                     hits = rerank(
                         variant
                         if variant
@@ -209,7 +220,15 @@ def search(
                     )
                     for r in hits:
                         r["adjusted_rerank"] = r["rerank"] + r["boost"]
-                    hits.sort(key=lambda r: (-r["adjusted_rerank"], r["id"]))
+                    if winner:
+                        info["preserved_lexical_id"] = winner
+                    hits.sort(
+                        key=lambda r: (
+                            r["id"] != winner,
+                            -r["adjusted_rerank"],
+                            r["id"],
+                        )
+                    )
                 except (OSError, RuntimeError, ValueError, ImportError):
                     if strict:
                         raise

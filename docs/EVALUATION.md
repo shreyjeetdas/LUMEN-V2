@@ -12,6 +12,10 @@ Use an empty evidence array for an unanswerable case. Fields file, line and text
 
 See the [final measurements and reviewed answers](../evaluation/benchmarks/README.md) for the fixed Groq acceptance fixture and offline replay protocol.
 
+## Public papers
+
+Follow the [five-paper protocol](../evaluation/real-papers/README.md). The same evaluator accepts a one-based PDF `page` in each reference. Page, filename and normalized passage anchor must match a single indexed chunk. The CLI validates the hashes before import and checks all references before scoring. Real-paper reports retain chunk coordinates instead of reproducing the top passages. Use the pinned PDF to inspect them. Context coverage is labelled recall in the first FINAL_CONTEXT_K results before generation formatting. It measures available support and does not test model use.
+
 ## Definitions
 
 Each method sees the same split. A passage earns binary gain when it covers a previously unseen label. Duplicate labels are consolidated. Recall counts all distinct labels recovered. Precision credits at most one new relevant hit per rank. This intentionally discounts overlapping windows.

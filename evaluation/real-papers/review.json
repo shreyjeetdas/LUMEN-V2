@@ -1,0 +1,497 @@
+{
+  "reviewer": "Assistant review of final responses and cited PDF chunks. No independent human adjudication.",
+  "paper_sha256": "465d950a73ae73f63f91648d55de7b00761c94389c9d512ba2ebbc06cdfc1d5a",
+  "runs": {
+    "dev": "72569cb88a61e5d1357bd79ddc38fcdb04f1568b08303764e0226d013fc16b18",
+    "heldout": "daaed2b2f1d47bd11ede4b81754d30c859190eb8386d54db7478ffa0b7c496df"
+  },
+  "judgments": [
+    {
+      "id": "rag-01",
+      "answer_sha256": "96d6087efff9aa25aa4dbbc864075964c3a8b87183a63d2a6d8a20454b816ed0",
+      "correct": true,
+      "complete": true,
+      "supported": [
+        true
+      ],
+      "notes": "Identifies both memory types and the retriever."
+    },
+    {
+      "id": "rag-02",
+      "answer_sha256": "4dfd72bcdc978b51f8df9a1875c62d13edbfef4a7bd02b44eac282225ce0b0ce",
+      "correct": false,
+      "complete": false,
+      "supported": [
+        true
+      ],
+      "notes": "The index size is supported but does not identify the generator or its size."
+    },
+    {
+      "id": "rag-03",
+      "answer_sha256": "09834e29da950d669ffae8bf188add0b2b6d772849945eea788b030fd70d326b",
+      "correct": false,
+      "complete": true,
+      "supported": [
+        false
+      ],
+      "notes": "Identifies the bi-encoder but treats probability as proportional to the dot product instead of its exponential."
+    },
+    {
+      "id": "rag-04",
+      "answer_sha256": "05a7af265ea52fb092b0090825cc11191c99a04d8f7f454d977bfd381fbcad81",
+      "correct": true,
+      "complete": true,
+      "supported": [
+        false
+      ],
+      "notes": "The requested contrast is right. Better alignment is speculative."
+    },
+    {
+      "id": "rag-05",
+      "answer_sha256": "506d9550c2a1e6ee762b8609955aae662668820006c0adf3e2f01f095ce8b700",
+      "correct": false,
+      "complete": false,
+      "supported": [
+        false
+      ],
+      "notes": "Describes retrieval but omits maximum inner product search. The acronym expansion is outside this chunk."
+    },
+    {
+      "id": "rag-06",
+      "answer_sha256": "cf8ae4f125f86adf23b8b8fdaf01c7ad12c61a26aa0bdb1d5e265e808874339e",
+      "correct": false,
+      "complete": false,
+      "supported": [
+        false
+      ],
+      "notes": "Omits query encoder training. The cited chunk does not establish which components are fixed."
+    },
+    {
+      "id": "rag-07",
+      "answer_sha256": "7c024fcd0e46d6190efd512dc5de8f9ecfcc7779a34224685e3ef16f92708973",
+      "correct": false,
+      "complete": false,
+      "supported": [],
+      "notes": "Citation validation failure."
+    },
+    {
+      "id": "rag-08",
+      "answer_sha256": "1ce1c8535ee69bcf1528073feb11d133df851e640643d89689698bb7f06e53cd",
+      "correct": true,
+      "complete": true,
+      "supported": [
+        false
+      ],
+      "notes": "Identifies factual errors and bias. A direct factuality comparison with GPT-2 is unsupported."
+    },
+    {
+      "id": "rag-09",
+      "answer_sha256": "e5ff5daed15c4b3214813329780a0fd613a7daf0787722d96ff7804dc1d78a61",
+      "correct": false,
+      "complete": false,
+      "supported": [],
+      "notes": "False refusal on the snapshot and generator."
+    },
+    {
+      "id": "rag-10",
+      "answer_sha256": "e5ff5daed15c4b3214813329780a0fd613a7daf0787722d96ff7804dc1d78a61",
+      "correct": true,
+      "complete": null,
+      "supported": [],
+      "notes": "Appropriate refusal."
+    },
+    {
+      "id": "attention-01",
+      "answer_sha256": "c77ce5216ce72c540d350a7a4115c9199e478c4a21bc11b255907e3e86ad5336",
+      "correct": true,
+      "complete": true,
+      "supported": [
+        true
+      ],
+      "notes": "Both mechanisms and the training comparison are supported."
+    },
+    {
+      "id": "attention-02",
+      "answer_sha256": "d08ace31613e40236c8c0376a037c809144b21507943b8273d8cb77f9aba06b6",
+      "correct": true,
+      "complete": true,
+      "supported": [
+        true
+      ],
+      "notes": "Six encoder layers."
+    },
+    {
+      "id": "attention-03",
+      "answer_sha256": "2479d5ae0dfee5261fd9d62f93afed9f353df3ef7335a9969241a2376d9b439e",
+      "correct": true,
+      "complete": true,
+      "supported": [
+        true
+      ],
+      "notes": "Head count and dimensions follow from the displayed relation."
+    },
+    {
+      "id": "attention-04",
+      "answer_sha256": "117b96bcc1b4f1832392b725aeb4696e4dc55ef564f7c3521568ddcde6ec55f1",
+      "correct": true,
+      "complete": true,
+      "supported": [
+        false
+      ],
+      "notes": "Scaling and softmax are correct. The cited chunk does not cover the additional projection detail."
+    },
+    {
+      "id": "attention-05",
+      "answer_sha256": "ab6735c447fbfcbf94b3d5a0916c5cb44e4d72ea4d539ea64b9e5d8968f10739",
+      "correct": true,
+      "complete": true,
+      "supported": [
+        true
+      ],
+      "notes": "Frequencies, functions and addition to embeddings are supported."
+    },
+    {
+      "id": "attention-06",
+      "answer_sha256": "a3805a7ead4e7061a0e85dae73eaa2a38cc53046bd1a8b5fab5a03c5224bcd8b",
+      "correct": true,
+      "complete": true,
+      "supported": [
+        true
+      ],
+      "notes": "Correct BLEU value and comparison."
+    },
+    {
+      "id": "attention-07",
+      "answer_sha256": "3ef8fb4de15cf551ca7c1dd4c9f82901a6f82c058823fb20e5d9f7a0a6ab58a3",
+      "correct": true,
+      "complete": true,
+      "supported": [
+        false
+      ],
+      "notes": "The extra attention layer is correct. The cited chunk does not name both earlier sub-layers."
+    },
+    {
+      "id": "attention-08",
+      "answer_sha256": "fb8d9f80301cd58cc0c85f2d7aa4a3df39d98aba09198e65198c102f68461259",
+      "correct": false,
+      "complete": false,
+      "supported": [
+        false
+      ],
+      "notes": "Leaves the direction of the perplexity change unclear and overstates its effect on overall performance."
+    },
+    {
+      "id": "attention-09",
+      "answer_sha256": "c2125d644e6ec304d7ae577a0206bb8b57da6202603bd5e2a1bc561f8fb9fa6f",
+      "correct": false,
+      "complete": false,
+      "supported": [
+        false
+      ],
+      "notes": "Gives head count but no sinusoidal construction. The source omits positional encodings."
+    },
+    {
+      "id": "attention-10",
+      "answer_sha256": "e5ff5daed15c4b3214813329780a0fd613a7daf0787722d96ff7804dc1d78a61",
+      "correct": true,
+      "complete": null,
+      "supported": [],
+      "notes": "Appropriate refusal."
+    },
+    {
+      "id": "bert-01",
+      "answer_sha256": "e5ff5daed15c4b3214813329780a0fd613a7daf0787722d96ff7804dc1d78a61",
+      "correct": false,
+      "complete": false,
+      "supported": [],
+      "notes": "False refusal on the acronym."
+    },
+    {
+      "id": "bert-02",
+      "answer_sha256": "4a54ec5655796793ef09ac51265e0b297fca3f6ce0a044bf5dd4593108cfc820",
+      "correct": true,
+      "complete": true,
+      "supported": [
+        true
+      ],
+      "notes": "Vocabulary and representation match the passage."
+    },
+    {
+      "id": "bert-03",
+      "answer_sha256": "4080b173a42dbc1ad7ff3361e3978814d05874fcdbb71432a4db3d55259afc5b",
+      "correct": true,
+      "complete": true,
+      "supported": [
+        true
+      ],
+      "notes": "Layer and head counts match."
+    },
+    {
+      "id": "bert-04",
+      "answer_sha256": "de8b12093dce653071f117c5b974a3591098f57b7cb257cdcb32df50f313cc2c",
+      "correct": false,
+      "complete": false,
+      "supported": [
+        true
+      ],
+      "notes": "Accurate description of masking without the requested percentage."
+    },
+    {
+      "id": "bert-05",
+      "answer_sha256": "90b3111cafb49f703cd90c94cfcad52b00a4820969d201a7ad5b5b60be6b8436",
+      "correct": true,
+      "complete": true,
+      "supported": [
+        true
+      ],
+      "notes": "Both sampling probabilities and labels match."
+    },
+    {
+      "id": "bert-06",
+      "answer_sha256": "a809e2888bb0f0990a37217d74465088c88086ae1deda52d40eb33719d9408bc",
+      "correct": true,
+      "complete": true,
+      "supported": [
+        false
+      ],
+      "notes": "Counts are correct. Better generalization is extrapolated beyond the comparison."
+    },
+    {
+      "id": "bert-07",
+      "answer_sha256": "c404aee8498885ad2fe3b43b894738cac46e290331b4bfcc7d05168b86196b79",
+      "correct": false,
+      "complete": true,
+      "supported": [
+        false
+      ],
+      "notes": "Correct number but misleadingly ties the overall leaderboard score to MNLI."
+    },
+    {
+      "id": "bert-08",
+      "answer_sha256": "73753099295f6df862f4607176ab6afcdf151dcfe4007b42f531fbb289a959fb",
+      "correct": true,
+      "complete": true,
+      "supported": [
+        false
+      ],
+      "notes": "Correct explanation of token absence. Training dynamics are inferred."
+    },
+    {
+      "id": "bert-09",
+      "answer_sha256": "5caafc6b470529d33c55d811b112e149422f8dd9743bcf2873df59bf608dca93",
+      "correct": false,
+      "complete": false,
+      "supported": [
+        true
+      ],
+      "notes": "Both corpora are correct but the masking rate is missing."
+    },
+    {
+      "id": "bert-10",
+      "answer_sha256": "e5ff5daed15c4b3214813329780a0fd613a7daf0787722d96ff7804dc1d78a61",
+      "correct": true,
+      "complete": null,
+      "supported": [],
+      "notes": "Appropriate refusal."
+    },
+    {
+      "id": "sbert-01",
+      "answer_sha256": "5f1db61e4154e30bafd613359dcb59d292717fd4931b742110993a6ad257719b",
+      "correct": true,
+      "complete": true,
+      "supported": [
+        false
+      ],
+      "notes": "Identifies both structures but the abstract does not describe the sample relationships."
+    },
+    {
+      "id": "sbert-02",
+      "answer_sha256": "ffccccf8c3ca0398923986e2c0e197d5b77c6a9c07d3e1c836037f8ac5f9bad3",
+      "correct": true,
+      "complete": true,
+      "supported": [
+        true
+      ],
+      "notes": "The cited evaluation covers cosine similarity and STS."
+    },
+    {
+      "id": "sbert-03",
+      "answer_sha256": "e26b2d7d1f6ec8a530e058ef2941add2b3c13e1ed37e2705eabba3f496bf434f",
+      "correct": true,
+      "complete": true,
+      "supported": [
+        true
+      ],
+      "notes": "Figure 1 caption explicitly identifies tied weights."
+    },
+    {
+      "id": "sbert-04",
+      "answer_sha256": "650d28a9c94ed73139437df4a3aee7eb5b881b3ecb769afb5a56f10a662a506e",
+      "correct": false,
+      "complete": true,
+      "supported": [
+        false
+      ],
+      "notes": "Correct default but single-quoted wording is presented as verbatim despite combining separate passages."
+    },
+    {
+      "id": "sbert-05",
+      "answer_sha256": "acf4766e08a995cbba5f7775e2d04eb058ea9947508da68a540d1abd2d7bb2f0",
+      "correct": true,
+      "complete": true,
+      "supported": [
+        true
+      ],
+      "notes": "Correct metric, margin and interpretation."
+    },
+    {
+      "id": "sbert-06",
+      "answer_sha256": "aa25586c053933d257cd65c1a595c61c405964ac16851008fcbfcb8ed5938edc",
+      "correct": true,
+      "complete": true,
+      "supported": [
+        true
+      ],
+      "notes": "Both counts and relative sizes are supported."
+    },
+    {
+      "id": "sbert-07",
+      "answer_sha256": "c3f00db0cf2cb603ba58adff26fa8665f1142e30f55ce55806148404ae13a05e",
+      "correct": true,
+      "complete": true,
+      "supported": [
+        true
+      ],
+      "notes": "Correct approximate times, corpus size and similarity calculation."
+    },
+    {
+      "id": "sbert-08",
+      "answer_sha256": "711e873ff6705ee8694b1bf57a416bc93311815f29662762fb5c6c356abb81af",
+      "correct": false,
+      "complete": false,
+      "supported": [
+        true
+      ],
+      "notes": "Computational cost is supported but the answer never explains the pairwise growth."
+    },
+    {
+      "id": "sbert-09",
+      "answer_sha256": "f9228067e1cf658eb6af1bc8c170ff6f565b4f9f9a8593d69b4202a94ec9fbd3",
+      "correct": true,
+      "complete": true,
+      "supported": [
+        false
+      ],
+      "notes": "The source establishes mean pooling but does not establish cosine similarity."
+    },
+    {
+      "id": "sbert-10",
+      "answer_sha256": "e5ff5daed15c4b3214813329780a0fd613a7daf0787722d96ff7804dc1d78a61",
+      "correct": true,
+      "complete": null,
+      "supported": [],
+      "notes": "Appropriate refusal."
+    },
+    {
+      "id": "dpr-01",
+      "answer_sha256": "d3a9940816b9e04de5ca4dd79c1bd7b7aebc48275386e21fa8516d09ccccd4a8",
+      "correct": true,
+      "complete": true,
+      "supported": [
+        true
+      ],
+      "notes": "Accept Dense Passage Retriever, explicitly defined on page 2. The frozen label uses the paper title on page 1."
+    },
+    {
+      "id": "dpr-02",
+      "answer_sha256": "f091c3d76b3e62c4935d3c15b47c56ecad32231011aa8c908fd2fcd23b70b61f",
+      "correct": false,
+      "complete": false,
+      "supported": [
+        false
+      ],
+      "notes": "No identification of independent BERT base encoders. The cited results do not specify the inner product objective."
+    },
+    {
+      "id": "dpr-03",
+      "answer_sha256": "31191fea5a39e8ca4e7b30d8e665e6b9801bf93d9025223769017cafdce98352",
+      "correct": false,
+      "complete": false,
+      "supported": [
+        true
+      ],
+      "notes": "The RAG citation covers query encoding and ranking but the answer omits CLS and the dimension."
+    },
+    {
+      "id": "dpr-04",
+      "answer_sha256": "452517f02124849df4a2bc28703b1ee9563f2a59f22873e52c1e618ecb93a09a",
+      "correct": true,
+      "complete": true,
+      "supported": [
+        false
+      ],
+      "notes": "Correct dot product. The cited passage omits the training objective."
+    },
+    {
+      "id": "dpr-05",
+      "answer_sha256": "166214d53d5ed61ca1304220a907ce85cdc413c665407375bf1d664d816812e7",
+      "correct": false,
+      "complete": false,
+      "supported": [
+        false
+      ],
+      "notes": "Mentions an extra BM25 negative but omits the selection rule and infers benefits."
+    },
+    {
+      "id": "dpr-06",
+      "answer_sha256": "590053f4036ceda47679f681611a0fbc4cea627e60284203d28ac13ad71b8838",
+      "correct": false,
+      "complete": false,
+      "supported": [
+        false
+      ],
+      "notes": "Confuses gold negatives with BM25 and incorrectly denies discussion of random passages."
+    },
+    {
+      "id": "dpr-07",
+      "answer_sha256": "7c024fcd0e46d6190efd512dc5de8f9ecfcc7779a34224685e3ef16f92708973",
+      "correct": false,
+      "complete": false,
+      "supported": [],
+      "notes": "Citation validation failure."
+    },
+    {
+      "id": "dpr-08",
+      "answer_sha256": "dc8ccf98dca11cfabdeb23c74207fb6b5c113b28970ae9f81bd0d56ba08c7f01",
+      "correct": false,
+      "complete": true,
+      "supported": [
+        false
+      ],
+      "notes": "Gives the annotator explanation but incorrectly contrasts exact matching with lexical overlap."
+    },
+    {
+      "id": "dpr-09",
+      "answer_sha256": "e5a42623c536d53b8cc9f37c7d02caf0e049c976f5ee65276f3798828f1af807",
+      "correct": false,
+      "complete": false,
+      "supported": [
+        false
+      ],
+      "notes": "Omits both the snapshot and FAISS. The cited passage does not identify Wikipedia."
+    },
+    {
+      "id": "dpr-10",
+      "answer_sha256": "e5ff5daed15c4b3214813329780a0fd613a7daf0787722d96ff7804dc1d78a61",
+      "correct": true,
+      "complete": null,
+      "supported": [],
+      "notes": "Appropriate refusal."
+    }
+  ],
+  "metrics": {
+    "faithfulness": 0.4878048780487805,
+    "correctness": 0.58,
+    "completeness": 0.6222222222222222
+  }
+}

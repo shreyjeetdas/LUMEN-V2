@@ -8,7 +8,7 @@ CATEGORIES = {
     "follow-up": r"\b(that|again|previous|it|those|they|them|its|this approach)\b",
     "comparison": r"\b(compare|difference|contrast|versus|vs)\b",
     "tradeoffs": r"\b(advantages?|disadvantages?|limitations?|drawbacks?|strengths?|weaknesses?|pros|cons)\b",
-    "summary": r"summari[sz]|(?:major |main |key )?contributions of (?:this|the) (?:paper|document)|overview|explain (?:the|this) (?:research )?(?:paper|document)",
+    "summary": r"summari[sz]|\bsummary\b|(?:major |main |key )?contributions of (?:this|the) (?:paper|document)|overview|explain (?:the|this) (?:research )?(?:paper|document)",
     "math": r"equation|formula|derive|mathemat|proof|theorem",
     "numerical": r"how (?:much|many|long)|percentage|number of|value of",
     "methodology": r"method|experiment|procedure|research design|how did",
@@ -18,8 +18,32 @@ CATEGORIES = {
 }
 
 
+def reference_text(question):
+    """Ignore impersonal constructions only while checking for references to history."""
+    return re.sub(
+        r"\b(?:(?:is|was) it (?:that|\w+ to)|(?:does|did) it (?:take to|mean when))\b",
+        " ",
+        question,
+        flags=re.I,
+    )
+
+
 def classify(q):
-    result = [k for k, p in CATEGORIES.items() if re.search(p, q.strip(), re.I)]
+    result = [
+        k
+        for k, p in CATEGORIES.items()
+        if re.search(p, reference_text(q) if k == "follow-up" else q.strip(), re.I)
+    ]
+    if (
+        "summary" in result
+        and re.search(
+            r"\b(?:in detail|detailed|teach|step[ -]by[ -]step|in[ -]depth|walk me through)\b",
+            q,
+            re.I,
+        )
+        and not re.search(r"summar|overview|contributions", q, re.I)
+    ):
+        result.remove("summary")
     if "definition" in result and set(result) & {
         "tradeoffs",
         "summary",
@@ -55,6 +79,8 @@ def plan(q, rows, expand):
     forms = {}
     if expand:
         for row in rows.values():
+            if "(" not in row["body"]:
+                continue
             body = clean(row["body"])
             for m in re.finditer(r"\(([A-Z]{2,8})\)", body):
                 acronym = m[1]
@@ -88,6 +114,10 @@ def plan(q, rows, expand):
 
 
 def signals(rows, info):
+    if not set(info["intents"]) & {"definition", "summary", "comparison", "tradeoffs"}:
+        for row in rows.values():
+            row.update(signals={}, boost=0)
+        return
     repeated = Counter()
     for row in rows.values():
         lines = row["body"].splitlines()

@@ -1,0 +1,1776 @@
+{
+  "id": "034828f3712b4056a1038a58cc86e3ed",
+  "created": "2026-12-26T15:54:39.377213+00:00",
+  "dataset": "3a97ea99d7588008159682ae37f490322ed2274fc9344121238b735a1cf3a6a9",
+  "split": "heldout",
+  "count": 20,
+  "corpus": "de341f044bd504aa14a56af7cf65a8d44af107ec457acd14856eb8bddd79c122",
+  "config": {
+    "chunk_size": 200,
+    "chunk_overlap": 30,
+    "vector_top_k": 20,
+    "bm25_top_k": 20,
+    "rerank_top_k": 15,
+    "final_context_k": 4,
+    "rrf_k": 60
+  },
+  "embedding": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41:200:30",
+  "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2@233902d25c440f23af6f7d6e94d2946bac0bee0a",
+  "hardware": [
+    "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "x86_64",
+    16
+  ],
+  "summary": {
+    "rerank": {
+      "Context coverage": 0.63889,
+      "Hit@1": 0.33333,
+      "Hit@5": 0.72222,
+      "MRR": 0.5244,
+      "MRR@5": 0.51111,
+      "NDCG@5": 0.58247,
+      "Precision@5": 0.14444,
+      "Recall@5": 0.69444,
+      "p50 ms": 410.64,
+      "p95 ms": 450.28,
+      "abstention precision": 1.0,
+      "abstention recall": 1.0,
+      "citation validity": 0.6842105263157895,
+      "citation coverage": 0.6842105263157895,
+      "provider_errors": 0,
+      "unavailable": 1,
+      "correctness": null,
+      "completeness": null,
+      "claim_faithfulness": null,
+      "completion_attempts": 21,
+      "prompt_tokens": 21532,
+      "generated_tokens": 1585,
+      "generation p50 ms": 30799.08,
+      "generation p95 ms": 44897.75
+    }
+  },
+  "generation": "qwen2.5:7b",
+  "results": [
+    {
+      "id": "sbert-01",
+      "split": "heldout",
+      "category": "definition",
+      "question": "What network structures does Sentence-BERT use to derive sentence embeddings?",
+      "expected": "Siamese and triplet structures.",
+      "evidence": [
+        {
+          "page": 1,
+          "file": "sbert.pdf",
+          "line": null,
+          "text": "siamese and triplet"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 441.85,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "sbert.pdf",
+          "line": 16,
+          "page": 1,
+          "position": 1
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 32,
+          "page": 1,
+          "position": 2
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 58,
+          "page": 2,
+          "position": 10
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 65,
+          "page": 1,
+          "position": 4
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 1,
+          "page": 3,
+          "position": 14
+        }
+      ],
+      "failed": "",
+      "generation_ms": 35882.88,
+      "warning": null,
+      "provider_error": null,
+      "completion_attempts": 1,
+      "prompt_tokens": 983,
+      "generated_tokens": 101,
+      "citations": {
+        "S1": [
+          "sbert.pdf",
+          1,
+          1
+        ]
+      },
+      "answer": "Sentence-BERT (SBERT) uses siamese and triplet network structures to derive sentence embeddings. Siamese networks are used to compare pairs of sentences, while triplet networks involve a positive pair, a negative pair, and a query sentence to learn meaningful embeddings. These architectures enable SBERT to produce semantically meaningful sentence vectors that can be compared using cosine-similarity, reducing the computational effort significantly. [S1]",
+      "status": "answered",
+      "attempts": [
+        {
+          "claims": 1,
+          "references": 1,
+          "valid": 1,
+          "covered": 1
+        }
+      ],
+      "claims": 1,
+      "references": 1,
+      "valid": 1,
+      "covered": 1
+    },
+    {
+      "id": "sbert-02",
+      "split": "heldout",
+      "category": "fact",
+      "question": "Which similarity measure compares SBERT sentence embeddings in the abstract?",
+      "expected": "Cosine similarity.",
+      "evidence": [
+        {
+          "page": 1,
+          "file": "sbert.pdf",
+          "line": null,
+          "text": "cosine-similarity"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 385.87,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0.07692307692307693,
+        "MRR@5": 0,
+        "NDCG@5": 0.0,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "sbert.pdf",
+          "line": 15,
+          "page": 2,
+          "position": 7
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 1,
+          "page": 2,
+          "position": 6
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 106,
+          "page": 4,
+          "position": 22
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 30,
+          "page": 2,
+          "position": 8
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 139,
+          "page": 4,
+          "position": 24
+        }
+      ],
+      "failed": "Incomplete retrieval",
+      "generation_ms": 25778.02,
+      "warning": null,
+      "provider_error": null,
+      "completion_attempts": 1,
+      "prompt_tokens": 1010,
+      "generated_tokens": 51,
+      "citations": {
+        "S3": [
+          "sbert.pdf",
+          4,
+          22
+        ]
+      },
+      "answer": "SBERT uses cosine similarity to compare the similarity between two sentence embeddings in the abstract. This is evaluated on Semantic Textual Similarity (STS) tasks. [S3]",
+      "status": "answered",
+      "attempts": [
+        {
+          "claims": 1,
+          "references": 1,
+          "valid": 1,
+          "covered": 1
+        }
+      ],
+      "claims": 1,
+      "references": 1,
+      "valid": 1,
+      "covered": 1
+    },
+    {
+      "id": "sbert-03",
+      "split": "heldout",
+      "category": "architecture",
+      "question": "What is shared between the two BERT networks in the SBERT classification architecture?",
+      "expected": "The network weights.",
+      "evidence": [
+        {
+          "page": 3,
+          "file": "sbert.pdf",
+          "line": null,
+          "text": "have tied weights"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 409.05,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "sbert.pdf",
+          "line": 1,
+          "page": 3,
+          "position": 14
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 16,
+          "page": 1,
+          "position": 1
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 32,
+          "page": 1,
+          "position": 2
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 42,
+          "page": 3,
+          "position": 16
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 65,
+          "page": 1,
+          "position": 4
+        }
+      ],
+      "failed": "",
+      "generation_ms": 35478.41,
+      "warning": "Some unsupported claims were removed.",
+      "provider_error": null,
+      "completion_attempts": 1,
+      "prompt_tokens": 964,
+      "generated_tokens": 57,
+      "citations": {
+        "S1": [
+          "sbert.pdf",
+          3,
+          14
+        ]
+      },
+      "answer": "The two BERT networks in the SBERT architecture share tied weights, forming a siamese network structure. [S1]",
+      "status": "partial",
+      "attempts": [
+        {
+          "claims": 1,
+          "references": 1,
+          "valid": 0,
+          "covered": 0
+        }
+      ],
+      "claims": 1,
+      "references": 1,
+      "valid": 0,
+      "covered": 0
+    },
+    {
+      "id": "sbert-04",
+      "split": "heldout",
+      "category": "method",
+      "question": "Which pooling strategy is the SBERT default?",
+      "expected": "Mean pooling.",
+      "evidence": [
+        {
+          "page": 3,
+          "file": "sbert.pdf",
+          "line": null,
+          "text": "uration is MEAN"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 401.65,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "sbert.pdf",
+          "line": 25,
+          "page": 3,
+          "position": 15
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 92,
+          "page": 4,
+          "position": 21
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 160,
+          "page": 7,
+          "position": 48
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 135,
+          "page": 7,
+          "position": 47
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 14,
+          "page": 8,
+          "position": 51
+        }
+      ],
+      "failed": "",
+      "generation_ms": 43955.53,
+      "warning": null,
+      "provider_error": null,
+      "completion_attempts": 1,
+      "prompt_tokens": 1081,
+      "generated_tokens": 87,
+      "citations": {
+        "S1": [
+          "sbert.pdf",
+          3,
+          15
+        ]
+      },
+      "answer": "The default pooling strategy for SBERT is MEAN. This is explicitly stated in the document, where it mentions 'Our default pooling strategy is MEAN.' and also noted that 'SBERT can be tuned in less than 20 minutes, while yielding better results than comparable sentence embedding methods. The default configuration is MEAN.' [S1]",
+      "status": "answered",
+      "attempts": [
+        {
+          "claims": 1,
+          "references": 1,
+          "valid": 1,
+          "covered": 1
+        }
+      ],
+      "claims": 1,
+      "references": 1,
+      "valid": 1,
+      "covered": 1
+    },
+    {
+      "id": "sbert-05",
+      "split": "heldout",
+      "category": "math",
+      "question": "What distance metric and margin does the SBERT triplet objective use in the experiments?",
+      "expected": "Euclidean distance and margin 1.",
+      "evidence": [
+        {
+          "page": 3,
+          "file": "sbert.pdf",
+          "line": null,
+          "text": "Euclidean distance and we set"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 410.58,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "sbert.pdf",
+          "line": 81,
+          "page": 3,
+          "position": 18
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 58,
+          "page": 6,
+          "position": 37
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 21,
+          "page": 12,
+          "position": 85
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 91,
+          "page": 8,
+          "position": 55
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 42,
+          "page": 3,
+          "position": 16
+        }
+      ],
+      "failed": "",
+      "generation_ms": 27920.96,
+      "warning": null,
+      "provider_error": null,
+      "completion_attempts": 1,
+      "prompt_tokens": 961,
+      "generated_tokens": 68,
+      "citations": {
+        "S1": [
+          "sbert.pdf",
+          3,
+          18
+        ]
+      },
+      "answer": "The SBERT triplet objective uses Euclidean distance as the distance metric and a margin of 1 in the experiments. This setup ensures that the positive example is at least 1 unit closer to the anchor sentence embedding compared to the negative example. [S1]",
+      "status": "answered",
+      "attempts": [
+        {
+          "claims": 1,
+          "references": 1,
+          "valid": 1,
+          "covered": 1
+        }
+      ],
+      "claims": 1,
+      "references": 1,
+      "valid": 1,
+      "covered": 1
+    },
+    {
+      "id": "sbert-06",
+      "split": "heldout",
+      "category": "comparison",
+      "question": "Compare SNLI and MultiNLI training set sizes in Sentence-BERT.",
+      "expected": "570,000 and 430,000 sentence pairs respectively.",
+      "evidence": [
+        {
+          "page": 4,
+          "file": "sbert.pdf",
+          "line": null,
+          "text": "570,000 sentence pairs"
+        },
+        {
+          "page": 4,
+          "file": "sbert.pdf",
+          "line": null,
+          "text": "430,000 sentence pairs"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 396.32,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": null,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "sbert.pdf",
+          "line": 92,
+          "page": 4,
+          "position": 21
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 1,
+          "page": 3,
+          "position": 14
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 86,
+          "page": 2,
+          "position": 12
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 107,
+          "page": 5,
+          "position": 33
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 58,
+          "page": 2,
+          "position": 10
+        }
+      ],
+      "failed": "",
+      "generation_ms": 30434.56,
+      "warning": null,
+      "provider_error": null,
+      "completion_attempts": 1,
+      "prompt_tokens": 1088,
+      "generated_tokens": 70,
+      "citations": {
+        "S1": [
+          "sbert.pdf",
+          4,
+          21
+        ]
+      },
+      "answer": "The SNLI training dataset contains 570,000 sentence pairs, while MultiNLI has 430,000 sentence pairs. This indicates that SNLI has a larger training set size compared to MultiNLI. [S1]",
+      "status": "answered",
+      "attempts": [
+        {
+          "claims": 1,
+          "references": 1,
+          "valid": 1,
+          "covered": 1
+        }
+      ],
+      "claims": 1,
+      "references": 1,
+      "valid": 1,
+      "covered": 1
+    },
+    {
+      "id": "sbert-07",
+      "split": "heldout",
+      "category": "result",
+      "question": "How long did finding the most similar pair take with BERT versus SBERT?",
+      "expected": "About 65 hours versus about five seconds.",
+      "evidence": [
+        {
+          "page": 1,
+          "file": "sbert.pdf",
+          "line": null,
+          "text": "65 hours with BERT"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 410.61,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 0.5,
+        "MRR@5": 0.5,
+        "NDCG@5": 0.6309297535714575,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "sbert.pdf",
+          "line": 1,
+          "page": 2,
+          "position": 6
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 16,
+          "page": 1,
+          "position": 1
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 49,
+          "page": 1,
+          "position": 3
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 112,
+          "page": 8,
+          "position": 56
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 1,
+          "page": 1,
+          "position": 0
+        }
+      ],
+      "failed": "",
+      "generation_ms": 31201.1,
+      "warning": null,
+      "provider_error": null,
+      "completion_attempts": 1,
+      "prompt_tokens": 1001,
+      "generated_tokens": 84,
+      "citations": {
+        "S1": [
+          "sbert.pdf",
+          2,
+          6
+        ]
+      },
+      "answer": "Finding the most similar pair took significantly less time with SBERT compared to BERT. Specifically, for a collection of 10,000 sentences, BERT required approximately 65 hours, whereas SBERT reduced this computation to about 5 seconds due to its optimized sentence embedding and cosine similarity calculation methods. [S1]",
+      "status": "answered",
+      "attempts": [
+        {
+          "claims": 1,
+          "references": 1,
+          "valid": 1,
+          "covered": 1
+        }
+      ],
+      "claims": 1,
+      "references": 1,
+      "valid": 1,
+      "covered": 1
+    },
+    {
+      "id": "sbert-08",
+      "split": "heldout",
+      "category": "limitation",
+      "question": "Why is conventional BERT impractical for similarity search over 10,000 sentences?",
+      "expected": "Pairwise scoring requires roughly 50 million inference computations.",
+      "evidence": [
+        {
+          "page": 1,
+          "file": "sbert.pdf",
+          "line": null,
+          "text": "50 million inference"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 414.93,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 0.5,
+        "MRR@5": 0.5,
+        "NDCG@5": 0.6309297535714575,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "sbert.pdf",
+          "line": 49,
+          "page": 1,
+          "position": 3
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 1,
+          "page": 1,
+          "position": 0
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 1,
+          "page": 2,
+          "position": 6
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 16,
+          "page": 1,
+          "position": 1
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 65,
+          "page": 1,
+          "position": 4
+        }
+      ],
+      "failed": "",
+      "generation_ms": 40503.05,
+      "warning": "Some unsupported claims were removed.",
+      "provider_error": null,
+      "completion_attempts": 1,
+      "prompt_tokens": 1051,
+      "generated_tokens": 119,
+      "citations": {
+        "S1": [
+          "sbert.pdf",
+          1,
+          3
+        ]
+      },
+      "answer": "This computational demand makes it unsuitable for real-time or frequent similarity searches. [S1]",
+      "status": "partial",
+      "attempts": [
+        {
+          "claims": 1,
+          "references": 1,
+          "valid": 0,
+          "covered": 0
+        }
+      ],
+      "claims": 1,
+      "references": 1,
+      "valid": 0,
+      "covered": 0
+    },
+    {
+      "id": "sbert-09",
+      "split": "heldout",
+      "category": "multi",
+      "question": "What default pooling and similarity measure are used for SBERT embeddings?",
+      "expected": "Mean pooling and cosine similarity.",
+      "evidence": [
+        {
+          "page": 3,
+          "file": "sbert.pdf",
+          "line": null,
+          "text": "uration is MEAN"
+        },
+        {
+          "page": 1,
+          "file": "sbert.pdf",
+          "line": null,
+          "text": "cosine-similarity"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 407.75,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 1,
+        "Recall@5": 0.5,
+        "Precision@5": 0.2,
+        "MRR": 0.5,
+        "MRR@5": 0.5,
+        "NDCG@5": null,
+        "Context coverage": 0.5
+      },
+      "passages": [
+        {
+          "file": "sbert.pdf",
+          "line": 91,
+          "page": 8,
+          "position": 55
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 25,
+          "page": 3,
+          "position": 15
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 42,
+          "page": 3,
+          "position": 16
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 114,
+          "page": 7,
+          "position": 46
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 15,
+          "page": 2,
+          "position": 7
+        }
+      ],
+      "failed": "Incomplete retrieval",
+      "generation_ms": 30357.23,
+      "warning": "Some unsupported claims were removed.",
+      "provider_error": null,
+      "completion_attempts": 1,
+      "prompt_tokens": 987,
+      "generated_tokens": 78,
+      "citations": {
+        "S2": [
+          "sbert.pdf",
+          3,
+          15
+        ]
+      },
+      "answer": "SBERT uses the MEAN pooling strategy by default to derive a fixed-sized sentence embedding from BERT outputs. The similarity measure used is cosine-similarity, as it is suitable for comparing sentence embeddings produced by SBERT. [S2]",
+      "status": "partial",
+      "attempts": [
+        {
+          "claims": 1,
+          "references": 1,
+          "valid": 0,
+          "covered": 0
+        }
+      ],
+      "claims": 1,
+      "references": 1,
+      "valid": 0,
+      "covered": 0
+    },
+    {
+      "id": "sbert-10",
+      "split": "heldout",
+      "category": "missing",
+      "question": "How much did the Sentence-BERT authors pay for their office rent?",
+      "expected": null,
+      "evidence": [],
+      "mode": "rerank",
+      "ms": 373.48,
+      "scores": {},
+      "passages": [
+        {
+          "file": "sbert.pdf",
+          "line": 1,
+          "page": 1,
+          "position": 0
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 91,
+          "page": 8,
+          "position": 55
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 16,
+          "page": 1,
+          "position": 1
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 58,
+          "page": 2,
+          "position": 10
+        },
+        {
+          "file": "bert.pdf",
+          "line": 1,
+          "page": 4,
+          "position": 19
+        }
+      ],
+      "failed": "",
+      "generation_ms": 16654.55,
+      "warning": null,
+      "provider_error": null,
+      "completion_attempts": 1,
+      "prompt_tokens": 995,
+      "generated_tokens": 14,
+      "citations": {},
+      "answer": "I couldn't find enough evidence in the selected documents to answer this question.",
+      "status": "insufficient",
+      "attempts": [
+        {
+          "claims": 0,
+          "references": 0,
+          "valid": 0,
+          "covered": 0
+        }
+      ],
+      "claims": 0,
+      "references": 0,
+      "valid": 0,
+      "covered": 0
+    },
+    {
+      "id": "dpr-01",
+      "split": "heldout",
+      "category": "definition",
+      "question": "What does DPR stand for in open-domain QA?",
+      "expected": "Dense Passage Retrieval.",
+      "evidence": [
+        {
+          "page": 1,
+          "file": "dpr.pdf",
+          "line": null,
+          "text": "Dense Passage Retrieval for Open-Domain"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 435.6,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0,
+        "MRR@5": 0,
+        "NDCG@5": 0.0,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "dpr.pdf",
+          "line": 76,
+          "page": 2,
+          "position": 11
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 18,
+          "page": 1,
+          "position": 1
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 58,
+          "page": 9,
+          "position": 64
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 90,
+          "page": 8,
+          "position": 55
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 92,
+          "page": 2,
+          "position": 12
+        }
+      ],
+      "failed": "Incomplete retrieval",
+      "generation_ms": 30693.09,
+      "warning": null,
+      "provider_error": null,
+      "completion_attempts": 1,
+      "prompt_tokens": 1038,
+      "generated_tokens": 75,
+      "citations": {
+        "S1": [
+          "dpr.pdf",
+          2,
+          11
+        ]
+      },
+      "answer": "DPR stands for Dense Passage Retriever. This is an approach used in open-domain QA to efficiently retrieve top-k relevant passages from a large corpus of text given an input question. The DPR model indexes all passages in a low-dimensional space, allowing fast retrieval at runtime. [S1]",
+      "status": "answered",
+      "attempts": [
+        {
+          "claims": 1,
+          "references": 1,
+          "valid": 1,
+          "covered": 1
+        }
+      ],
+      "claims": 1,
+      "references": 1,
+      "valid": 1,
+      "covered": 1
+    },
+    {
+      "id": "dpr-02",
+      "split": "heldout",
+      "category": "architecture",
+      "question": "Which encoders does DPR use for questions and passages?",
+      "expected": "Two independent uncased BERT base networks.",
+      "evidence": [
+        {
+          "page": 3,
+          "file": "dpr.pdf",
+          "line": null,
+          "text": "two independent BERT"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 425.62,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0,
+        "MRR@5": 0,
+        "NDCG@5": 0.0,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "dpr.pdf",
+          "line": 92,
+          "page": 2,
+          "position": 12
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 62,
+          "page": 5,
+          "position": 29
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 76,
+          "page": 2,
+          "position": 11
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 17,
+          "page": 2,
+          "position": 7
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 119,
+          "page": 4,
+          "position": 27
+        }
+      ],
+      "failed": "Incomplete retrieval",
+      "generation_ms": 33702.54,
+      "warning": null,
+      "provider_error": null,
+      "completion_attempts": 1,
+      "prompt_tokens": 1076,
+      "generated_tokens": 86,
+      "citations": {
+        "S2": [
+          "dpr.pdf",
+          5,
+          29
+        ]
+      },
+      "answer": "DPR uses two encoders: one for questions and another for passages. These encoders map text into dense vectors in a low-dimensional space to facilitate efficient retrieval of relevant passages based on input questions. The training process involves optimizing the inner products between question and passage vectors, with an objective that compares all pairs within a batch. [S2]",
+      "status": "answered",
+      "attempts": [
+        {
+          "claims": 1,
+          "references": 1,
+          "valid": 1,
+          "covered": 1
+        }
+      ],
+      "claims": 1,
+      "references": 1,
+      "valid": 1,
+      "covered": 1
+    },
+    {
+      "id": "dpr-03",
+      "split": "heldout",
+      "category": "fact",
+      "question": "Which token representation and output dimension are used in DPR?",
+      "expected": "The CLS token and 768 dimensions.",
+      "evidence": [
+        {
+          "page": 3,
+          "file": "dpr.pdf",
+          "line": null,
+          "text": "[CLS] token as the output"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 410.67,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 0.5,
+        "MRR@5": 0.5,
+        "NDCG@5": 0.6309297535714575,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "dpr.pdf",
+          "line": 119,
+          "page": 4,
+          "position": 27
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 32,
+          "page": 3,
+          "position": 16
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 92,
+          "page": 2,
+          "position": 12
+        },
+        {
+          "file": "rag.pdf",
+          "line": 41,
+          "page": 3,
+          "position": 14
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 76,
+          "page": 2,
+          "position": 11
+        }
+      ],
+      "failed": "",
+      "generation_ms": 30125.33,
+      "warning": "Some unsupported claims were removed.",
+      "provider_error": null,
+      "completion_attempts": 1,
+      "prompt_tokens": 906,
+      "generated_tokens": 83,
+      "citations": {
+        "S2": [
+          "rag.pdf",
+          3,
+          14
+        ]
+      },
+      "answer": "The query encoder also uses BERTBASE to produce query embeddings. During inference, these embeddings are used to retrieve top-k relevant passages based on their similarity. [S2]",
+      "status": "partial",
+      "attempts": [
+        {
+          "claims": 1,
+          "references": 1,
+          "valid": 0,
+          "covered": 0
+        }
+      ],
+      "claims": 1,
+      "references": 1,
+      "valid": 0,
+      "covered": 0
+    },
+    {
+      "id": "dpr-04",
+      "split": "heldout",
+      "category": "math",
+      "question": "How does DPR compute similarity between a question and a passage?",
+      "expected": "The dot product of their embedding vectors.",
+      "evidence": [
+        {
+          "page": 3,
+          "file": "dpr.pdf",
+          "line": null,
+          "text": "dot product of their vectors"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 434.65,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "dpr.pdf",
+          "line": 1,
+          "page": 3,
+          "position": 14
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 76,
+          "page": 2,
+          "position": 11
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 17,
+          "page": 2,
+          "position": 7
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 92,
+          "page": 2,
+          "position": 12
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 62,
+          "page": 5,
+          "position": 29
+        }
+      ],
+      "failed": "",
+      "generation_ms": 39368.28,
+      "warning": null,
+      "provider_error": null,
+      "completion_attempts": 1,
+      "prompt_tokens": 1020,
+      "generated_tokens": 117,
+      "citations": {
+        "S1": [
+          "dpr.pdf",
+          3,
+          14
+        ]
+      },
+      "answer": "DPR computes similarity between a question and a passage by mapping both the question and the passage into a d-dimensional vector space using encoders EQ(\u00b7) for questions and EP(\u00b7) for passages. The similarity is then calculated as the dot product of these vectors, sim(q, p) = EQ(q)\u22baEP(p). This method leverages inner products to optimize retrieval efficiency and accuracy, focusing on maximizing the inner products between question and relevant passage vectors during training. [S1]",
+      "status": "answered",
+      "attempts": [
+        {
+          "claims": 1,
+          "references": 1,
+          "valid": 1,
+          "covered": 1
+        }
+      ],
+      "claims": 1,
+      "references": 1,
+      "valid": 1,
+      "covered": 1
+    },
+    {
+      "id": "dpr-05",
+      "split": "heldout",
+      "category": "method",
+      "question": "How does DPR choose BM25 negative examples?",
+      "expected": "High-ranking lexical matches that lack the answer.",
+      "evidence": [
+        {
+          "page": 3,
+          "file": "dpr.pdf",
+          "line": null,
+          "text": "top passages returned by BM25"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 412.69,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0.09090909090909091,
+        "MRR@5": 0,
+        "NDCG@5": 0.0,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "dpr.pdf",
+          "line": 135,
+          "page": 5,
+          "position": 37
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 1,
+          "page": 6,
+          "position": 39
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 62,
+          "page": 5,
+          "position": 29
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 35,
+          "page": 12,
+          "position": 86
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 96,
+          "page": 12,
+          "position": 88
+        }
+      ],
+      "failed": "Incomplete retrieval",
+      "generation_ms": 29937.47,
+      "warning": null,
+      "provider_error": null,
+      "completion_attempts": 1,
+      "prompt_tokens": 1079,
+      "generated_tokens": 69,
+      "citations": {
+        "S3": [
+          "dpr.pdf",
+          5,
+          29
+        ]
+      },
+      "answer": "DPR uses BM25 to select negative examples during training, specifically adding one additional BM25-negative passage per question in the batch. This approach helps improve retrieval accuracy by leveraging both DPR's semantic strengths and BM25's keyword sensitivity. [S3]",
+      "status": "answered",
+      "attempts": [
+        {
+          "claims": 1,
+          "references": 1,
+          "valid": 1,
+          "covered": 1
+        }
+      ],
+      "claims": 1,
+      "references": 1,
+      "valid": 1,
+      "covered": 1
+    },
+    {
+      "id": "dpr-06",
+      "split": "heldout",
+      "category": "comparison",
+      "question": "How do random and gold negative passages differ in DPR training?",
+      "expected": "Random negatives come from the corpus and gold negatives are positives for other questions.",
+      "evidence": [
+        {
+          "page": 3,
+          "file": "dpr.pdf",
+          "line": null,
+          "text": "any random passage"
+        },
+        {
+          "page": 3,
+          "file": "dpr.pdf",
+          "line": null,
+          "text": "positive passages paired"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 432.09,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 0.2,
+        "MRR@5": 0.2,
+        "NDCG@5": null,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "dpr.pdf",
+          "line": 101,
+          "page": 4,
+          "position": 26
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 62,
+          "page": 5,
+          "position": 29
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 119,
+          "page": 4,
+          "position": 27
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 35,
+          "page": 12,
+          "position": 86
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 91,
+          "page": 3,
+          "position": 19
+        }
+      ],
+      "failed": "",
+      "generation_ms": 30905.07,
+      "warning": null,
+      "provider_error": null,
+      "completion_attempts": 1,
+      "prompt_tokens": 974,
+      "generated_tokens": 82,
+      "citations": {
+        "S2": [
+          "dpr.pdf",
+          5,
+          29
+        ]
+      },
+      "answer": "In DPR training, random negative passages are not explicitly mentioned but gold negative passages are used as an additional BM25 retrieval result for each question. These gold negatives help in distinguishing relevant from irrelevant passages more effectively during training. The gold negatives contain answers while the random ones do not, aiding in better model learning. [S2]",
+      "status": "answered",
+      "attempts": [
+        {
+          "claims": 1,
+          "references": 1,
+          "valid": 1,
+          "covered": 1
+        }
+      ],
+      "claims": 1,
+      "references": 1,
+      "valid": 1,
+      "covered": 1
+    },
+    {
+      "id": "dpr-07",
+      "split": "heldout",
+      "category": "result",
+      "question": "What absolute top-20 passage retrieval accuracy improvement over Lucene BM25 does DPR report?",
+      "expected": "9 to 19 percentage points.",
+      "evidence": [
+        {
+          "page": 1,
+          "file": "dpr.pdf",
+          "line": null,
+          "text": "9%-19% absolute"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 453.48,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 0.5,
+        "MRR@5": 0.5,
+        "NDCG@5": 0.6309297535714575,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "dpr.pdf",
+          "line": 62,
+          "page": 5,
+          "position": 29
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 18,
+          "page": 1,
+          "position": 1
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 35,
+          "page": 12,
+          "position": 86
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 1,
+          "page": 6,
+          "position": 39
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 51,
+          "page": 8,
+          "position": 54
+        }
+      ],
+      "failed": "Citation validation failed",
+      "generation_ms": 62799.83,
+      "warning": "Citation validation failed",
+      "provider_error": null,
+      "completion_attempts": 2,
+      "prompt_tokens": 2215,
+      "generated_tokens": 145,
+      "citations": {},
+      "answer": "I couldn't complete the research answer. The available passages are in Sources.",
+      "status": "unavailable",
+      "attempts": [
+        {
+          "claims": 1,
+          "references": 1,
+          "valid": 0,
+          "covered": 0
+        },
+        {
+          "claims": 1,
+          "references": 1,
+          "valid": 0,
+          "covered": 0
+        }
+      ],
+      "claims": 2,
+      "references": 2,
+      "valid": 0,
+      "covered": 0
+    },
+    {
+      "id": "dpr-08",
+      "split": "heldout",
+      "category": "limitation",
+      "question": "Why could lexical overlap favor sparse retrieval on SQuAD in the DPR study?",
+      "expected": "Annotators saw the passage before writing questions, increasing lexical overlap.",
+      "evidence": [
+        {
+          "page": 5,
+          "file": "dpr.pdf",
+          "line": null,
+          "text": "questions after seeing the passage"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 401.5,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 0.5,
+        "MRR@5": 0.5,
+        "NDCG@5": 0.6309297535714575,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "dpr.pdf",
+          "line": 90,
+          "page": 8,
+          "position": 55
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 135,
+          "page": 5,
+          "position": 37
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 62,
+          "page": 5,
+          "position": 29
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 76,
+          "page": 2,
+          "position": 11
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 101,
+          "page": 4,
+          "position": 26
+        }
+      ],
+      "failed": "",
+      "generation_ms": 38947.41,
+      "warning": null,
+      "provider_error": null,
+      "completion_attempts": 1,
+      "prompt_tokens": 1072,
+      "generated_tokens": 110,
+      "citations": {
+        "S2": [
+          "dpr.pdf",
+          5,
+          37
+        ]
+      },
+      "answer": "Lexical overlap favoring sparse retrieval on SQuAD is due to the nature of SQuAD questions, which are often written after seeing the passage content. This leads to a high degree of similarity between the question and the answer in the passage, making dense retrievers like DPR less effective compared to BM25. Sparse retrievals can better handle such cases by focusing on exact matches or closely related passages rather than relying heavily on lexical overlap. [S2]",
+      "status": "answered",
+      "attempts": [
+        {
+          "claims": 1,
+          "references": 1,
+          "valid": 1,
+          "covered": 1
+        }
+      ],
+      "claims": 1,
+      "references": 1,
+      "valid": 1,
+      "covered": 1
+    },
+    {
+      "id": "dpr-09",
+      "split": "heldout",
+      "category": "multi",
+      "question": "What Wikipedia snapshot and indexing library does DPR use?",
+      "expected": "December 20 2018 English Wikipedia and FAISS.",
+      "evidence": [
+        {
+          "page": 4,
+          "file": "dpr.pdf",
+          "line": null,
+          "text": "Dec. 20, 2018"
+        },
+        {
+          "page": 3,
+          "file": "dpr.pdf",
+          "line": null,
+          "text": "index them using FAISS"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 405.19,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0.07142857142857142,
+        "MRR@5": 0,
+        "NDCG@5": null,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "dpr.pdf",
+          "line": 92,
+          "page": 2,
+          "position": 12
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 119,
+          "page": 4,
+          "position": 27
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 76,
+          "page": 2,
+          "position": 11
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 51,
+          "page": 8,
+          "position": 54
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 90,
+          "page": 8,
+          "position": 55
+        }
+      ],
+      "failed": "Incomplete retrieval",
+      "generation_ms": 29862.7,
+      "warning": null,
+      "provider_error": null,
+      "completion_attempts": 1,
+      "prompt_tokens": 995,
+      "generated_tokens": 75,
+      "citations": {
+        "S1": [
+          "dpr.pdf",
+          2,
+          12
+        ]
+      },
+      "answer": "DPR uses a dense passage retriever to index passages from Wikipedia for efficient retrieval of top k relevant passages. The library used for indexing is not explicitly mentioned in the provided evidence, but it involves mapping text passages into a low-dimensional space and building an index for retrieval purposes. [S1]",
+      "status": "answered",
+      "attempts": [
+        {
+          "claims": 1,
+          "references": 1,
+          "valid": 1,
+          "covered": 1
+        }
+      ],
+      "claims": 1,
+      "references": 1,
+      "valid": 1,
+      "covered": 1
+    },
+    {
+      "id": "dpr-10",
+      "split": "heldout",
+      "category": "missing",
+      "question": "Which exact electricity tariff per kilowatt hour did the DPR authors pay?",
+      "expected": null,
+      "evidence": [],
+      "mode": "rerank",
+      "ms": 450.11,
+      "scores": {},
+      "passages": [
+        {
+          "file": "dpr.pdf",
+          "line": 51,
+          "page": 8,
+          "position": 54
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 62,
+          "page": 5,
+          "position": 29
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 119,
+          "page": 4,
+          "position": 27
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 92,
+          "page": 2,
+          "position": 12
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 76,
+          "page": 2,
+          "position": 11
+        }
+      ],
+      "failed": "",
+      "generation_ms": 17226.86,
+      "warning": null,
+      "provider_error": null,
+      "completion_attempts": 1,
+      "prompt_tokens": 1036,
+      "generated_tokens": 14,
+      "citations": {},
+      "answer": "I couldn't find enough evidence in the selected documents to answer this question.",
+      "status": "insufficient",
+      "attempts": [
+        {
+          "claims": 0,
+          "references": 0,
+          "valid": 0,
+          "covered": 0
+        }
+      ],
+      "claims": 0,
+      "references": 0,
+      "valid": 0,
+      "covered": 0
+    }
+  ],
+  "csv": "id,mode,question,ms,failure,Context coverage,Hit@1,Hit@5,MRR,MRR@5,NDCG@5,Precision@5,Recall@5\r\nsbert-01,rerank,What network structures does Sentence-BERT use to derive sentence embeddings?,441.85,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nsbert-02,rerank,Which similarity measure compares SBERT sentence embeddings in the abstract?,385.87,Incomplete retrieval,0.0,0,0,0.07692307692307693,0,0.0,0.0,0.0\r\nsbert-03,rerank,What is shared between the two BERT networks in the SBERT classification architecture?,409.05,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nsbert-04,rerank,Which pooling strategy is the SBERT default?,401.65,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nsbert-05,rerank,What distance metric and margin does the SBERT triplet objective use in the experiments?,410.58,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nsbert-06,rerank,Compare SNLI and MultiNLI training set sizes in Sentence-BERT.,396.32,,1.0,1,1,1.0,1.0,,0.2,1.0\r\nsbert-07,rerank,How long did finding the most similar pair take with BERT versus SBERT?,410.61,,1.0,0,1,0.5,0.5,0.6309297535714575,0.2,1.0\r\nsbert-08,rerank,\"Why is conventional BERT impractical for similarity search over 10,000 sentences?\",414.93,,1.0,0,1,0.5,0.5,0.6309297535714575,0.2,1.0\r\nsbert-09,rerank,What default pooling and similarity measure are used for SBERT embeddings?,407.75,Incomplete retrieval,0.5,0,1,0.5,0.5,,0.2,0.5\r\nsbert-10,rerank,How much did the Sentence-BERT authors pay for their office rent?,373.48,,,,,,,,,\r\ndpr-01,rerank,What does DPR stand for in open-domain QA?,435.6,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0\r\ndpr-02,rerank,Which encoders does DPR use for questions and passages?,425.62,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0\r\ndpr-03,rerank,Which token representation and output dimension are used in DPR?,410.67,,1.0,0,1,0.5,0.5,0.6309297535714575,0.2,1.0\r\ndpr-04,rerank,How does DPR compute similarity between a question and a passage?,434.65,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\ndpr-05,rerank,How does DPR choose BM25 negative examples?,412.69,Incomplete retrieval,0.0,0,0,0.09090909090909091,0,0.0,0.0,0.0\r\ndpr-06,rerank,How do random and gold negative passages differ in DPR training?,432.09,,0.0,0,1,0.2,0.2,,0.2,1.0\r\ndpr-07,rerank,What absolute top-20 passage retrieval accuracy improvement over Lucene BM25 does DPR report?,453.48,Citation validation failed,1.0,0,1,0.5,0.5,0.6309297535714575,0.2,1.0\r\ndpr-08,rerank,Why could lexical overlap favor sparse retrieval on SQuAD in the DPR study?,401.5,,1.0,0,1,0.5,0.5,0.6309297535714575,0.2,1.0\r\ndpr-09,rerank,What Wikipedia snapshot and indexing library does DPR use?,405.19,Incomplete retrieval,0.0,0,0,0.07142857142857142,0,,0.0,0.0\r\ndpr-10,rerank,Which exact electricity tariff per kilowatt hour did the DPR authors pay?,450.11,,,,,,,,,\r\n"
+}

@@ -68,6 +68,8 @@ def check(page):
     page.get_by_label("Question").fill("OR-492")
     click("Ask")
     expect(page.locator(".answer .prose")).not_to_contain_text("47 kPa")
+    expect(page.locator(".answer blockquote")).to_contain_text("Source excerpt")
+    expect(page.locator(".answer blockquote")).to_contain_text("47 kPa")
     page.locator(".answer summary").first.click()
     click("S1 · atlas.md")
     expect(page.locator("mark")).to_contain_text("47 kPa")

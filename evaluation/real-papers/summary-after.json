@@ -1,0 +1,55 @@
+{
+  "question": "Summarise this paper in 200 words.",
+  "window": 6000,
+  "budget": [
+    4500,
+    1200
+  ],
+  "results": {
+    "rag.pdf": {
+      "chunks": 115,
+      "calls": 1,
+      "estimated_input": 4464,
+      "estimated_mock_output": 55,
+      "output_ceiling": 1200,
+      "status": "partial",
+      "selected": 13
+    },
+    "attention.pdf": {
+      "chunks": 62,
+      "calls": 1,
+      "estimated_input": 4361,
+      "estimated_mock_output": 55,
+      "output_ceiling": 1200,
+      "status": "partial",
+      "selected": 13
+    },
+    "bert.pdf": {
+      "chunks": 104,
+      "calls": 1,
+      "estimated_input": 4451,
+      "estimated_mock_output": 55,
+      "output_ceiling": 1200,
+      "status": "partial",
+      "selected": 15
+    },
+    "sbert.pdf": {
+      "chunks": 75,
+      "calls": 1,
+      "estimated_input": 4393,
+      "estimated_mock_output": 52,
+      "output_ceiling": 1200,
+      "status": "partial",
+      "selected": 16
+    },
+    "dpr.pdf": {
+      "chunks": 94,
+      "calls": 1,
+      "estimated_input": 4185,
+      "estimated_mock_output": 53,
+      "output_ceiling": 1200,
+      "status": "partial",
+      "selected": 14
+    }
+  }
+}

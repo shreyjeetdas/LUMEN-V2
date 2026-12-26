@@ -1,0 +1,81 @@
+id,mode,question,ms,failure,Context coverage,Hit@1,Hit@5,MRR,MRR@5,NDCG@5,Precision@5,Recall@5
+sbert-01,bm25,What network structures does Sentence-BERT use to derive sentence embeddings?,34.06,,1.0,1,1,1.0,1.0,1.0,0.2,1.0
+sbert-02,bm25,Which similarity measure compares SBERT sentence embeddings in the abstract?,31.0,Incomplete retrieval,0.0,0,0,0.05555555555555555,0,0.0,0.0,0.0
+sbert-03,bm25,What is shared between the two BERT networks in the SBERT classification architecture?,37.97,,1.0,1,1,1.0,1.0,1.0,0.2,1.0
+sbert-04,bm25,Which pooling strategy is the SBERT default?,29.94,,1.0,1,1,1.0,1.0,1.0,0.2,1.0
+sbert-05,bm25,What distance metric and margin does the SBERT triplet objective use in the experiments?,30.02,,1.0,1,1,1.0,1.0,1.0,0.2,1.0
+sbert-06,bm25,Compare SNLI and MultiNLI training set sizes in Sentence-BERT.,30.91,,1.0,1,1,1.0,1.0,,0.2,1.0
+sbert-07,bm25,How long did finding the most similar pair take with BERT versus SBERT?,197.41,,1.0,0,1,0.5,0.5,0.6309297535714575,0.2,1.0
+sbert-08,bm25,"Why is conventional BERT impractical for similarity search over 10,000 sentences?",29.91,,1.0,0,1,0.5,0.5,0.6309297535714575,0.2,1.0
+sbert-09,bm25,What default pooling and similarity measure are used for SBERT embeddings?,29.79,Incomplete retrieval,0.5,0,1,0.25,0.25,,0.2,0.5
+sbert-10,bm25,How much did the Sentence-BERT authors pay for their office rent?,29.87,,,,,,,,,
+dpr-01,bm25,What does DPR stand for in open-domain QA?,29.88,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0
+dpr-02,bm25,Which encoders does DPR use for questions and passages?,29.88,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0
+dpr-03,bm25,Which token representation and output dimension are used in DPR?,29.96,Incomplete retrieval,0.0,0,0,0.07142857142857142,0,0.0,0.0,0.0
+dpr-04,bm25,How does DPR compute similarity between a question and a passage?,29.88,,1.0,1,1,1.0,1.0,1.0,0.2,1.0
+dpr-05,bm25,How does DPR choose BM25 negative examples?,29.64,Incomplete retrieval,0.0,0,0,0.05555555555555555,0,0.0,0.0,0.0
+dpr-06,bm25,How do random and gold negative passages differ in DPR training?,29.95,,1.0,0,1,0.5,0.5,,0.2,1.0
+dpr-07,bm25,What absolute top-20 passage retrieval accuracy improvement over Lucene BM25 does DPR report?,30.01,,1.0,1,1,1.0,1.0,1.0,0.2,1.0
+dpr-08,bm25,Why could lexical overlap favor sparse retrieval on SQuAD in the DPR study?,30.6,,1.0,1,1,1.0,1.0,1.0,0.2,1.0
+dpr-09,bm25,What Wikipedia snapshot and indexing library does DPR use?,30.19,Incomplete retrieval,0.0,0,0,0.06666666666666667,0,,0.0,0.0
+dpr-10,bm25,Which exact electricity tariff per kilowatt hour did the DPR authors pay?,30.71,,,,,,,,,
+sbert-01,vector,What network structures does Sentence-BERT use to derive sentence embeddings?,31.12,Incomplete retrieval,0.0,0,0,0.14285714285714285,0,0.0,0.0,0.0
+sbert-02,vector,Which similarity measure compares SBERT sentence embeddings in the abstract?,32.07,Incomplete retrieval,0.0,0,0,0.05,0,0.0,0.0,0.0
+sbert-03,vector,What is shared between the two BERT networks in the SBERT classification architecture?,38.1,,0.0,0,1,0.2,0.2,0.38685280723454163,0.2,1.0
+sbert-04,vector,Which pooling strategy is the SBERT default?,31.16,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0
+sbert-05,vector,What distance metric and margin does the SBERT triplet objective use in the experiments?,32.1,Incomplete retrieval,0.0,0,0,0.09090909090909091,0,0.0,0.0,0.0
+sbert-06,vector,Compare SNLI and MultiNLI training set sizes in Sentence-BERT.,31.6,Incomplete retrieval,0.0,0,0,0,0,,0.0,0.0
+sbert-07,vector,How long did finding the most similar pair take with BERT versus SBERT?,31.33,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0
+sbert-08,vector,"Why is conventional BERT impractical for similarity search over 10,000 sentences?",31.5,,1.0,1,1,1.0,1.0,1.0,0.2,1.0
+sbert-09,vector,What default pooling and similarity measure are used for SBERT embeddings?,32.0,Incomplete retrieval,0.0,0,0,0.08333333333333333,0,,0.0,0.0
+sbert-10,vector,How much did the Sentence-BERT authors pay for their office rent?,31.38,,,,,,,,,
+dpr-01,vector,What does DPR stand for in open-domain QA?,30.62,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0
+dpr-02,vector,Which encoders does DPR use for questions and passages?,30.68,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0
+dpr-03,vector,Which token representation and output dimension are used in DPR?,30.41,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0
+dpr-04,vector,How does DPR compute similarity between a question and a passage?,30.65,,1.0,1,1,1.0,1.0,1.0,0.2,1.0
+dpr-05,vector,How does DPR choose BM25 negative examples?,31.2,Incomplete retrieval,0.0,0,0,0.05555555555555555,0,0.0,0.0,0.0
+dpr-06,vector,How do random and gold negative passages differ in DPR training?,31.04,Incomplete retrieval,0.0,0,0,0.09090909090909091,0,,0.0,0.0
+dpr-07,vector,What absolute top-20 passage retrieval accuracy improvement over Lucene BM25 does DPR report?,31.75,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0
+dpr-08,vector,Why could lexical overlap favor sparse retrieval on SQuAD in the DPR study?,31.03,,1.0,1,1,1.0,1.0,1.0,0.2,1.0
+dpr-09,vector,What Wikipedia snapshot and indexing library does DPR use?,30.57,Incomplete retrieval,0.5,0,1,0.5,0.5,,0.2,0.5
+dpr-10,vector,Which exact electricity tariff per kilowatt hour did the DPR authors pay?,30.44,,,,,,,,,
+sbert-01,hybrid,What network structures does Sentence-BERT use to derive sentence embeddings?,40.17,,1.0,0,1,0.3333333333333333,0.3333333333333333,0.5,0.2,1.0
+sbert-02,hybrid,Which similarity measure compares SBERT sentence embeddings in the abstract?,40.62,Incomplete retrieval,0.0,0,0,0.06666666666666667,0,0.0,0.0,0.0
+sbert-03,hybrid,What is shared between the two BERT networks in the SBERT classification architecture?,68.59,,1.0,1,1,1.0,1.0,1.0,0.2,1.0
+sbert-04,hybrid,Which pooling strategy is the SBERT default?,40.15,,1.0,0,1,0.25,0.25,0.43067655807339306,0.2,1.0
+sbert-05,hybrid,What distance metric and margin does the SBERT triplet objective use in the experiments?,40.69,,1.0,0,1,0.25,0.25,0.43067655807339306,0.2,1.0
+sbert-06,hybrid,Compare SNLI and MultiNLI training set sizes in Sentence-BERT.,42.37,Incomplete retrieval,0.0,0,0,0.16666666666666666,0,,0.0,0.0
+sbert-07,hybrid,How long did finding the most similar pair take with BERT versus SBERT?,41.36,Incomplete retrieval,0.0,0,0,0.1,0,0.0,0.0,0.0
+sbert-08,hybrid,"Why is conventional BERT impractical for similarity search over 10,000 sentences?",40.52,,1.0,1,1,1.0,1.0,1.0,0.2,1.0
+sbert-09,hybrid,What default pooling and similarity measure are used for SBERT embeddings?,42.02,Incomplete retrieval,0.5,0,1,0.25,0.25,,0.2,0.5
+sbert-10,hybrid,How much did the Sentence-BERT authors pay for their office rent?,40.13,,,,,,,,,
+dpr-01,hybrid,What does DPR stand for in open-domain QA?,60.56,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0
+dpr-02,hybrid,Which encoders does DPR use for questions and passages?,59.83,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0
+dpr-03,hybrid,Which token representation and output dimension are used in DPR?,59.57,,0.0,0,1,0.2,0.2,0.38685280723454163,0.2,1.0
+dpr-04,hybrid,How does DPR compute similarity between a question and a passage?,60.04,,1.0,1,1,1.0,1.0,1.0,0.2,1.0
+dpr-05,hybrid,How does DPR choose BM25 negative examples?,58.83,Incomplete retrieval,0.0,0,0,0.06666666666666667,0,0.0,0.0,0.0
+dpr-06,hybrid,How do random and gold negative passages differ in DPR training?,59.98,,0.0,0,1,0.2,0.2,,0.2,1.0
+dpr-07,hybrid,What absolute top-20 passage retrieval accuracy improvement over Lucene BM25 does DPR report?,61.88,Incomplete retrieval,0.0,0,0,0.16666666666666666,0,0.0,0.0,0.0
+dpr-08,hybrid,Why could lexical overlap favor sparse retrieval on SQuAD in the DPR study?,61.23,,1.0,1,1,1.0,1.0,1.0,0.2,1.0
+dpr-09,hybrid,What Wikipedia snapshot and indexing library does DPR use?,60.37,Incomplete retrieval,0.0,0,0,0.16666666666666666,0,,0.0,0.0
+dpr-10,hybrid,Which exact electricity tariff per kilowatt hour did the DPR authors pay?,61.22,,,,,,,,,
+sbert-01,rerank,What network structures does Sentence-BERT use to derive sentence embeddings?,432.89,,1.0,1,1,1.0,1.0,1.0,0.2,1.0
+sbert-02,rerank,Which similarity measure compares SBERT sentence embeddings in the abstract?,380.67,Incomplete retrieval,0.0,0,0,0.07692307692307693,0,0.0,0.0,0.0
+sbert-03,rerank,What is shared between the two BERT networks in the SBERT classification architecture?,404.66,,1.0,1,1,1.0,1.0,1.0,0.2,1.0
+sbert-04,rerank,Which pooling strategy is the SBERT default?,360.37,,1.0,1,1,1.0,1.0,1.0,0.2,1.0
+sbert-05,rerank,What distance metric and margin does the SBERT triplet objective use in the experiments?,400.64,,1.0,1,1,1.0,1.0,1.0,0.2,1.0
+sbert-06,rerank,Compare SNLI and MultiNLI training set sizes in Sentence-BERT.,378.36,,1.0,1,1,1.0,1.0,,0.2,1.0
+sbert-07,rerank,How long did finding the most similar pair take with BERT versus SBERT?,373.67,,1.0,0,1,0.5,0.5,0.6309297535714575,0.2,1.0
+sbert-08,rerank,"Why is conventional BERT impractical for similarity search over 10,000 sentences?",380.5,,1.0,0,1,0.5,0.5,0.6309297535714575,0.2,1.0
+sbert-09,rerank,What default pooling and similarity measure are used for SBERT embeddings?,404.45,Incomplete retrieval,0.5,0,1,0.5,0.5,,0.2,0.5
+sbert-10,rerank,How much did the Sentence-BERT authors pay for their office rent?,370.18,,,,,,,,,
+dpr-01,rerank,What does DPR stand for in open-domain QA?,422.07,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0
+dpr-02,rerank,Which encoders does DPR use for questions and passages?,403.81,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0
+dpr-03,rerank,Which token representation and output dimension are used in DPR?,398.4,,1.0,0,1,0.5,0.5,0.6309297535714575,0.2,1.0
+dpr-04,rerank,How does DPR compute similarity between a question and a passage?,398.44,,1.0,1,1,1.0,1.0,1.0,0.2,1.0
+dpr-05,rerank,How does DPR choose BM25 negative examples?,391.7,Incomplete retrieval,0.0,0,0,0.09090909090909091,0,0.0,0.0,0.0
+dpr-06,rerank,How do random and gold negative passages differ in DPR training?,399.06,,0.0,0,1,0.2,0.2,,0.2,1.0
+dpr-07,rerank,What absolute top-20 passage retrieval accuracy improvement over Lucene BM25 does DPR report?,431.95,,1.0,0,1,0.5,0.5,0.6309297535714575,0.2,1.0
+dpr-08,rerank,Why could lexical overlap favor sparse retrieval on SQuAD in the DPR study?,400.69,,1.0,0,1,0.5,0.5,0.6309297535714575,0.2,1.0
+dpr-09,rerank,What Wikipedia snapshot and indexing library does DPR use?,399.56,Incomplete retrieval,0.0,0,0,0.07142857142857142,0,,0.0,0.0
+dpr-10,rerank,Which exact electricity tariff per kilowatt hour did the DPR authors pay?,399.01,,,,,,,,,

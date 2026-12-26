@@ -165,6 +165,30 @@ def context(q, hits, window, system=None, output=None, diagnostics=None):
     return prompt, sources, len(hits) - len(sources)
 
 
+def excerpt(question, links):
+    """Return one verbatim, visibly separate source preview, never an answer claim."""
+    from .ranking import terms
+
+    stop = set(
+        "what which where when how who why does did can could would please tell explain show give from have about according paper document this that these those there their with were was are the and for used exact model study research".split()
+    )
+    wanted = {w for w in terms(question) if len(w) > 2 and w not in stop}
+    if not wanted:
+        return None
+    best = None
+    high = 0
+    for key, row in links.items():
+        for line in re.split(r"(?<=[.!?])\s+|\n(?=#)|(?<=\n)(?=[A-Z])", row["body"]):
+            line = line.strip()
+            if not 24 <= len(line) <= 400 or line.startswith("#"):
+                continue
+            score = len(wanted.intersection(terms(line)))
+            if score > high and score >= min(2, len(wanted)):
+                high = score
+                best = dict(source=key, text=line)
+    return best
+
+
 def general_text(text):
     return re.sub(r"\[\s*[sS]\d+\s*\]", "", text).strip()
 

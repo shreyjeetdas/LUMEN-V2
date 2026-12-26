@@ -1,0 +1,7174 @@
+{
+  "id": "5a8117334d9f40c2b90ca2d77c5d7f06",
+  "created": "2026-12-26T16:06:13.009430+00:00",
+  "dataset": "f921a6d0dc49b76069889dd7e67a2a988a20ca26257b3599fa85d1c89bf0b9cb",
+  "split": "dev",
+  "count": 30,
+  "corpus": "de341f044bd504aa14a56af7cf65a8d44af107ec457acd14856eb8bddd79c122",
+  "config": {
+    "chunk_size": 200,
+    "chunk_overlap": 30,
+    "vector_top_k": 20,
+    "bm25_top_k": 20,
+    "rerank_top_k": 15,
+    "final_context_k": 4,
+    "rrf_k": 60
+  },
+  "embedding": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41:200:30",
+  "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2@233902d25c440f23af6f7d6e94d2946bac0bee0a",
+  "hardware": [
+    "Linux-7.0.0-48-generic-x86_64-with-glibc2.43",
+    "x86_64",
+    16
+  ],
+  "summary": {
+    "bm25": {
+      "Context coverage": 0.61111,
+      "Hit@1": 0.37037,
+      "Hit@5": 0.66667,
+      "MRR": 0.48183,
+      "MRR@5": 0.46728,
+      "NDCG@5": 0.5468,
+      "Precision@5": 0.13333,
+      "Recall@5": 0.62963,
+      "p50 ms": 29.7,
+      "p95 ms": 38.29,
+      "abstention precision": null,
+      "abstention recall": null,
+      "citation validity": null,
+      "citation coverage": null
+    },
+    "vector": {
+      "Context coverage": 0.46296,
+      "Hit@1": 0.37037,
+      "Hit@5": 0.51852,
+      "MRR": 0.44673,
+      "MRR@5": 0.42716,
+      "NDCG@5": 0.46453,
+      "Precision@5": 0.1037,
+      "Recall@5": 0.5,
+      "p50 ms": 30.9,
+      "p95 ms": 31.77,
+      "abstention precision": null,
+      "abstention recall": null,
+      "citation validity": null,
+      "citation coverage": null
+    },
+    "hybrid": {
+      "Context coverage": 0.57407,
+      "Hit@1": 0.40741,
+      "Hit@5": 0.62963,
+      "MRR": 0.51249,
+      "MRR@5": 0.49815,
+      "NDCG@5": 0.55589,
+      "Precision@5": 0.12593,
+      "Recall@5": 0.61111,
+      "p50 ms": 41.0,
+      "p95 ms": 60.52,
+      "abstention precision": null,
+      "abstention recall": null,
+      "citation validity": null,
+      "citation coverage": null
+    },
+    "rerank": {
+      "Context coverage": 0.68519,
+      "Hit@1": 0.40741,
+      "Hit@5": 0.7037,
+      "MRR": 0.54321,
+      "MRR@5": 0.53395,
+      "NDCG@5": 0.60772,
+      "Precision@5": 0.14074,
+      "Recall@5": 0.68519,
+      "p50 ms": 383.12,
+      "p95 ms": 431.8,
+      "abstention precision": null,
+      "abstention recall": null,
+      "citation validity": null,
+      "citation coverage": null
+    }
+  },
+  "generation": null,
+  "results": [
+    {
+      "id": "rag-01",
+      "split": "dev",
+      "category": "definition",
+      "question": "What two forms of memory does retrieval-augmented generation combine?",
+      "expected": "A parametric sequence model and a non-parametric vector index.",
+      "evidence": [
+        {
+          "page": 1,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "parametric memory is a pre-trained"
+        }
+      ],
+      "mode": "bm25",
+      "ms": 35.94,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 12,
+          "page": 1,
+          "position": 1
+        },
+        {
+          "file": "rag.pdf",
+          "line": 51,
+          "page": 2,
+          "position": 6
+        },
+        {
+          "file": "rag.pdf",
+          "line": 60,
+          "page": 3,
+          "position": 16
+        },
+        {
+          "file": "rag.pdf",
+          "line": 33,
+          "page": 1,
+          "position": 3
+        },
+        {
+          "file": "rag.pdf",
+          "line": 42,
+          "page": 2,
+          "position": 5
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "rag-02",
+      "split": "dev",
+      "category": "fact",
+      "question": "Which generator model and parameter count does the RAG paper specify?",
+      "expected": "BART-large with 400 million parameters.",
+      "evidence": [
+        {
+          "page": 3,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "BART-large [32], a pre-trained"
+        }
+      ],
+      "mode": "bm25",
+      "ms": 40.22,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0.08333333333333333,
+        "MRR@5": 0,
+        "NDCG@5": 0.0,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 40,
+          "page": 19,
+          "position": 113
+        },
+        {
+          "file": "rag.pdf",
+          "line": 111,
+          "page": 6,
+          "position": 37
+        },
+        {
+          "file": "rag.pdf",
+          "line": 27,
+          "page": 3,
+          "position": 13
+        },
+        {
+          "file": "rag.pdf",
+          "line": 96,
+          "page": 6,
+          "position": 35
+        },
+        {
+          "file": "rag.pdf",
+          "line": 50,
+          "page": 19,
+          "position": 114
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "rag-03",
+      "split": "dev",
+      "category": "architecture",
+      "question": "What architecture does the DPR retriever in RAG follow?",
+      "expected": "A bi-encoder.",
+      "evidence": [
+        {
+          "page": 3,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "DPR follows a bi-encoder"
+        }
+      ],
+      "mode": "bm25",
+      "ms": 31.26,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 0.25,
+        "MRR@5": 0.25,
+        "NDCG@5": 0.43067655807339306,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 46,
+          "page": 5,
+          "position": 29
+        },
+        {
+          "file": "rag.pdf",
+          "line": 46,
+          "page": 4,
+          "position": 22
+        },
+        {
+          "file": "rag.pdf",
+          "line": 51,
+          "page": 2,
+          "position": 6
+        },
+        {
+          "file": "rag.pdf",
+          "line": 41,
+          "page": 3,
+          "position": 14
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 96,
+          "page": 12,
+          "position": 88
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "rag-04",
+      "split": "dev",
+      "category": "comparison",
+      "question": "How does RAG-Token differ from RAG-Sequence in passage selection?",
+      "expected": "Token-level conditioning can change passages across tokens, while sequence-level conditioning shares them across the output.",
+      "evidence": [
+        {
+          "page": 1,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "same retrieved passages across"
+        }
+      ],
+      "mode": "bm25",
+      "ms": 30.2,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0,
+        "MRR@5": 0,
+        "NDCG@5": 0.0,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "dpr.pdf",
+          "line": 32,
+          "page": 7,
+          "position": 48
+        },
+        {
+          "file": "rag.pdf",
+          "line": 1,
+          "page": 4,
+          "position": 17
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 50,
+          "page": 7,
+          "position": 49
+        },
+        {
+          "file": "rag.pdf",
+          "line": 1,
+          "page": 3,
+          "position": 11
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 96,
+          "page": 7,
+          "position": 51
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "rag-05",
+      "split": "dev",
+      "category": "math",
+      "question": "Which search operation retrieves the top K documents for a RAG query?",
+      "expected": "Maximum inner product search.",
+      "evidence": [
+        {
+          "page": 2,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "Maximum Inner Product Search"
+        }
+      ],
+      "mode": "bm25",
+      "ms": 31.51,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0.16666666666666666,
+        "MRR@5": 0,
+        "NDCG@5": 0.0,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 36,
+          "page": 4,
+          "position": 21
+        },
+        {
+          "file": "rag.pdf",
+          "line": 27,
+          "page": 4,
+          "position": 20
+        },
+        {
+          "file": "rag.pdf",
+          "line": 71,
+          "page": 7,
+          "position": 41
+        },
+        {
+          "file": "rag.pdf",
+          "line": 10,
+          "page": 18,
+          "position": 107
+        },
+        {
+          "file": "rag.pdf",
+          "line": 1,
+          "page": 18,
+          "position": 106
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "rag-06",
+      "split": "dev",
+      "category": "method",
+      "question": "Which components are fine-tuned and which remain fixed in RAG?",
+      "expected": "The query encoder and generator are tuned. The document encoder and index stay fixed.",
+      "evidence": [
+        {
+          "page": 4,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "only \ufb01ne-tuning the query encoder"
+        }
+      ],
+      "mode": "bm25",
+      "ms": 29.97,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0,
+        "MRR@5": 0,
+        "NDCG@5": 0.0,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 12,
+          "page": 1,
+          "position": 1
+        },
+        {
+          "file": "rag.pdf",
+          "line": 58,
+          "page": 2,
+          "position": 7
+        },
+        {
+          "file": "rag.pdf",
+          "line": 74,
+          "page": 2,
+          "position": 9
+        },
+        {
+          "file": "rag.pdf",
+          "line": 111,
+          "page": 6,
+          "position": 37
+        },
+        {
+          "file": "rag.pdf",
+          "line": 51,
+          "page": 2,
+          "position": 6
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "rag-07",
+      "split": "dev",
+      "category": "result",
+      "question": "What NQ test score does RAG-Sequence achieve in Table 1?",
+      "expected": "44.5.",
+      "evidence": [
+        {
+          "page": 6,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "RAG-Seq. 44.5"
+        }
+      ],
+      "mode": "bm25",
+      "ms": 199.49,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 1,
+          "page": 6,
+          "position": 31
+        },
+        {
+          "file": "rag.pdf",
+          "line": 74,
+          "page": 6,
+          "position": 33
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 43,
+          "page": 13,
+          "position": 93
+        },
+        {
+          "file": "rag.pdf",
+          "line": 116,
+          "page": 8,
+          "position": 47
+        },
+        {
+          "file": "rag.pdf",
+          "line": 11,
+          "page": 4,
+          "position": 18
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "rag-08",
+      "split": "dev",
+      "category": "limitation",
+      "question": "What factuality and bias risk remains with RAG's external knowledge?",
+      "expected": "External knowledge can contain errors and bias.",
+      "evidence": [
+        {
+          "page": 10,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "entirely factual and completely"
+        }
+      ],
+      "mode": "bm25",
+      "ms": 29.8,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 1,
+          "page": 10,
+          "position": 56
+        },
+        {
+          "file": "rag.pdf",
+          "line": 19,
+          "page": 5,
+          "position": 26
+        },
+        {
+          "file": "rag.pdf",
+          "line": 65,
+          "page": 2,
+          "position": 8
+        },
+        {
+          "file": "rag.pdf",
+          "line": 22,
+          "page": 1,
+          "position": 2
+        },
+        {
+          "file": "rag.pdf",
+          "line": 1,
+          "page": 5,
+          "position": 24
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "rag-09",
+      "split": "dev",
+      "category": "multi",
+      "question": "Which Wikipedia snapshot and generator does the RAG study use?",
+      "expected": "December 2018 Wikipedia and BART-large.",
+      "evidence": [
+        {
+          "page": 4,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "December 2018 dump"
+        },
+        {
+          "page": 3,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "BART-large [32], a pre-trained"
+        }
+      ],
+      "mode": "bm25",
+      "ms": 29.51,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 1,
+        "Recall@5": 0.5,
+        "Precision@5": 0.2,
+        "MRR": 0.2,
+        "MRR@5": 0.2,
+        "NDCG@5": null,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 1,
+          "page": 5,
+          "position": 24
+        },
+        {
+          "file": "rag.pdf",
+          "line": 40,
+          "page": 19,
+          "position": 113
+        },
+        {
+          "file": "rag.pdf",
+          "line": 12,
+          "page": 1,
+          "position": 1
+        },
+        {
+          "file": "rag.pdf",
+          "line": 111,
+          "page": 6,
+          "position": 37
+        },
+        {
+          "file": "rag.pdf",
+          "line": 52,
+          "page": 3,
+          "position": 15
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "rag-10",
+      "split": "dev",
+      "category": "missing",
+      "question": "What exact electricity bill in dollars did the RAG training run incur?",
+      "expected": null,
+      "evidence": [],
+      "mode": "bm25",
+      "ms": 29.62,
+      "scores": {},
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 14,
+          "page": 17,
+          "position": 103
+        },
+        {
+          "file": "rag.pdf",
+          "line": 25,
+          "page": 17,
+          "position": 104
+        },
+        {
+          "file": "rag.pdf",
+          "line": 82,
+          "page": 7,
+          "position": 42
+        },
+        {
+          "file": "rag.pdf",
+          "line": 83,
+          "page": 2,
+          "position": 10
+        },
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 14,
+          "position": 60
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "attention-01",
+      "split": "dev",
+      "category": "definition",
+      "question": "What mechanisms does the Transformer dispense with in favor of attention?",
+      "expected": "Recurrence and convolution.",
+      "evidence": [
+        {
+          "page": 1,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "recurrence and convolutions"
+        }
+      ],
+      "mode": "bm25",
+      "ms": 29.59,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 0.25,
+        "MRR@5": 0.25,
+        "NDCG@5": 0.43067655807339306,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 12,
+          "page": 2,
+          "position": 5
+        },
+        {
+          "file": "attention.pdf",
+          "line": 18,
+          "page": 5,
+          "position": 17
+        },
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 14,
+          "position": 60
+        },
+        {
+          "file": "attention.pdf",
+          "line": 29,
+          "page": 1,
+          "position": 1
+        },
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 15,
+          "position": 61
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "attention-02",
+      "split": "dev",
+      "category": "architecture",
+      "question": "How many identical layers form the Transformer encoder stack?",
+      "expected": "Six.",
+      "evidence": [
+        {
+          "page": 3,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "6 identical layers"
+        }
+      ],
+      "mode": "bm25",
+      "ms": 29.58,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 3,
+          "position": 9
+        },
+        {
+          "file": "attention.pdf",
+          "line": 12,
+          "page": 3,
+          "position": 10
+        },
+        {
+          "file": "bert.pdf",
+          "line": 112,
+          "page": 3,
+          "position": 17
+        },
+        {
+          "file": "attention.pdf",
+          "line": 18,
+          "page": 5,
+          "position": 17
+        },
+        {
+          "file": "bert.pdf",
+          "line": 17,
+          "page": 14,
+          "position": 90
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "attention-03",
+      "split": "dev",
+      "category": "fact",
+      "question": "How many parallel attention heads does the paper use, and what is each key dimension?",
+      "expected": "Eight heads with key dimension 64.",
+      "evidence": [
+        {
+          "page": 5,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "8 parallel attention layers"
+        }
+      ],
+      "mode": "bm25",
+      "ms": 29.97,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 0.5,
+        "MRR@5": 0.5,
+        "NDCG@5": 0.6309297535714575,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 4,
+          "position": 12
+        },
+        {
+          "file": "attention.pdf",
+          "line": 18,
+          "page": 5,
+          "position": 17
+        },
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 15,
+          "position": 61
+        },
+        {
+          "file": "attention.pdf",
+          "line": 124,
+          "page": 9,
+          "position": 39
+        },
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 14,
+          "position": 60
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "attention-04",
+      "split": "dev",
+      "category": "math",
+      "question": "How are query-key dot products scaled and converted into attention weights?",
+      "expected": "Divide by the square root of the key dimension then apply softmax.",
+      "evidence": [
+        {
+          "page": 4,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "divide each by"
+        }
+      ],
+      "mode": "bm25",
+      "ms": 29.56,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 4,
+          "position": 12
+        },
+        {
+          "file": "attention.pdf",
+          "line": 29,
+          "page": 4,
+          "position": 14
+        },
+        {
+          "file": "attention.pdf",
+          "line": 41,
+          "page": 4,
+          "position": 15
+        },
+        {
+          "file": "attention.pdf",
+          "line": 13,
+          "page": 4,
+          "position": 13
+        },
+        {
+          "file": "attention.pdf",
+          "line": 124,
+          "page": 9,
+          "position": 39
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "attention-05",
+      "split": "dev",
+      "category": "method",
+      "question": "How are the Transformer's fixed positional encodings constructed?",
+      "expected": "Sine and cosine waves at varying frequencies.",
+      "evidence": [
+        {
+          "page": 6,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "sine and cosine functions"
+        }
+      ],
+      "mode": "bm25",
+      "ms": 29.48,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 25,
+          "page": 6,
+          "position": 22
+        },
+        {
+          "file": "attention.pdf",
+          "line": 28,
+          "page": 8,
+          "position": 32
+        },
+        {
+          "file": "attention.pdf",
+          "line": 54,
+          "page": 8,
+          "position": 33
+        },
+        {
+          "file": "attention.pdf",
+          "line": 131,
+          "page": 9,
+          "position": 40
+        },
+        {
+          "file": "attention.pdf",
+          "line": 34,
+          "page": 6,
+          "position": 23
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "attention-06",
+      "split": "dev",
+      "category": "result",
+      "question": "What BLEU score did the Transformer achieve on WMT 2014 English to German?",
+      "expected": "28.4 BLEU.",
+      "evidence": [
+        {
+          "page": 1,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "28.4 BLEU"
+        }
+      ],
+      "mode": "bm25",
+      "ms": 29.77,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 29,
+          "page": 1,
+          "position": 1
+        },
+        {
+          "file": "attention.pdf",
+          "line": 54,
+          "page": 8,
+          "position": 33
+        },
+        {
+          "file": "attention.pdf",
+          "line": 44,
+          "page": 10,
+          "position": 44
+        },
+        {
+          "file": "attention.pdf",
+          "line": 65,
+          "page": 8,
+          "position": 34
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 14,
+          "page": 9,
+          "position": 58
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "attention-07",
+      "split": "dev",
+      "category": "comparison",
+      "question": "What extra sub-layer does the Transformer decoder have relative to the encoder?",
+      "expected": "Multi-head attention over encoder outputs.",
+      "evidence": [
+        {
+          "page": 3,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "third sub-layer"
+        }
+      ],
+      "mode": "bm25",
+      "ms": 29.6,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 0.5,
+        "MRR@5": 0.5,
+        "NDCG@5": 0.6309297535714575,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 3,
+          "position": 9
+        },
+        {
+          "file": "attention.pdf",
+          "line": 12,
+          "page": 3,
+          "position": 10
+        },
+        {
+          "file": "attention.pdf",
+          "line": 28,
+          "page": 8,
+          "position": 32
+        },
+        {
+          "file": "attention.pdf",
+          "line": 25,
+          "page": 6,
+          "position": 22
+        },
+        {
+          "file": "bert.pdf",
+          "line": 99,
+          "page": 8,
+          "position": 53
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "attention-08",
+      "split": "dev",
+      "category": "limitation",
+      "question": "What trade-off did label smoothing introduce for Transformer translation?",
+      "expected": "Worse perplexity but better accuracy and BLEU.",
+      "evidence": [
+        {
+          "page": 8,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "hurts perplexity"
+        }
+      ],
+      "mode": "bm25",
+      "ms": 29.36,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 54,
+          "page": 8,
+          "position": 33
+        },
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 14,
+          "position": 60
+        },
+        {
+          "file": "attention.pdf",
+          "line": 44,
+          "page": 10,
+          "position": 44
+        },
+        {
+          "file": "attention.pdf",
+          "line": 84,
+          "page": 8,
+          "position": 36
+        },
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 15,
+          "position": 61
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "attention-09",
+      "split": "dev",
+      "category": "multi",
+      "question": "How many heads did the Transformer use and how did it encode positions?",
+      "expected": "Eight heads and sinusoidal position encodings.",
+      "evidence": [
+        {
+          "page": 5,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "8 parallel attention layers"
+        },
+        {
+          "page": 6,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "sine and cosine functions"
+        }
+      ],
+      "mode": "bm25",
+      "ms": 29.57,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 1,
+        "Recall@5": 0.5,
+        "Precision@5": 0.2,
+        "MRR": 0.25,
+        "MRR@5": 0.25,
+        "NDCG@5": null,
+        "Context coverage": 0.5
+      },
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 1,
+          "page": 17,
+          "position": 102
+        },
+        {
+          "file": "bert.pdf",
+          "line": 17,
+          "page": 14,
+          "position": 90
+        },
+        {
+          "file": "attention.pdf",
+          "line": 22,
+          "page": 2,
+          "position": 6
+        },
+        {
+          "file": "attention.pdf",
+          "line": 18,
+          "page": 5,
+          "position": 17
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 91,
+          "page": 8,
+          "position": 55
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "attention-10",
+      "split": "dev",
+      "category": "missing",
+      "question": "What exact annual salary did the first Transformer author receive?",
+      "expected": null,
+      "evidence": [],
+      "mode": "bm25",
+      "ms": 29.34,
+      "scores": {},
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 104,
+          "page": 6,
+          "position": 36
+        },
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 15,
+          "position": 61
+        },
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 14,
+          "position": 60
+        },
+        {
+          "file": "rag.pdf",
+          "line": 60,
+          "page": 3,
+          "position": 16
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 51,
+          "page": 8,
+          "position": 54
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "bert-01",
+      "split": "dev",
+      "category": "definition",
+      "question": "What does BERT stand for?",
+      "expected": "Bidirectional Encoder Representations from Transformers.",
+      "evidence": [
+        {
+          "page": 1,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "Bidirectional Encoder Representations"
+        }
+      ],
+      "mode": "bm25",
+      "ms": 29.55,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0,
+        "MRR@5": 0,
+        "NDCG@5": 0.0,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 14,
+          "position": 60
+        },
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 15,
+          "position": 61
+        },
+        {
+          "file": "bert.pdf",
+          "line": 1,
+          "page": 16,
+          "position": 99
+        },
+        {
+          "file": "bert.pdf",
+          "line": 61,
+          "page": 13,
+          "position": 84
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 76,
+          "page": 10,
+          "position": 70
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "bert-02",
+      "split": "dev",
+      "category": "fact",
+      "question": "How large is BERT's WordPiece vocabulary?",
+      "expected": "30,000 tokens.",
+      "evidence": [
+        {
+          "page": 4,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "30,000 token vocabulary"
+        }
+      ],
+      "mode": "bm25",
+      "ms": 29.44,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "bert.pdf",
+          "line": 1,
+          "page": 4,
+          "position": 19
+        },
+        {
+          "file": "bert.pdf",
+          "line": 62,
+          "page": 4,
+          "position": 23
+        },
+        {
+          "file": "bert.pdf",
+          "line": 49,
+          "page": 4,
+          "position": 22
+        },
+        {
+          "file": "bert.pdf",
+          "line": 17,
+          "page": 14,
+          "position": 90
+        },
+        {
+          "file": "bert.pdf",
+          "line": 83,
+          "page": 1,
+          "position": 5
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "bert-03",
+      "split": "dev",
+      "category": "architecture",
+      "question": "How many layers and attention heads are in BERT LARGE?",
+      "expected": "24 layers and 16 heads.",
+      "evidence": [
+        {
+          "page": 3,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "L=24, H=1024"
+        }
+      ],
+      "mode": "bm25",
+      "ms": 29.43,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0,
+        "MRR@5": 0,
+        "NDCG@5": 0.0,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 9,
+          "page": 7,
+          "position": 27
+        },
+        {
+          "file": "attention.pdf",
+          "line": 124,
+          "page": 9,
+          "position": 39
+        },
+        {
+          "file": "attention.pdf",
+          "line": 18,
+          "page": 5,
+          "position": 17
+        },
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 15,
+          "position": 61
+        },
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 5,
+          "position": 16
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "bert-04",
+      "split": "dev",
+      "category": "method",
+      "question": "What proportion of WordPiece tokens does BERT select for masked language modeling?",
+      "expected": "15 percent.",
+      "evidence": [
+        {
+          "page": 4,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "15% of all WordPiece"
+        }
+      ],
+      "mode": "bm25",
+      "ms": 29.77,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 0.3333333333333333,
+        "MRR@5": 0.3333333333333333,
+        "NDCG@5": 0.5,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "bert.pdf",
+          "line": 83,
+          "page": 1,
+          "position": 5
+        },
+        {
+          "file": "bert.pdf",
+          "line": 103,
+          "page": 12,
+          "position": 82
+        },
+        {
+          "file": "bert.pdf",
+          "line": 49,
+          "page": 4,
+          "position": 22
+        },
+        {
+          "file": "bert.pdf",
+          "line": 62,
+          "page": 4,
+          "position": 23
+        },
+        {
+          "file": "bert.pdf",
+          "line": 23,
+          "page": 16,
+          "position": 100
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "bert-05",
+      "split": "dev",
+      "category": "math",
+      "question": "How does BERT construct positive and random examples for next sentence prediction?",
+      "expected": "Half use the actual next sentence and half use a random sentence.",
+      "evidence": [
+        {
+          "page": 4,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "50% of the time B"
+        }
+      ],
+      "mode": "bm25",
+      "ms": 29.99,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 0.3333333333333333,
+        "MRR@5": 0.3333333333333333,
+        "NDCG@5": 0.5,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "bert.pdf",
+          "line": 61,
+          "page": 13,
+          "position": 84
+        },
+        {
+          "file": "bert.pdf",
+          "line": 76,
+          "page": 4,
+          "position": 24
+        },
+        {
+          "file": "bert.pdf",
+          "line": 91,
+          "page": 4,
+          "position": 25
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 66,
+          "page": 3,
+          "position": 18
+        },
+        {
+          "file": "bert.pdf",
+          "line": 1,
+          "page": 8,
+          "position": 48
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "bert-06",
+      "split": "dev",
+      "category": "comparison",
+      "question": "Compare BERT BASE and LARGE parameter counts.",
+      "expected": "110 million versus 340 million.",
+      "evidence": [
+        {
+          "page": 3,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "eters=110M) and BERTLARGE"
+        }
+      ],
+      "mode": "bm25",
+      "ms": 29.94,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0,
+        "MRR@5": 0,
+        "NDCG@5": 0.0,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "dpr.pdf",
+          "line": 50,
+          "page": 7,
+          "position": 49
+        },
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 5,
+          "position": 16
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 30,
+          "page": 2,
+          "position": 8
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 14,
+          "page": 8,
+          "position": 51
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 107,
+          "page": 5,
+          "position": 33
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "bert-07",
+      "split": "dev",
+      "category": "result",
+      "question": "What GLUE score does the BERT abstract report?",
+      "expected": "80.5 percent.",
+      "evidence": [
+        {
+          "page": 1,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "GLUE score to 80.5%"
+        }
+      ],
+      "mode": "bm25",
+      "ms": 29.52,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0.14285714285714285,
+        "MRR@5": 0,
+        "NDCG@5": 0.0,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "bert.pdf",
+          "line": 51,
+          "page": 6,
+          "position": 34
+        },
+        {
+          "file": "bert.pdf",
+          "line": 83,
+          "page": 8,
+          "position": 52
+        },
+        {
+          "file": "bert.pdf",
+          "line": 141,
+          "page": 15,
+          "position": 98
+        },
+        {
+          "file": "bert.pdf",
+          "line": 84,
+          "page": 6,
+          "position": 36
+        },
+        {
+          "file": "bert.pdf",
+          "line": 100,
+          "page": 6,
+          "position": 37
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "bert-08",
+      "split": "dev",
+      "category": "limitation",
+      "question": "Why can the BERT mask token cause a pretraining and fine-tuning mismatch?",
+      "expected": "The mask token is absent in fine-tuning.",
+      "evidence": [
+        {
+          "page": 4,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "mismatch between pre-training"
+        }
+      ],
+      "mode": "bm25",
+      "ms": 30.0,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "bert.pdf",
+          "line": 62,
+          "page": 4,
+          "position": 23
+        },
+        {
+          "file": "bert.pdf",
+          "line": 53,
+          "page": 16,
+          "position": 101
+        },
+        {
+          "file": "bert.pdf",
+          "line": 61,
+          "page": 13,
+          "position": 84
+        },
+        {
+          "file": "bert.pdf",
+          "line": 1,
+          "page": 3,
+          "position": 13
+        },
+        {
+          "file": "bert.pdf",
+          "line": 80,
+          "page": 16,
+          "position": 102
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "bert-09",
+      "split": "dev",
+      "category": "multi",
+      "question": "Which two corpora were used for BERT pretraining and what masking rate was used?",
+      "expected": "BooksCorpus and English Wikipedia, with 15 percent masking.",
+      "evidence": [
+        {
+          "page": 5,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "BooksCorpus (800M words)"
+        },
+        {
+          "page": 4,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "15% of all WordPiece"
+        }
+      ],
+      "mode": "bm25",
+      "ms": 30.1,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0,
+        "MRR@5": 0,
+        "NDCG@5": null,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "bert.pdf",
+          "line": 33,
+          "page": 14,
+          "position": 91
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 32,
+          "page": 1,
+          "position": 2
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 84,
+          "page": 4,
+          "position": 25
+        },
+        {
+          "file": "attention.pdf",
+          "line": 30,
+          "page": 7,
+          "position": 29
+        },
+        {
+          "file": "attention.pdf",
+          "line": 65,
+          "page": 8,
+          "position": 34
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "bert-10",
+      "split": "dev",
+      "category": "missing",
+      "question": "What was the precise carbon tax paid for pretraining BERT?",
+      "expected": null,
+      "evidence": [],
+      "mode": "bm25",
+      "ms": 29.59,
+      "scores": {},
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 14,
+          "position": 60
+        },
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 15,
+          "position": 61
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 1,
+          "page": 2,
+          "position": 6
+        },
+        {
+          "file": "rag.pdf",
+          "line": 60,
+          "page": 3,
+          "position": 16
+        },
+        {
+          "file": "bert.pdf",
+          "line": 33,
+          "page": 14,
+          "position": 91
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "rag-01",
+      "split": "dev",
+      "category": "definition",
+      "question": "What two forms of memory does retrieval-augmented generation combine?",
+      "expected": "A parametric sequence model and a non-parametric vector index.",
+      "evidence": [
+        {
+          "page": 1,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "parametric memory is a pre-trained"
+        }
+      ],
+      "mode": "vector",
+      "ms": 31.1,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0.16666666666666666,
+        "MRR@5": 0,
+        "NDCG@5": 0.0,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 51,
+          "page": 2,
+          "position": 6
+        },
+        {
+          "file": "rag.pdf",
+          "line": 40,
+          "page": 19,
+          "position": 113
+        },
+        {
+          "file": "rag.pdf",
+          "line": 8,
+          "page": 9,
+          "position": 51
+        },
+        {
+          "file": "rag.pdf",
+          "line": 36,
+          "page": 9,
+          "position": 54
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 131,
+          "page": 10,
+          "position": 75
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "rag-02",
+      "split": "dev",
+      "category": "fact",
+      "question": "Which generator model and parameter count does the RAG paper specify?",
+      "expected": "BART-large with 400 million parameters.",
+      "evidence": [
+        {
+          "page": 3,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "BART-large [32], a pre-trained"
+        }
+      ],
+      "mode": "vector",
+      "ms": 30.46,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0.05555555555555555,
+        "MRR@5": 0,
+        "NDCG@5": 0.0,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 12,
+          "page": 3,
+          "position": 12
+        },
+        {
+          "file": "rag.pdf",
+          "line": 50,
+          "page": 19,
+          "position": 114
+        },
+        {
+          "file": "rag.pdf",
+          "line": 83,
+          "page": 2,
+          "position": 10
+        },
+        {
+          "file": "rag.pdf",
+          "line": 27,
+          "page": 3,
+          "position": 13
+        },
+        {
+          "file": "rag.pdf",
+          "line": 33,
+          "page": 17,
+          "position": 105
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "rag-03",
+      "split": "dev",
+      "category": "architecture",
+      "question": "What architecture does the DPR retriever in RAG follow?",
+      "expected": "A bi-encoder.",
+      "evidence": [
+        {
+          "page": 3,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "DPR follows a bi-encoder"
+        }
+      ],
+      "mode": "vector",
+      "ms": 30.19,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 41,
+          "page": 3,
+          "position": 14
+        },
+        {
+          "file": "rag.pdf",
+          "line": 50,
+          "page": 19,
+          "position": 114
+        },
+        {
+          "file": "rag.pdf",
+          "line": 83,
+          "page": 2,
+          "position": 10
+        },
+        {
+          "file": "rag.pdf",
+          "line": 33,
+          "page": 17,
+          "position": 105
+        },
+        {
+          "file": "rag.pdf",
+          "line": 27,
+          "page": 3,
+          "position": 13
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "rag-04",
+      "split": "dev",
+      "category": "comparison",
+      "question": "How does RAG-Token differ from RAG-Sequence in passage selection?",
+      "expected": "Token-level conditioning can change passages across tokens, while sequence-level conditioning shares them across the output.",
+      "evidence": [
+        {
+          "page": 1,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "same retrieved passages across"
+        }
+      ],
+      "mode": "vector",
+      "ms": 31.08,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0,
+        "MRR@5": 0,
+        "NDCG@5": 0.0,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 12,
+          "page": 3,
+          "position": 12
+        },
+        {
+          "file": "rag.pdf",
+          "line": 27,
+          "page": 3,
+          "position": 13
+        },
+        {
+          "file": "rag.pdf",
+          "line": 41,
+          "page": 3,
+          "position": 14
+        },
+        {
+          "file": "rag.pdf",
+          "line": 96,
+          "page": 6,
+          "position": 35
+        },
+        {
+          "file": "rag.pdf",
+          "line": 1,
+          "page": 4,
+          "position": 17
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "rag-05",
+      "split": "dev",
+      "category": "math",
+      "question": "Which search operation retrieves the top K documents for a RAG query?",
+      "expected": "Maximum inner product search.",
+      "evidence": [
+        {
+          "page": 2,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "Maximum Inner Product Search"
+        }
+      ],
+      "mode": "vector",
+      "ms": 31.01,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0,
+        "MRR@5": 0,
+        "NDCG@5": 0.0,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 41,
+          "page": 3,
+          "position": 14
+        },
+        {
+          "file": "rag.pdf",
+          "line": 50,
+          "page": 19,
+          "position": 114
+        },
+        {
+          "file": "rag.pdf",
+          "line": 133,
+          "page": 8,
+          "position": 48
+        },
+        {
+          "file": "rag.pdf",
+          "line": 116,
+          "page": 8,
+          "position": 47
+        },
+        {
+          "file": "rag.pdf",
+          "line": 94,
+          "page": 8,
+          "position": 46
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "rag-06",
+      "split": "dev",
+      "category": "method",
+      "question": "Which components are fine-tuned and which remain fixed in RAG?",
+      "expected": "The query encoder and generator are tuned. The document encoder and index stay fixed.",
+      "evidence": [
+        {
+          "page": 4,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "only \ufb01ne-tuning the query encoder"
+        }
+      ],
+      "mode": "vector",
+      "ms": 30.33,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0.07692307692307693,
+        "MRR@5": 0,
+        "NDCG@5": 0.0,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 33,
+          "page": 17,
+          "position": 105
+        },
+        {
+          "file": "rag.pdf",
+          "line": 83,
+          "page": 2,
+          "position": 10
+        },
+        {
+          "file": "rag.pdf",
+          "line": 42,
+          "page": 8,
+          "position": 45
+        },
+        {
+          "file": "rag.pdf",
+          "line": 50,
+          "page": 19,
+          "position": 114
+        },
+        {
+          "file": "rag.pdf",
+          "line": 1,
+          "page": 8,
+          "position": 44
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "rag-07",
+      "split": "dev",
+      "category": "result",
+      "question": "What NQ test score does RAG-Sequence achieve in Table 1?",
+      "expected": "44.5.",
+      "evidence": [
+        {
+          "page": 6,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "RAG-Seq. 44.5"
+        }
+      ],
+      "mode": "vector",
+      "ms": 30.49,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 1,
+          "page": 6,
+          "position": 31
+        },
+        {
+          "file": "rag.pdf",
+          "line": 12,
+          "page": 3,
+          "position": 12
+        },
+        {
+          "file": "rag.pdf",
+          "line": 42,
+          "page": 8,
+          "position": 45
+        },
+        {
+          "file": "rag.pdf",
+          "line": 1,
+          "page": 8,
+          "position": 44
+        },
+        {
+          "file": "rag.pdf",
+          "line": 41,
+          "page": 3,
+          "position": 14
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "rag-08",
+      "split": "dev",
+      "category": "limitation",
+      "question": "What factuality and bias risk remains with RAG's external knowledge?",
+      "expected": "External knowledge can contain errors and bias.",
+      "evidence": [
+        {
+          "page": 10,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "entirely factual and completely"
+        }
+      ],
+      "mode": "vector",
+      "ms": 30.14,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 1,
+          "page": 10,
+          "position": 56
+        },
+        {
+          "file": "rag.pdf",
+          "line": 86,
+          "page": 6,
+          "position": 34
+        },
+        {
+          "file": "rag.pdf",
+          "line": 74,
+          "page": 6,
+          "position": 33
+        },
+        {
+          "file": "rag.pdf",
+          "line": 96,
+          "page": 6,
+          "position": 35
+        },
+        {
+          "file": "rag.pdf",
+          "line": 10,
+          "page": 10,
+          "position": 57
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "rag-09",
+      "split": "dev",
+      "category": "multi",
+      "question": "Which Wikipedia snapshot and generator does the RAG study use?",
+      "expected": "December 2018 Wikipedia and BART-large.",
+      "evidence": [
+        {
+          "page": 4,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "December 2018 dump"
+        },
+        {
+          "page": 3,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "BART-large [32], a pre-trained"
+        }
+      ],
+      "mode": "vector",
+      "ms": 31.74,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0,
+        "MRR@5": 0,
+        "NDCG@5": null,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 1,
+          "page": 10,
+          "position": 56
+        },
+        {
+          "file": "rag.pdf",
+          "line": 50,
+          "page": 19,
+          "position": 114
+        },
+        {
+          "file": "rag.pdf",
+          "line": 33,
+          "page": 17,
+          "position": 105
+        },
+        {
+          "file": "rag.pdf",
+          "line": 96,
+          "page": 6,
+          "position": 35
+        },
+        {
+          "file": "rag.pdf",
+          "line": 74,
+          "page": 6,
+          "position": 33
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "rag-10",
+      "split": "dev",
+      "category": "missing",
+      "question": "What exact electricity bill in dollars did the RAG training run incur?",
+      "expected": null,
+      "evidence": [],
+      "mode": "vector",
+      "ms": 30.47,
+      "scores": {},
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 33,
+          "page": 7,
+          "position": 39
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 134,
+          "page": 5,
+          "position": 36
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 133,
+          "page": 5,
+          "position": 35
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 132,
+          "page": 5,
+          "position": 34
+        },
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 8,
+          "position": 31
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "attention-01",
+      "split": "dev",
+      "category": "definition",
+      "question": "What mechanisms does the Transformer dispense with in favor of attention?",
+      "expected": "Recurrence and convolution.",
+      "evidence": [
+        {
+          "page": 1,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "recurrence and convolutions"
+        }
+      ],
+      "mode": "vector",
+      "ms": 31.22,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0,
+        "MRR@5": 0,
+        "NDCG@5": 0.0,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 18,
+          "page": 5,
+          "position": 17
+        },
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 3,
+          "position": 9
+        },
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 13,
+          "position": 59
+        },
+        {
+          "file": "attention.pdf",
+          "line": 20,
+          "page": 3,
+          "position": 11
+        },
+        {
+          "file": "attention.pdf",
+          "line": 84,
+          "page": 8,
+          "position": 36
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "attention-02",
+      "split": "dev",
+      "category": "architecture",
+      "question": "How many identical layers form the Transformer encoder stack?",
+      "expected": "Six.",
+      "evidence": [
+        {
+          "page": 3,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "6 identical layers"
+        }
+      ],
+      "mode": "vector",
+      "ms": 32.58,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 3,
+          "position": 9
+        },
+        {
+          "file": "attention.pdf",
+          "line": 18,
+          "page": 5,
+          "position": 17
+        },
+        {
+          "file": "attention.pdf",
+          "line": 12,
+          "page": 3,
+          "position": 10
+        },
+        {
+          "file": "attention.pdf",
+          "line": 28,
+          "page": 8,
+          "position": 32
+        },
+        {
+          "file": "bert.pdf",
+          "line": 96,
+          "page": 3,
+          "position": 16
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "attention-03",
+      "split": "dev",
+      "category": "fact",
+      "question": "How many parallel attention heads does the paper use, and what is each key dimension?",
+      "expected": "Eight heads with key dimension 64.",
+      "evidence": [
+        {
+          "page": 5,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "8 parallel attention layers"
+        }
+      ],
+      "mode": "vector",
+      "ms": 31.79,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 5,
+          "position": 16
+        },
+        {
+          "file": "attention.pdf",
+          "line": 18,
+          "page": 5,
+          "position": 17
+        },
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 4,
+          "position": 12
+        },
+        {
+          "file": "attention.pdf",
+          "line": 20,
+          "page": 3,
+          "position": 11
+        },
+        {
+          "file": "attention.pdf",
+          "line": 29,
+          "page": 4,
+          "position": 14
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "attention-04",
+      "split": "dev",
+      "category": "math",
+      "question": "How are query-key dot products scaled and converted into attention weights?",
+      "expected": "Divide by the square root of the key dimension then apply softmax.",
+      "evidence": [
+        {
+          "page": 4,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "divide each by"
+        }
+      ],
+      "mode": "vector",
+      "ms": 30.84,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 4,
+          "position": 12
+        },
+        {
+          "file": "attention.pdf",
+          "line": 29,
+          "page": 4,
+          "position": 14
+        },
+        {
+          "file": "attention.pdf",
+          "line": 13,
+          "page": 4,
+          "position": 13
+        },
+        {
+          "file": "attention.pdf",
+          "line": 28,
+          "page": 5,
+          "position": 18
+        },
+        {
+          "file": "attention.pdf",
+          "line": 20,
+          "page": 3,
+          "position": 11
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "attention-05",
+      "split": "dev",
+      "category": "method",
+      "question": "How are the Transformer's fixed positional encodings constructed?",
+      "expected": "Sine and cosine waves at varying frequencies.",
+      "evidence": [
+        {
+          "page": 6,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "sine and cosine functions"
+        }
+      ],
+      "mode": "vector",
+      "ms": 30.74,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 25,
+          "page": 6,
+          "position": 22
+        },
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 3,
+          "position": 9
+        },
+        {
+          "file": "attention.pdf",
+          "line": 54,
+          "page": 8,
+          "position": 33
+        },
+        {
+          "file": "attention.pdf",
+          "line": 84,
+          "page": 8,
+          "position": 36
+        },
+        {
+          "file": "attention.pdf",
+          "line": 18,
+          "page": 5,
+          "position": 17
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "attention-06",
+      "split": "dev",
+      "category": "result",
+      "question": "What BLEU score did the Transformer achieve on WMT 2014 English to German?",
+      "expected": "28.4 BLEU.",
+      "evidence": [
+        {
+          "page": 1,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "28.4 BLEU"
+        }
+      ],
+      "mode": "vector",
+      "ms": 31.6,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0.16666666666666666,
+        "MRR@5": 0,
+        "NDCG@5": 0.0,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 8,
+          "position": 31
+        },
+        {
+          "file": "attention.pdf",
+          "line": 54,
+          "page": 8,
+          "position": 33
+        },
+        {
+          "file": "attention.pdf",
+          "line": 84,
+          "page": 8,
+          "position": 36
+        },
+        {
+          "file": "attention.pdf",
+          "line": 65,
+          "page": 8,
+          "position": 34
+        },
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 9,
+          "position": 37
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "attention-07",
+      "split": "dev",
+      "category": "comparison",
+      "question": "What extra sub-layer does the Transformer decoder have relative to the encoder?",
+      "expected": "Multi-head attention over encoder outputs.",
+      "evidence": [
+        {
+          "page": 3,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "third sub-layer"
+        }
+      ],
+      "mode": "vector",
+      "ms": 31.35,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 0.5,
+        "MRR@5": 0.5,
+        "NDCG@5": 0.6309297535714575,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 3,
+          "position": 9
+        },
+        {
+          "file": "attention.pdf",
+          "line": 12,
+          "page": 3,
+          "position": 10
+        },
+        {
+          "file": "attention.pdf",
+          "line": 28,
+          "page": 8,
+          "position": 32
+        },
+        {
+          "file": "attention.pdf",
+          "line": 18,
+          "page": 5,
+          "position": 17
+        },
+        {
+          "file": "attention.pdf",
+          "line": 36,
+          "page": 5,
+          "position": 19
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "attention-08",
+      "split": "dev",
+      "category": "limitation",
+      "question": "What trade-off did label smoothing introduce for Transformer translation?",
+      "expected": "Worse perplexity but better accuracy and BLEU.",
+      "evidence": [
+        {
+          "page": 8,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "hurts perplexity"
+        }
+      ],
+      "mode": "vector",
+      "ms": 30.25,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 0.5,
+        "MRR@5": 0.5,
+        "NDCG@5": 0.6309297535714575,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 84,
+          "page": 8,
+          "position": 36
+        },
+        {
+          "file": "attention.pdf",
+          "line": 54,
+          "page": 8,
+          "position": 33
+        },
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 9,
+          "position": 37
+        },
+        {
+          "file": "bert.pdf",
+          "line": 99,
+          "page": 8,
+          "position": 53
+        },
+        {
+          "file": "attention.pdf",
+          "line": 65,
+          "page": 8,
+          "position": 34
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "attention-09",
+      "split": "dev",
+      "category": "multi",
+      "question": "How many heads did the Transformer use and how did it encode positions?",
+      "expected": "Eight heads and sinusoidal position encodings.",
+      "evidence": [
+        {
+          "page": 5,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "8 parallel attention layers"
+        },
+        {
+          "page": 6,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "sine and cosine functions"
+        }
+      ],
+      "mode": "vector",
+      "ms": 31.08,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 0.5,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": null,
+        "Context coverage": 0.5
+      },
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 18,
+          "page": 5,
+          "position": 17
+        },
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 3,
+          "position": 9
+        },
+        {
+          "file": "attention.pdf",
+          "line": 84,
+          "page": 8,
+          "position": 36
+        },
+        {
+          "file": "bert.pdf",
+          "line": 112,
+          "page": 3,
+          "position": 17
+        },
+        {
+          "file": "bert.pdf",
+          "line": 96,
+          "page": 3,
+          "position": 16
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "attention-10",
+      "split": "dev",
+      "category": "missing",
+      "question": "What exact annual salary did the first Transformer author receive?",
+      "expected": null,
+      "evidence": [],
+      "mode": "vector",
+      "ms": 30.99,
+      "scores": {},
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 84,
+          "page": 8,
+          "position": 36
+        },
+        {
+          "file": "bert.pdf",
+          "line": 112,
+          "page": 3,
+          "position": 17
+        },
+        {
+          "file": "bert.pdf",
+          "line": 99,
+          "page": 8,
+          "position": 53
+        },
+        {
+          "file": "bert.pdf",
+          "line": 96,
+          "page": 3,
+          "position": 16
+        },
+        {
+          "file": "rag.pdf",
+          "line": 1,
+          "page": 11,
+          "position": 62
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "bert-01",
+      "split": "dev",
+      "category": "definition",
+      "question": "What does BERT stand for?",
+      "expected": "Bidirectional Encoder Representations from Transformers.",
+      "evidence": [
+        {
+          "page": 1,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "Bidirectional Encoder Representations"
+        }
+      ],
+      "mode": "vector",
+      "ms": 30.52,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0,
+        "MRR@5": 0,
+        "NDCG@5": 0.0,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "sbert.pdf",
+          "line": 58,
+          "page": 2,
+          "position": 10
+        },
+        {
+          "file": "bert.pdf",
+          "line": 100,
+          "page": 6,
+          "position": 37
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 101,
+          "page": 2,
+          "position": 13
+        },
+        {
+          "file": "bert.pdf",
+          "line": 1,
+          "page": 4,
+          "position": 19
+        },
+        {
+          "file": "bert.pdf",
+          "line": 77,
+          "page": 9,
+          "position": 58
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "bert-02",
+      "split": "dev",
+      "category": "fact",
+      "question": "How large is BERT's WordPiece vocabulary?",
+      "expected": "30,000 tokens.",
+      "evidence": [
+        {
+          "page": 4,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "30,000 token vocabulary"
+        }
+      ],
+      "mode": "vector",
+      "ms": 30.69,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 0.3333333333333333,
+        "MRR@5": 0.3333333333333333,
+        "NDCG@5": 0.5,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "bert.pdf",
+          "line": 33,
+          "page": 14,
+          "position": 91
+        },
+        {
+          "file": "bert.pdf",
+          "line": 75,
+          "page": 13,
+          "position": 85
+        },
+        {
+          "file": "bert.pdf",
+          "line": 1,
+          "page": 4,
+          "position": 19
+        },
+        {
+          "file": "bert.pdf",
+          "line": 113,
+          "page": 8,
+          "position": 54
+        },
+        {
+          "file": "bert.pdf",
+          "line": 100,
+          "page": 6,
+          "position": 37
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "bert-03",
+      "split": "dev",
+      "category": "architecture",
+      "question": "How many layers and attention heads are in BERT LARGE?",
+      "expected": "24 layers and 16 heads.",
+      "evidence": [
+        {
+          "page": 3,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "L=24, H=1024"
+        }
+      ],
+      "mode": "vector",
+      "ms": 31.29,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "bert.pdf",
+          "line": 112,
+          "page": 3,
+          "position": 17
+        },
+        {
+          "file": "bert.pdf",
+          "line": 77,
+          "page": 9,
+          "position": 58
+        },
+        {
+          "file": "bert.pdf",
+          "line": 113,
+          "page": 8,
+          "position": 54
+        },
+        {
+          "file": "bert.pdf",
+          "line": 125,
+          "page": 3,
+          "position": 18
+        },
+        {
+          "file": "bert.pdf",
+          "line": 84,
+          "page": 6,
+          "position": 36
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "bert-04",
+      "split": "dev",
+      "category": "method",
+      "question": "What proportion of WordPiece tokens does BERT select for masked language modeling?",
+      "expected": "15 percent.",
+      "evidence": [
+        {
+          "page": 4,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "15% of all WordPiece"
+        }
+      ],
+      "mode": "vector",
+      "ms": 30.77,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "bert.pdf",
+          "line": 62,
+          "page": 4,
+          "position": 23
+        },
+        {
+          "file": "bert.pdf",
+          "line": 75,
+          "page": 13,
+          "position": 85
+        },
+        {
+          "file": "bert.pdf",
+          "line": 23,
+          "page": 16,
+          "position": 100
+        },
+        {
+          "file": "bert.pdf",
+          "line": 54,
+          "page": 12,
+          "position": 80
+        },
+        {
+          "file": "bert.pdf",
+          "line": 84,
+          "page": 12,
+          "position": 81
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "bert-05",
+      "split": "dev",
+      "category": "math",
+      "question": "How does BERT construct positive and random examples for next sentence prediction?",
+      "expected": "Half use the actual next sentence and half use a random sentence.",
+      "evidence": [
+        {
+          "page": 4,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "50% of the time B"
+        }
+      ],
+      "mode": "vector",
+      "ms": 30.74,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0,
+        "MRR@5": 0,
+        "NDCG@5": 0.0,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "bert.pdf",
+          "line": 76,
+          "page": 4,
+          "position": 24
+        },
+        {
+          "file": "bert.pdf",
+          "line": 1,
+          "page": 4,
+          "position": 19
+        },
+        {
+          "file": "bert.pdf",
+          "line": 61,
+          "page": 13,
+          "position": 84
+        },
+        {
+          "file": "bert.pdf",
+          "line": 75,
+          "page": 13,
+          "position": 85
+        },
+        {
+          "file": "bert.pdf",
+          "line": 37,
+          "page": 8,
+          "position": 49
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "bert-06",
+      "split": "dev",
+      "category": "comparison",
+      "question": "Compare BERT BASE and LARGE parameter counts.",
+      "expected": "110 million versus 340 million.",
+      "evidence": [
+        {
+          "page": 3,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "eters=110M) and BERTLARGE"
+        }
+      ],
+      "mode": "vector",
+      "ms": 30.96,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0,
+        "MRR@5": 0,
+        "NDCG@5": 0.0,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "sbert.pdf",
+          "line": 173,
+          "page": 4,
+          "position": 26
+        },
+        {
+          "file": "bert.pdf",
+          "line": 113,
+          "page": 8,
+          "position": 54
+        },
+        {
+          "file": "bert.pdf",
+          "line": 77,
+          "page": 9,
+          "position": 58
+        },
+        {
+          "file": "bert.pdf",
+          "line": 100,
+          "page": 6,
+          "position": 37
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 101,
+          "page": 2,
+          "position": 13
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "bert-07",
+      "split": "dev",
+      "category": "result",
+      "question": "What GLUE score does the BERT abstract report?",
+      "expected": "80.5 percent.",
+      "evidence": [
+        {
+          "page": 1,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "GLUE score to 80.5%"
+        }
+      ],
+      "mode": "vector",
+      "ms": 30.5,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0,
+        "MRR@5": 0,
+        "NDCG@5": 0.0,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "bert.pdf",
+          "line": 51,
+          "page": 6,
+          "position": 34
+        },
+        {
+          "file": "bert.pdf",
+          "line": 84,
+          "page": 6,
+          "position": 36
+        },
+        {
+          "file": "bert.pdf",
+          "line": 100,
+          "page": 6,
+          "position": 37
+        },
+        {
+          "file": "bert.pdf",
+          "line": 77,
+          "page": 9,
+          "position": 58
+        },
+        {
+          "file": "bert.pdf",
+          "line": 93,
+          "page": 7,
+          "position": 44
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "bert-08",
+      "split": "dev",
+      "category": "limitation",
+      "question": "Why can the BERT mask token cause a pretraining and fine-tuning mismatch?",
+      "expected": "The mask token is absent in fine-tuning.",
+      "evidence": [
+        {
+          "page": 4,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "mismatch between pre-training"
+        }
+      ],
+      "mode": "vector",
+      "ms": 31.56,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 0.2,
+        "MRR@5": 0.2,
+        "NDCG@5": 0.38685280723454163,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "bert.pdf",
+          "line": 23,
+          "page": 16,
+          "position": 100
+        },
+        {
+          "file": "bert.pdf",
+          "line": 54,
+          "page": 12,
+          "position": 80
+        },
+        {
+          "file": "bert.pdf",
+          "line": 115,
+          "page": 16,
+          "position": 103
+        },
+        {
+          "file": "bert.pdf",
+          "line": 1,
+          "page": 3,
+          "position": 13
+        },
+        {
+          "file": "bert.pdf",
+          "line": 62,
+          "page": 4,
+          "position": 23
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "bert-09",
+      "split": "dev",
+      "category": "multi",
+      "question": "Which two corpora were used for BERT pretraining and what masking rate was used?",
+      "expected": "BooksCorpus and English Wikipedia, with 15 percent masking.",
+      "evidence": [
+        {
+          "page": 5,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "BooksCorpus (800M words)"
+        },
+        {
+          "page": 4,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "15% of all WordPiece"
+        }
+      ],
+      "mode": "vector",
+      "ms": 31.24,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0.0625,
+        "MRR@5": 0,
+        "NDCG@5": null,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "bert.pdf",
+          "line": 54,
+          "page": 12,
+          "position": 80
+        },
+        {
+          "file": "bert.pdf",
+          "line": 1,
+          "page": 3,
+          "position": 13
+        },
+        {
+          "file": "bert.pdf",
+          "line": 23,
+          "page": 16,
+          "position": 100
+        },
+        {
+          "file": "bert.pdf",
+          "line": 115,
+          "page": 16,
+          "position": 103
+        },
+        {
+          "file": "bert.pdf",
+          "line": 77,
+          "page": 9,
+          "position": 58
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "bert-10",
+      "split": "dev",
+      "category": "missing",
+      "question": "What was the precise carbon tax paid for pretraining BERT?",
+      "expected": null,
+      "evidence": [],
+      "mode": "vector",
+      "ms": 30.54,
+      "scores": {},
+      "passages": [
+        {
+          "file": "sbert.pdf",
+          "line": 101,
+          "page": 2,
+          "position": 13
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 58,
+          "page": 2,
+          "position": 10
+        },
+        {
+          "file": "bert.pdf",
+          "line": 33,
+          "page": 14,
+          "position": 91
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 173,
+          "page": 4,
+          "position": 26
+        },
+        {
+          "file": "bert.pdf",
+          "line": 54,
+          "page": 12,
+          "position": 80
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "rag-01",
+      "split": "dev",
+      "category": "definition",
+      "question": "What two forms of memory does retrieval-augmented generation combine?",
+      "expected": "A parametric sequence model and a non-parametric vector index.",
+      "evidence": [
+        {
+          "page": 1,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "parametric memory is a pre-trained"
+        }
+      ],
+      "mode": "hybrid",
+      "ms": 39.64,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 0.5,
+        "MRR@5": 0.5,
+        "NDCG@5": 0.6309297535714575,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 51,
+          "page": 2,
+          "position": 6
+        },
+        {
+          "file": "rag.pdf",
+          "line": 12,
+          "page": 1,
+          "position": 1
+        },
+        {
+          "file": "rag.pdf",
+          "line": 40,
+          "page": 19,
+          "position": 113
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 131,
+          "page": 10,
+          "position": 75
+        },
+        {
+          "file": "rag.pdf",
+          "line": 33,
+          "page": 1,
+          "position": 3
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "rag-02",
+      "split": "dev",
+      "category": "fact",
+      "question": "Which generator model and parameter count does the RAG paper specify?",
+      "expected": "BART-large with 400 million parameters.",
+      "evidence": [
+        {
+          "page": 3,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "BART-large [32], a pre-trained"
+        }
+      ],
+      "mode": "hybrid",
+      "ms": 59.09,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0,
+        "MRR@5": 0,
+        "NDCG@5": 0.0,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 50,
+          "page": 19,
+          "position": 114
+        },
+        {
+          "file": "rag.pdf",
+          "line": 40,
+          "page": 19,
+          "position": 113
+        },
+        {
+          "file": "rag.pdf",
+          "line": 27,
+          "page": 3,
+          "position": 13
+        },
+        {
+          "file": "rag.pdf",
+          "line": 96,
+          "page": 6,
+          "position": 35
+        },
+        {
+          "file": "rag.pdf",
+          "line": 83,
+          "page": 2,
+          "position": 10
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "rag-03",
+      "split": "dev",
+      "category": "architecture",
+      "question": "What architecture does the DPR retriever in RAG follow?",
+      "expected": "A bi-encoder.",
+      "evidence": [
+        {
+          "page": 3,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "DPR follows a bi-encoder"
+        }
+      ],
+      "mode": "hybrid",
+      "ms": 60.51,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 41,
+          "page": 3,
+          "position": 14
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 76,
+          "page": 2,
+          "position": 11
+        },
+        {
+          "file": "rag.pdf",
+          "line": 46,
+          "page": 5,
+          "position": 29
+        },
+        {
+          "file": "rag.pdf",
+          "line": 82,
+          "page": 7,
+          "position": 42
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 51,
+          "page": 8,
+          "position": 54
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "rag-04",
+      "split": "dev",
+      "category": "comparison",
+      "question": "How does RAG-Token differ from RAG-Sequence in passage selection?",
+      "expected": "Token-level conditioning can change passages across tokens, while sequence-level conditioning shares them across the output.",
+      "evidence": [
+        {
+          "page": 1,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "same retrieved passages across"
+        }
+      ],
+      "mode": "hybrid",
+      "ms": 60.86,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0.07142857142857142,
+        "MRR@5": 0,
+        "NDCG@5": 0.0,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 40,
+          "page": 19,
+          "position": 113
+        },
+        {
+          "file": "rag.pdf",
+          "line": 27,
+          "page": 3,
+          "position": 13
+        },
+        {
+          "file": "rag.pdf",
+          "line": 12,
+          "page": 3,
+          "position": 12
+        },
+        {
+          "file": "rag.pdf",
+          "line": 1,
+          "page": 4,
+          "position": 17
+        },
+        {
+          "file": "rag.pdf",
+          "line": 96,
+          "page": 6,
+          "position": 35
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "rag-05",
+      "split": "dev",
+      "category": "math",
+      "question": "Which search operation retrieves the top K documents for a RAG query?",
+      "expected": "Maximum inner product search.",
+      "evidence": [
+        {
+          "page": 2,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "Maximum Inner Product Search"
+        }
+      ],
+      "mode": "hybrid",
+      "ms": 59.12,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0,
+        "MRR@5": 0,
+        "NDCG@5": 0.0,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 41,
+          "page": 3,
+          "position": 14
+        },
+        {
+          "file": "rag.pdf",
+          "line": 46,
+          "page": 18,
+          "position": 111
+        },
+        {
+          "file": "rag.pdf",
+          "line": 36,
+          "page": 4,
+          "position": 21
+        },
+        {
+          "file": "rag.pdf",
+          "line": 27,
+          "page": 4,
+          "position": 20
+        },
+        {
+          "file": "rag.pdf",
+          "line": 27,
+          "page": 3,
+          "position": 13
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "rag-06",
+      "split": "dev",
+      "category": "method",
+      "question": "Which components are fine-tuned and which remain fixed in RAG?",
+      "expected": "The query encoder and generator are tuned. The document encoder and index stay fixed.",
+      "evidence": [
+        {
+          "page": 4,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "only \ufb01ne-tuning the query encoder"
+        }
+      ],
+      "mode": "hybrid",
+      "ms": 59.73,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0,
+        "MRR@5": 0,
+        "NDCG@5": 0.0,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 111,
+          "page": 6,
+          "position": 37
+        },
+        {
+          "file": "rag.pdf",
+          "line": 82,
+          "page": 7,
+          "position": 42
+        },
+        {
+          "file": "rag.pdf",
+          "line": 12,
+          "page": 1,
+          "position": 1
+        },
+        {
+          "file": "rag.pdf",
+          "line": 51,
+          "page": 2,
+          "position": 6
+        },
+        {
+          "file": "rag.pdf",
+          "line": 50,
+          "page": 19,
+          "position": 114
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "rag-07",
+      "split": "dev",
+      "category": "result",
+      "question": "What NQ test score does RAG-Sequence achieve in Table 1?",
+      "expected": "44.5.",
+      "evidence": [
+        {
+          "page": 6,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "RAG-Seq. 44.5"
+        }
+      ],
+      "mode": "hybrid",
+      "ms": 60.53,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 1,
+          "page": 6,
+          "position": 31
+        },
+        {
+          "file": "rag.pdf",
+          "line": 74,
+          "page": 6,
+          "position": 33
+        },
+        {
+          "file": "rag.pdf",
+          "line": 40,
+          "page": 19,
+          "position": 113
+        },
+        {
+          "file": "rag.pdf",
+          "line": 133,
+          "page": 8,
+          "position": 48
+        },
+        {
+          "file": "rag.pdf",
+          "line": 46,
+          "page": 4,
+          "position": 22
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "rag-08",
+      "split": "dev",
+      "category": "limitation",
+      "question": "What factuality and bias risk remains with RAG's external knowledge?",
+      "expected": "External knowledge can contain errors and bias.",
+      "evidence": [
+        {
+          "page": 10,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "entirely factual and completely"
+        }
+      ],
+      "mode": "hybrid",
+      "ms": 60.45,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 1,
+          "page": 10,
+          "position": 56
+        },
+        {
+          "file": "rag.pdf",
+          "line": 19,
+          "page": 5,
+          "position": 26
+        },
+        {
+          "file": "rag.pdf",
+          "line": 111,
+          "page": 6,
+          "position": 37
+        },
+        {
+          "file": "rag.pdf",
+          "line": 46,
+          "page": 5,
+          "position": 29
+        },
+        {
+          "file": "rag.pdf",
+          "line": 65,
+          "page": 2,
+          "position": 8
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "rag-09",
+      "split": "dev",
+      "category": "multi",
+      "question": "Which Wikipedia snapshot and generator does the RAG study use?",
+      "expected": "December 2018 Wikipedia and BART-large.",
+      "evidence": [
+        {
+          "page": 4,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "December 2018 dump"
+        },
+        {
+          "page": 3,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "BART-large [32], a pre-trained"
+        }
+      ],
+      "mode": "hybrid",
+      "ms": 59.18,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0.1,
+        "MRR@5": 0,
+        "NDCG@5": null,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 40,
+          "page": 19,
+          "position": 113
+        },
+        {
+          "file": "rag.pdf",
+          "line": 50,
+          "page": 19,
+          "position": 114
+        },
+        {
+          "file": "rag.pdf",
+          "line": 111,
+          "page": 6,
+          "position": 37
+        },
+        {
+          "file": "rag.pdf",
+          "line": 96,
+          "page": 6,
+          "position": 35
+        },
+        {
+          "file": "rag.pdf",
+          "line": 12,
+          "page": 1,
+          "position": 1
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "rag-10",
+      "split": "dev",
+      "category": "missing",
+      "question": "What exact electricity bill in dollars did the RAG training run incur?",
+      "expected": null,
+      "evidence": [],
+      "mode": "hybrid",
+      "ms": 59.73,
+      "scores": {},
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 33,
+          "page": 7,
+          "position": 39
+        },
+        {
+          "file": "rag.pdf",
+          "line": 1,
+          "page": 8,
+          "position": 44
+        },
+        {
+          "file": "rag.pdf",
+          "line": 82,
+          "page": 7,
+          "position": 42
+        },
+        {
+          "file": "rag.pdf",
+          "line": 36,
+          "page": 9,
+          "position": 54
+        },
+        {
+          "file": "rag.pdf",
+          "line": 86,
+          "page": 6,
+          "position": 34
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "attention-01",
+      "split": "dev",
+      "category": "definition",
+      "question": "What mechanisms does the Transformer dispense with in favor of attention?",
+      "expected": "Recurrence and convolution.",
+      "evidence": [
+        {
+          "page": 1,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "recurrence and convolutions"
+        }
+      ],
+      "mode": "hybrid",
+      "ms": 40.42,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0.09090909090909091,
+        "MRR@5": 0,
+        "NDCG@5": 0.0,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 18,
+          "page": 5,
+          "position": 17
+        },
+        {
+          "file": "attention.pdf",
+          "line": 56,
+          "page": 10,
+          "position": 45
+        },
+        {
+          "file": "attention.pdf",
+          "line": 32,
+          "page": 2,
+          "position": 7
+        },
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 14,
+          "position": 60
+        },
+        {
+          "file": "attention.pdf",
+          "line": 38,
+          "page": 1,
+          "position": 2
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "attention-02",
+      "split": "dev",
+      "category": "architecture",
+      "question": "How many identical layers form the Transformer encoder stack?",
+      "expected": "Six.",
+      "evidence": [
+        {
+          "page": 3,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "6 identical layers"
+        }
+      ],
+      "mode": "hybrid",
+      "ms": 39.74,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 3,
+          "position": 9
+        },
+        {
+          "file": "attention.pdf",
+          "line": 12,
+          "page": 3,
+          "position": 10
+        },
+        {
+          "file": "attention.pdf",
+          "line": 18,
+          "page": 5,
+          "position": 17
+        },
+        {
+          "file": "bert.pdf",
+          "line": 112,
+          "page": 3,
+          "position": 17
+        },
+        {
+          "file": "attention.pdf",
+          "line": 44,
+          "page": 10,
+          "position": 44
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "attention-03",
+      "split": "dev",
+      "category": "fact",
+      "question": "How many parallel attention heads does the paper use, and what is each key dimension?",
+      "expected": "Eight heads with key dimension 64.",
+      "evidence": [
+        {
+          "page": 5,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "8 parallel attention layers"
+        }
+      ],
+      "mode": "hybrid",
+      "ms": 40.98,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 0.5,
+        "MRR@5": 0.5,
+        "NDCG@5": 0.6309297535714575,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 4,
+          "position": 12
+        },
+        {
+          "file": "attention.pdf",
+          "line": 18,
+          "page": 5,
+          "position": 17
+        },
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 5,
+          "position": 16
+        },
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 14,
+          "position": 60
+        },
+        {
+          "file": "attention.pdf",
+          "line": 29,
+          "page": 4,
+          "position": 14
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "attention-04",
+      "split": "dev",
+      "category": "math",
+      "question": "How are query-key dot products scaled and converted into attention weights?",
+      "expected": "Divide by the square root of the key dimension then apply softmax.",
+      "evidence": [
+        {
+          "page": 4,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "divide each by"
+        }
+      ],
+      "mode": "hybrid",
+      "ms": 40.06,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 4,
+          "position": 12
+        },
+        {
+          "file": "attention.pdf",
+          "line": 29,
+          "page": 4,
+          "position": 14
+        },
+        {
+          "file": "attention.pdf",
+          "line": 13,
+          "page": 4,
+          "position": 13
+        },
+        {
+          "file": "attention.pdf",
+          "line": 124,
+          "page": 9,
+          "position": 39
+        },
+        {
+          "file": "attention.pdf",
+          "line": 28,
+          "page": 5,
+          "position": 18
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "attention-05",
+      "split": "dev",
+      "category": "method",
+      "question": "How are the Transformer's fixed positional encodings constructed?",
+      "expected": "Sine and cosine waves at varying frequencies.",
+      "evidence": [
+        {
+          "page": 6,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "sine and cosine functions"
+        }
+      ],
+      "mode": "hybrid",
+      "ms": 39.84,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 25,
+          "page": 6,
+          "position": 22
+        },
+        {
+          "file": "attention.pdf",
+          "line": 54,
+          "page": 8,
+          "position": 33
+        },
+        {
+          "file": "attention.pdf",
+          "line": 28,
+          "page": 8,
+          "position": 32
+        },
+        {
+          "file": "attention.pdf",
+          "line": 131,
+          "page": 9,
+          "position": 40
+        },
+        {
+          "file": "bert.pdf",
+          "line": 96,
+          "page": 3,
+          "position": 16
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "attention-06",
+      "split": "dev",
+      "category": "result",
+      "question": "What BLEU score did the Transformer achieve on WMT 2014 English to German?",
+      "expected": "28.4 BLEU.",
+      "evidence": [
+        {
+          "page": 1,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "28.4 BLEU"
+        }
+      ],
+      "mode": "hybrid",
+      "ms": 40.93,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 0.5,
+        "MRR@5": 0.5,
+        "NDCG@5": 0.6309297535714575,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 54,
+          "page": 8,
+          "position": 33
+        },
+        {
+          "file": "attention.pdf",
+          "line": 29,
+          "page": 1,
+          "position": 1
+        },
+        {
+          "file": "attention.pdf",
+          "line": 65,
+          "page": 8,
+          "position": 34
+        },
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 8,
+          "position": 31
+        },
+        {
+          "file": "attention.pdf",
+          "line": 44,
+          "page": 10,
+          "position": 44
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "attention-07",
+      "split": "dev",
+      "category": "comparison",
+      "question": "What extra sub-layer does the Transformer decoder have relative to the encoder?",
+      "expected": "Multi-head attention over encoder outputs.",
+      "evidence": [
+        {
+          "page": 3,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "third sub-layer"
+        }
+      ],
+      "mode": "hybrid",
+      "ms": 41.21,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 0.5,
+        "MRR@5": 0.5,
+        "NDCG@5": 0.6309297535714575,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 3,
+          "position": 9
+        },
+        {
+          "file": "attention.pdf",
+          "line": 12,
+          "page": 3,
+          "position": 10
+        },
+        {
+          "file": "attention.pdf",
+          "line": 28,
+          "page": 8,
+          "position": 32
+        },
+        {
+          "file": "attention.pdf",
+          "line": 18,
+          "page": 5,
+          "position": 17
+        },
+        {
+          "file": "attention.pdf",
+          "line": 25,
+          "page": 6,
+          "position": 22
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "attention-08",
+      "split": "dev",
+      "category": "limitation",
+      "question": "What trade-off did label smoothing introduce for Transformer translation?",
+      "expected": "Worse perplexity but better accuracy and BLEU.",
+      "evidence": [
+        {
+          "page": 8,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "hurts perplexity"
+        }
+      ],
+      "mode": "hybrid",
+      "ms": 40.13,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 54,
+          "page": 8,
+          "position": 33
+        },
+        {
+          "file": "attention.pdf",
+          "line": 84,
+          "page": 8,
+          "position": 36
+        },
+        {
+          "file": "attention.pdf",
+          "line": 73,
+          "page": 8,
+          "position": 35
+        },
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 9,
+          "position": 37
+        },
+        {
+          "file": "attention.pdf",
+          "line": 65,
+          "page": 8,
+          "position": 34
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "attention-09",
+      "split": "dev",
+      "category": "multi",
+      "question": "How many heads did the Transformer use and how did it encode positions?",
+      "expected": "Eight heads and sinusoidal position encodings.",
+      "evidence": [
+        {
+          "page": 5,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "8 parallel attention layers"
+        },
+        {
+          "page": 6,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "sine and cosine functions"
+        }
+      ],
+      "mode": "hybrid",
+      "ms": 40.45,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 0.5,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": null,
+        "Context coverage": 0.5
+      },
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 18,
+          "page": 5,
+          "position": 17
+        },
+        {
+          "file": "attention.pdf",
+          "line": 22,
+          "page": 2,
+          "position": 6
+        },
+        {
+          "file": "bert.pdf",
+          "line": 112,
+          "page": 3,
+          "position": 17
+        },
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 5,
+          "position": 16
+        },
+        {
+          "file": "rag.pdf",
+          "line": 1,
+          "page": 17,
+          "position": 102
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "attention-10",
+      "split": "dev",
+      "category": "missing",
+      "question": "What exact annual salary did the first Transformer author receive?",
+      "expected": null,
+      "evidence": [],
+      "mode": "hybrid",
+      "ms": 39.99,
+      "scores": {},
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 3,
+          "position": 9
+        },
+        {
+          "file": "rag.pdf",
+          "line": 104,
+          "page": 6,
+          "position": 36
+        },
+        {
+          "file": "attention.pdf",
+          "line": 84,
+          "page": 8,
+          "position": 36
+        },
+        {
+          "file": "bert.pdf",
+          "line": 112,
+          "page": 3,
+          "position": 17
+        },
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 15,
+          "position": 61
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "bert-01",
+      "split": "dev",
+      "category": "definition",
+      "question": "What does BERT stand for?",
+      "expected": "Bidirectional Encoder Representations from Transformers.",
+      "evidence": [
+        {
+          "page": 1,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "Bidirectional Encoder Representations"
+        }
+      ],
+      "mode": "hybrid",
+      "ms": 39.27,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0,
+        "MRR@5": 0,
+        "NDCG@5": 0.0,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "sbert.pdf",
+          "line": 58,
+          "page": 2,
+          "position": 10
+        },
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 14,
+          "position": 60
+        },
+        {
+          "file": "bert.pdf",
+          "line": 100,
+          "page": 6,
+          "position": 37
+        },
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 15,
+          "position": 61
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 101,
+          "page": 2,
+          "position": 13
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "bert-02",
+      "split": "dev",
+      "category": "fact",
+      "question": "How large is BERT's WordPiece vocabulary?",
+      "expected": "30,000 tokens.",
+      "evidence": [
+        {
+          "page": 4,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "30,000 token vocabulary"
+        }
+      ],
+      "mode": "hybrid",
+      "ms": 40.13,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "bert.pdf",
+          "line": 1,
+          "page": 4,
+          "position": 19
+        },
+        {
+          "file": "bert.pdf",
+          "line": 62,
+          "page": 4,
+          "position": 23
+        },
+        {
+          "file": "bert.pdf",
+          "line": 33,
+          "page": 9,
+          "position": 57
+        },
+        {
+          "file": "bert.pdf",
+          "line": 17,
+          "page": 14,
+          "position": 90
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 58,
+          "page": 2,
+          "position": 10
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "bert-03",
+      "split": "dev",
+      "category": "architecture",
+      "question": "How many layers and attention heads are in BERT LARGE?",
+      "expected": "24 layers and 16 heads.",
+      "evidence": [
+        {
+          "page": 3,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "L=24, H=1024"
+        }
+      ],
+      "mode": "hybrid",
+      "ms": 39.94,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 0.25,
+        "MRR@5": 0.25,
+        "NDCG@5": 0.43067655807339306,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 18,
+          "page": 5,
+          "position": 17
+        },
+        {
+          "file": "bert.pdf",
+          "line": 77,
+          "page": 9,
+          "position": 58
+        },
+        {
+          "file": "bert.pdf",
+          "line": 83,
+          "page": 8,
+          "position": 52
+        },
+        {
+          "file": "bert.pdf",
+          "line": 112,
+          "page": 3,
+          "position": 17
+        },
+        {
+          "file": "attention.pdf",
+          "line": 9,
+          "page": 7,
+          "position": 27
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "bert-04",
+      "split": "dev",
+      "category": "method",
+      "question": "What proportion of WordPiece tokens does BERT select for masked language modeling?",
+      "expected": "15 percent.",
+      "evidence": [
+        {
+          "page": 4,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "15% of all WordPiece"
+        }
+      ],
+      "mode": "hybrid",
+      "ms": 40.87,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "bert.pdf",
+          "line": 62,
+          "page": 4,
+          "position": 23
+        },
+        {
+          "file": "bert.pdf",
+          "line": 23,
+          "page": 16,
+          "position": 100
+        },
+        {
+          "file": "bert.pdf",
+          "line": 83,
+          "page": 1,
+          "position": 5
+        },
+        {
+          "file": "bert.pdf",
+          "line": 54,
+          "page": 12,
+          "position": 80
+        },
+        {
+          "file": "bert.pdf",
+          "line": 49,
+          "page": 4,
+          "position": 22
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "bert-05",
+      "split": "dev",
+      "category": "math",
+      "question": "How does BERT construct positive and random examples for next sentence prediction?",
+      "expected": "Half use the actual next sentence and half use a random sentence.",
+      "evidence": [
+        {
+          "page": 4,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "50% of the time B"
+        }
+      ],
+      "mode": "hybrid",
+      "ms": 42.71,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0.125,
+        "MRR@5": 0,
+        "NDCG@5": 0.0,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "bert.pdf",
+          "line": 76,
+          "page": 4,
+          "position": 24
+        },
+        {
+          "file": "bert.pdf",
+          "line": 61,
+          "page": 13,
+          "position": 84
+        },
+        {
+          "file": "bert.pdf",
+          "line": 75,
+          "page": 13,
+          "position": 85
+        },
+        {
+          "file": "bert.pdf",
+          "line": 37,
+          "page": 8,
+          "position": 49
+        },
+        {
+          "file": "bert.pdf",
+          "line": 1,
+          "page": 2,
+          "position": 6
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "bert-06",
+      "split": "dev",
+      "category": "comparison",
+      "question": "Compare BERT BASE and LARGE parameter counts.",
+      "expected": "110 million versus 340 million.",
+      "evidence": [
+        {
+          "page": 3,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "eters=110M) and BERTLARGE"
+        }
+      ],
+      "mode": "hybrid",
+      "ms": 39.84,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0,
+        "MRR@5": 0,
+        "NDCG@5": 0.0,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "sbert.pdf",
+          "line": 58,
+          "page": 2,
+          "position": 10
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 107,
+          "page": 5,
+          "position": 33
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 173,
+          "page": 4,
+          "position": 26
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 50,
+          "page": 7,
+          "position": 49
+        },
+        {
+          "file": "bert.pdf",
+          "line": 113,
+          "page": 8,
+          "position": 54
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "bert-07",
+      "split": "dev",
+      "category": "result",
+      "question": "What GLUE score does the BERT abstract report?",
+      "expected": "80.5 percent.",
+      "evidence": [
+        {
+          "page": 1,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "GLUE score to 80.5%"
+        }
+      ],
+      "mode": "hybrid",
+      "ms": 58.19,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 0.2,
+        "MRR@5": 0.2,
+        "NDCG@5": 0.38685280723454163,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "bert.pdf",
+          "line": 51,
+          "page": 6,
+          "position": 34
+        },
+        {
+          "file": "bert.pdf",
+          "line": 103,
+          "page": 5,
+          "position": 31
+        },
+        {
+          "file": "bert.pdf",
+          "line": 100,
+          "page": 6,
+          "position": 37
+        },
+        {
+          "file": "bert.pdf",
+          "line": 84,
+          "page": 6,
+          "position": 36
+        },
+        {
+          "file": "bert.pdf",
+          "line": 20,
+          "page": 1,
+          "position": 1
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "bert-08",
+      "split": "dev",
+      "category": "limitation",
+      "question": "Why can the BERT mask token cause a pretraining and fine-tuning mismatch?",
+      "expected": "The mask token is absent in fine-tuning.",
+      "evidence": [
+        {
+          "page": 4,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "mismatch between pre-training"
+        }
+      ],
+      "mode": "hybrid",
+      "ms": 41.17,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "bert.pdf",
+          "line": 62,
+          "page": 4,
+          "position": 23
+        },
+        {
+          "file": "bert.pdf",
+          "line": 1,
+          "page": 3,
+          "position": 13
+        },
+        {
+          "file": "bert.pdf",
+          "line": 53,
+          "page": 16,
+          "position": 101
+        },
+        {
+          "file": "bert.pdf",
+          "line": 80,
+          "page": 16,
+          "position": 102
+        },
+        {
+          "file": "bert.pdf",
+          "line": 115,
+          "page": 16,
+          "position": 103
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "bert-09",
+      "split": "dev",
+      "category": "multi",
+      "question": "Which two corpora were used for BERT pretraining and what masking rate was used?",
+      "expected": "BooksCorpus and English Wikipedia, with 15 percent masking.",
+      "evidence": [
+        {
+          "page": 5,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "BooksCorpus (800M words)"
+        },
+        {
+          "page": 4,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "15% of all WordPiece"
+        }
+      ],
+      "mode": "hybrid",
+      "ms": 41.03,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0,
+        "MRR@5": 0,
+        "NDCG@5": null,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "bert.pdf",
+          "line": 33,
+          "page": 14,
+          "position": 91
+        },
+        {
+          "file": "bert.pdf",
+          "line": 115,
+          "page": 16,
+          "position": 103
+        },
+        {
+          "file": "bert.pdf",
+          "line": 54,
+          "page": 12,
+          "position": 80
+        },
+        {
+          "file": "bert.pdf",
+          "line": 17,
+          "page": 14,
+          "position": 90
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 30,
+          "page": 5,
+          "position": 28
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "bert-10",
+      "split": "dev",
+      "category": "missing",
+      "question": "What was the precise carbon tax paid for pretraining BERT?",
+      "expected": null,
+      "evidence": [],
+      "mode": "hybrid",
+      "ms": 41.61,
+      "scores": {},
+      "passages": [
+        {
+          "file": "bert.pdf",
+          "line": 33,
+          "page": 14,
+          "position": 91
+        },
+        {
+          "file": "bert.pdf",
+          "line": 115,
+          "page": 16,
+          "position": 103
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 30,
+          "page": 5,
+          "position": 28
+        },
+        {
+          "file": "bert.pdf",
+          "line": 37,
+          "page": 8,
+          "position": 49
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 101,
+          "page": 2,
+          "position": 13
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "rag-01",
+      "split": "dev",
+      "category": "definition",
+      "question": "What two forms of memory does retrieval-augmented generation combine?",
+      "expected": "A parametric sequence model and a non-parametric vector index.",
+      "evidence": [
+        {
+          "page": 1,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "parametric memory is a pre-trained"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 393.53,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 0.5,
+        "MRR@5": 0.5,
+        "NDCG@5": 0.6309297535714575,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 51,
+          "page": 2,
+          "position": 6
+        },
+        {
+          "file": "rag.pdf",
+          "line": 12,
+          "page": 1,
+          "position": 1
+        },
+        {
+          "file": "rag.pdf",
+          "line": 33,
+          "page": 1,
+          "position": 3
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 131,
+          "page": 10,
+          "position": 75
+        },
+        {
+          "file": "rag.pdf",
+          "line": 36,
+          "page": 9,
+          "position": 54
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "rag-02",
+      "split": "dev",
+      "category": "fact",
+      "question": "Which generator model and parameter count does the RAG paper specify?",
+      "expected": "BART-large with 400 million parameters.",
+      "evidence": [
+        {
+          "page": 3,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "BART-large [32], a pre-trained"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 417.58,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0,
+        "MRR@5": 0,
+        "NDCG@5": 0.0,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 51,
+          "page": 2,
+          "position": 6
+        },
+        {
+          "file": "rag.pdf",
+          "line": 40,
+          "page": 19,
+          "position": 113
+        },
+        {
+          "file": "rag.pdf",
+          "line": 27,
+          "page": 3,
+          "position": 13
+        },
+        {
+          "file": "rag.pdf",
+          "line": 12,
+          "page": 3,
+          "position": 12
+        },
+        {
+          "file": "rag.pdf",
+          "line": 12,
+          "page": 1,
+          "position": 1
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "rag-03",
+      "split": "dev",
+      "category": "architecture",
+      "question": "What architecture does the DPR retriever in RAG follow?",
+      "expected": "A bi-encoder.",
+      "evidence": [
+        {
+          "page": 3,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "DPR follows a bi-encoder"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 423.21,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 0.5,
+        "MRR@5": 0.5,
+        "NDCG@5": 0.6309297535714575,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 51,
+          "page": 2,
+          "position": 6
+        },
+        {
+          "file": "rag.pdf",
+          "line": 41,
+          "page": 3,
+          "position": 14
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 76,
+          "page": 2,
+          "position": 11
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 92,
+          "page": 2,
+          "position": 12
+        },
+        {
+          "file": "dpr.pdf",
+          "line": 90,
+          "page": 8,
+          "position": 55
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "rag-04",
+      "split": "dev",
+      "category": "comparison",
+      "question": "How does RAG-Token differ from RAG-Sequence in passage selection?",
+      "expected": "Token-level conditioning can change passages across tokens, while sequence-level conditioning shares them across the output.",
+      "evidence": [
+        {
+          "page": 1,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "same retrieved passages across"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 438.83,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 0.5,
+        "MRR@5": 0.5,
+        "NDCG@5": 0.6309297535714575,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 82,
+          "page": 7,
+          "position": 42
+        },
+        {
+          "file": "rag.pdf",
+          "line": 12,
+          "page": 1,
+          "position": 1
+        },
+        {
+          "file": "rag.pdf",
+          "line": 1,
+          "page": 3,
+          "position": 11
+        },
+        {
+          "file": "rag.pdf",
+          "line": 12,
+          "page": 3,
+          "position": 12
+        },
+        {
+          "file": "rag.pdf",
+          "line": 27,
+          "page": 3,
+          "position": 13
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "rag-05",
+      "split": "dev",
+      "category": "math",
+      "question": "Which search operation retrieves the top K documents for a RAG query?",
+      "expected": "Maximum inner product search.",
+      "evidence": [
+        {
+          "page": 2,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "Maximum Inner Product Search"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 404.34,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0,
+        "MRR@5": 0,
+        "NDCG@5": 0.0,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 51,
+          "page": 2,
+          "position": 6
+        },
+        {
+          "file": "rag.pdf",
+          "line": 41,
+          "page": 3,
+          "position": 14
+        },
+        {
+          "file": "rag.pdf",
+          "line": 12,
+          "page": 3,
+          "position": 12
+        },
+        {
+          "file": "rag.pdf",
+          "line": 36,
+          "page": 4,
+          "position": 21
+        },
+        {
+          "file": "rag.pdf",
+          "line": 27,
+          "page": 3,
+          "position": 13
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "rag-06",
+      "split": "dev",
+      "category": "method",
+      "question": "Which components are fine-tuned and which remain fixed in RAG?",
+      "expected": "The query encoder and generator are tuned. The document encoder and index stay fixed.",
+      "evidence": [
+        {
+          "page": 4,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "only \ufb01ne-tuning the query encoder"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 402.04,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0,
+        "MRR@5": 0,
+        "NDCG@5": 0.0,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 51,
+          "page": 2,
+          "position": 6
+        },
+        {
+          "file": "rag.pdf",
+          "line": 12,
+          "page": 1,
+          "position": 1
+        },
+        {
+          "file": "rag.pdf",
+          "line": 36,
+          "page": 9,
+          "position": 54
+        },
+        {
+          "file": "rag.pdf",
+          "line": 40,
+          "page": 19,
+          "position": 113
+        },
+        {
+          "file": "rag.pdf",
+          "line": 58,
+          "page": 2,
+          "position": 7
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "rag-07",
+      "split": "dev",
+      "category": "result",
+      "question": "What NQ test score does RAG-Sequence achieve in Table 1?",
+      "expected": "44.5.",
+      "evidence": [
+        {
+          "page": 6,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "RAG-Seq. 44.5"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 400.81,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0.125,
+        "MRR@5": 0,
+        "NDCG@5": 0.0,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 40,
+          "page": 19,
+          "position": 113
+        },
+        {
+          "file": "rag.pdf",
+          "line": 46,
+          "page": 4,
+          "position": 22
+        },
+        {
+          "file": "rag.pdf",
+          "line": 74,
+          "page": 6,
+          "position": 33
+        },
+        {
+          "file": "rag.pdf",
+          "line": 1,
+          "page": 8,
+          "position": 44
+        },
+        {
+          "file": "rag.pdf",
+          "line": 133,
+          "page": 8,
+          "position": 48
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "rag-08",
+      "split": "dev",
+      "category": "limitation",
+      "question": "What factuality and bias risk remains with RAG's external knowledge?",
+      "expected": "External knowledge can contain errors and bias.",
+      "evidence": [
+        {
+          "page": 10,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "entirely factual and completely"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 526.61,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 1,
+          "page": 10,
+          "position": 56
+        },
+        {
+          "file": "rag.pdf",
+          "line": 12,
+          "page": 1,
+          "position": 1
+        },
+        {
+          "file": "rag.pdf",
+          "line": 36,
+          "page": 9,
+          "position": 54
+        },
+        {
+          "file": "rag.pdf",
+          "line": 71,
+          "page": 7,
+          "position": 41
+        },
+        {
+          "file": "rag.pdf",
+          "line": 22,
+          "page": 1,
+          "position": 2
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "rag-09",
+      "split": "dev",
+      "category": "multi",
+      "question": "Which Wikipedia snapshot and generator does the RAG study use?",
+      "expected": "December 2018 Wikipedia and BART-large.",
+      "evidence": [
+        {
+          "page": 4,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "December 2018 dump"
+        },
+        {
+          "page": 3,
+          "file": "rag.pdf",
+          "line": null,
+          "text": "BART-large [32], a pre-trained"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 400.61,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0.125,
+        "MRR@5": 0,
+        "NDCG@5": null,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 51,
+          "page": 2,
+          "position": 6
+        },
+        {
+          "file": "rag.pdf",
+          "line": 12,
+          "page": 1,
+          "position": 1
+        },
+        {
+          "file": "rag.pdf",
+          "line": 46,
+          "page": 5,
+          "position": 29
+        },
+        {
+          "file": "rag.pdf",
+          "line": 27,
+          "page": 3,
+          "position": 13
+        },
+        {
+          "file": "rag.pdf",
+          "line": 50,
+          "page": 19,
+          "position": 114
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "rag-10",
+      "split": "dev",
+      "category": "missing",
+      "question": "What exact electricity bill in dollars did the RAG training run incur?",
+      "expected": null,
+      "evidence": [],
+      "mode": "rerank",
+      "ms": 400.97,
+      "scores": {},
+      "passages": [
+        {
+          "file": "rag.pdf",
+          "line": 82,
+          "page": 7,
+          "position": 42
+        },
+        {
+          "file": "rag.pdf",
+          "line": 36,
+          "page": 9,
+          "position": 54
+        },
+        {
+          "file": "rag.pdf",
+          "line": 50,
+          "page": 19,
+          "position": 114
+        },
+        {
+          "file": "rag.pdf",
+          "line": 46,
+          "page": 4,
+          "position": 22
+        },
+        {
+          "file": "rag.pdf",
+          "line": 1,
+          "page": 8,
+          "position": 44
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "attention-01",
+      "split": "dev",
+      "category": "definition",
+      "question": "What mechanisms does the Transformer dispense with in favor of attention?",
+      "expected": "Recurrence and convolution.",
+      "evidence": [
+        {
+          "page": 1,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "recurrence and convolutions"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 377.33,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 29,
+          "page": 1,
+          "position": 1
+        },
+        {
+          "file": "attention.pdf",
+          "line": 12,
+          "page": 2,
+          "position": 5
+        },
+        {
+          "file": "bert.pdf",
+          "line": 72,
+          "page": 5,
+          "position": 29
+        },
+        {
+          "file": "attention.pdf",
+          "line": 18,
+          "page": 5,
+          "position": 17
+        },
+        {
+          "file": "attention.pdf",
+          "line": 32,
+          "page": 2,
+          "position": 7
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "attention-02",
+      "split": "dev",
+      "category": "architecture",
+      "question": "How many identical layers form the Transformer encoder stack?",
+      "expected": "Six.",
+      "evidence": [
+        {
+          "page": 3,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "6 identical layers"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 366.94,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 3,
+          "position": 9
+        },
+        {
+          "file": "attention.pdf",
+          "line": 12,
+          "page": 3,
+          "position": 10
+        },
+        {
+          "file": "attention.pdf",
+          "line": 18,
+          "page": 5,
+          "position": 17
+        },
+        {
+          "file": "attention.pdf",
+          "line": 28,
+          "page": 8,
+          "position": 32
+        },
+        {
+          "file": "attention.pdf",
+          "line": 36,
+          "page": 5,
+          "position": 19
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "attention-03",
+      "split": "dev",
+      "category": "fact",
+      "question": "How many parallel attention heads does the paper use, and what is each key dimension?",
+      "expected": "Eight heads with key dimension 64.",
+      "evidence": [
+        {
+          "page": 5,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "8 parallel attention layers"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 377.67,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 18,
+          "page": 5,
+          "position": 17
+        },
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 5,
+          "position": 16
+        },
+        {
+          "file": "attention.pdf",
+          "line": 124,
+          "page": 9,
+          "position": 39
+        },
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 4,
+          "position": 12
+        },
+        {
+          "file": "attention.pdf",
+          "line": 29,
+          "page": 4,
+          "position": 14
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "attention-04",
+      "split": "dev",
+      "category": "math",
+      "question": "How are query-key dot products scaled and converted into attention weights?",
+      "expected": "Divide by the square root of the key dimension then apply softmax.",
+      "evidence": [
+        {
+          "page": 4,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "divide each by"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 365.82,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 4,
+          "position": 12
+        },
+        {
+          "file": "attention.pdf",
+          "line": 29,
+          "page": 4,
+          "position": 14
+        },
+        {
+          "file": "attention.pdf",
+          "line": 13,
+          "page": 4,
+          "position": 13
+        },
+        {
+          "file": "attention.pdf",
+          "line": 28,
+          "page": 5,
+          "position": 18
+        },
+        {
+          "file": "attention.pdf",
+          "line": 124,
+          "page": 9,
+          "position": 39
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "attention-05",
+      "split": "dev",
+      "category": "method",
+      "question": "How are the Transformer's fixed positional encodings constructed?",
+      "expected": "Sine and cosine waves at varying frequencies.",
+      "evidence": [
+        {
+          "page": 6,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "sine and cosine functions"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 368.73,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 25,
+          "page": 6,
+          "position": 22
+        },
+        {
+          "file": "attention.pdf",
+          "line": 54,
+          "page": 8,
+          "position": 33
+        },
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 3,
+          "position": 9
+        },
+        {
+          "file": "attention.pdf",
+          "line": 131,
+          "page": 9,
+          "position": 40
+        },
+        {
+          "file": "attention.pdf",
+          "line": 34,
+          "page": 6,
+          "position": 23
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "attention-06",
+      "split": "dev",
+      "category": "result",
+      "question": "What BLEU score did the Transformer achieve on WMT 2014 English to German?",
+      "expected": "28.4 BLEU.",
+      "evidence": [
+        {
+          "page": 1,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "28.4 BLEU"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 386.19,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 29,
+          "page": 1,
+          "position": 1
+        },
+        {
+          "file": "attention.pdf",
+          "line": 65,
+          "page": 8,
+          "position": 34
+        },
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 8,
+          "position": 31
+        },
+        {
+          "file": "attention.pdf",
+          "line": 54,
+          "page": 8,
+          "position": 33
+        },
+        {
+          "file": "attention.pdf",
+          "line": 44,
+          "page": 10,
+          "position": 44
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "attention-07",
+      "split": "dev",
+      "category": "comparison",
+      "question": "What extra sub-layer does the Transformer decoder have relative to the encoder?",
+      "expected": "Multi-head attention over encoder outputs.",
+      "evidence": [
+        {
+          "page": 3,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "third sub-layer"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 383.91,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 0.5,
+        "MRR@5": 0.5,
+        "NDCG@5": 0.6309297535714575,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 3,
+          "position": 9
+        },
+        {
+          "file": "attention.pdf",
+          "line": 12,
+          "page": 3,
+          "position": 10
+        },
+        {
+          "file": "attention.pdf",
+          "line": 36,
+          "page": 5,
+          "position": 19
+        },
+        {
+          "file": "attention.pdf",
+          "line": 28,
+          "page": 8,
+          "position": 32
+        },
+        {
+          "file": "attention.pdf",
+          "line": 18,
+          "page": 5,
+          "position": 17
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "attention-08",
+      "split": "dev",
+      "category": "limitation",
+      "question": "What trade-off did label smoothing introduce for Transformer translation?",
+      "expected": "Worse perplexity but better accuracy and BLEU.",
+      "evidence": [
+        {
+          "page": 8,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "hurts perplexity"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 366.59,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 54,
+          "page": 8,
+          "position": 33
+        },
+        {
+          "file": "attention.pdf",
+          "line": 84,
+          "page": 8,
+          "position": 36
+        },
+        {
+          "file": "attention.pdf",
+          "line": 44,
+          "page": 10,
+          "position": 44
+        },
+        {
+          "file": "attention.pdf",
+          "line": 29,
+          "page": 1,
+          "position": 1
+        },
+        {
+          "file": "attention.pdf",
+          "line": 65,
+          "page": 8,
+          "position": 34
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "attention-09",
+      "split": "dev",
+      "category": "multi",
+      "question": "How many heads did the Transformer use and how did it encode positions?",
+      "expected": "Eight heads and sinusoidal position encodings.",
+      "evidence": [
+        {
+          "page": 5,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "8 parallel attention layers"
+        },
+        {
+          "page": 6,
+          "file": "attention.pdf",
+          "line": null,
+          "text": "sine and cosine functions"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 378.92,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 0.5,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": null,
+        "Context coverage": 0.5
+      },
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 18,
+          "page": 5,
+          "position": 17
+        },
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 3,
+          "position": 9
+        },
+        {
+          "file": "attention.pdf",
+          "line": 54,
+          "page": 8,
+          "position": 33
+        },
+        {
+          "file": "bert.pdf",
+          "line": 112,
+          "page": 3,
+          "position": 17
+        },
+        {
+          "file": "attention.pdf",
+          "line": 22,
+          "page": 2,
+          "position": 6
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "attention-10",
+      "split": "dev",
+      "category": "missing",
+      "question": "What exact annual salary did the first Transformer author receive?",
+      "expected": null,
+      "evidence": [],
+      "mode": "rerank",
+      "ms": 363.17,
+      "scores": {},
+      "passages": [
+        {
+          "file": "attention.pdf",
+          "line": 44,
+          "page": 10,
+          "position": 44
+        },
+        {
+          "file": "attention.pdf",
+          "line": 1,
+          "page": 8,
+          "position": 31
+        },
+        {
+          "file": "attention.pdf",
+          "line": 84,
+          "page": 8,
+          "position": 36
+        },
+        {
+          "file": "bert.pdf",
+          "line": 99,
+          "page": 8,
+          "position": 53
+        },
+        {
+          "file": "bert.pdf",
+          "line": 112,
+          "page": 3,
+          "position": 17
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "bert-01",
+      "split": "dev",
+      "category": "definition",
+      "question": "What does BERT stand for?",
+      "expected": "Bidirectional Encoder Representations from Transformers.",
+      "evidence": [
+        {
+          "page": 1,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "Bidirectional Encoder Representations"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 352.16,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0,
+        "MRR@5": 0,
+        "NDCG@5": 0.0,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "bert.pdf",
+          "line": 1,
+          "page": 4,
+          "position": 19
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 101,
+          "page": 2,
+          "position": 13
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 58,
+          "page": 2,
+          "position": 10
+        },
+        {
+          "file": "bert.pdf",
+          "line": 44,
+          "page": 7,
+          "position": 42
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 173,
+          "page": 4,
+          "position": 26
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "bert-02",
+      "split": "dev",
+      "category": "fact",
+      "question": "How large is BERT's WordPiece vocabulary?",
+      "expected": "30,000 tokens.",
+      "evidence": [
+        {
+          "page": 4,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "30,000 token vocabulary"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 367.1,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 0.5,
+        "MRR@5": 0.5,
+        "NDCG@5": 0.6309297535714575,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "bert.pdf",
+          "line": 33,
+          "page": 9,
+          "position": 57
+        },
+        {
+          "file": "bert.pdf",
+          "line": 1,
+          "page": 4,
+          "position": 19
+        },
+        {
+          "file": "bert.pdf",
+          "line": 33,
+          "page": 14,
+          "position": 91
+        },
+        {
+          "file": "bert.pdf",
+          "line": 17,
+          "page": 14,
+          "position": 90
+        },
+        {
+          "file": "bert.pdf",
+          "line": 56,
+          "page": 5,
+          "position": 28
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "bert-03",
+      "split": "dev",
+      "category": "architecture",
+      "question": "How many layers and attention heads are in BERT LARGE?",
+      "expected": "24 layers and 16 heads.",
+      "evidence": [
+        {
+          "page": 3,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "L=24, H=1024"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 382.33,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "bert.pdf",
+          "line": 112,
+          "page": 3,
+          "position": 17
+        },
+        {
+          "file": "bert.pdf",
+          "line": 77,
+          "page": 9,
+          "position": 58
+        },
+        {
+          "file": "bert.pdf",
+          "line": 83,
+          "page": 8,
+          "position": 52
+        },
+        {
+          "file": "attention.pdf",
+          "line": 18,
+          "page": 5,
+          "position": 17
+        },
+        {
+          "file": "bert.pdf",
+          "line": 125,
+          "page": 3,
+          "position": 18
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "bert-04",
+      "split": "dev",
+      "category": "method",
+      "question": "What proportion of WordPiece tokens does BERT select for masked language modeling?",
+      "expected": "15 percent.",
+      "evidence": [
+        {
+          "page": 4,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "15% of all WordPiece"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 403.77,
+      "scores": {
+        "Hit@1": 1,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 1.0,
+        "MRR@5": 1.0,
+        "NDCG@5": 1.0,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "bert.pdf",
+          "line": 62,
+          "page": 4,
+          "position": 23
+        },
+        {
+          "file": "bert.pdf",
+          "line": 23,
+          "page": 16,
+          "position": 100
+        },
+        {
+          "file": "bert.pdf",
+          "line": 83,
+          "page": 1,
+          "position": 5
+        },
+        {
+          "file": "bert.pdf",
+          "line": 103,
+          "page": 12,
+          "position": 82
+        },
+        {
+          "file": "bert.pdf",
+          "line": 1,
+          "page": 4,
+          "position": 19
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "bert-05",
+      "split": "dev",
+      "category": "math",
+      "question": "How does BERT construct positive and random examples for next sentence prediction?",
+      "expected": "Half use the actual next sentence and half use a random sentence.",
+      "evidence": [
+        {
+          "page": 4,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "50% of the time B"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 398.62,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 0.25,
+        "MRR@5": 0.25,
+        "NDCG@5": 0.43067655807339306,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "bert.pdf",
+          "line": 61,
+          "page": 13,
+          "position": 84
+        },
+        {
+          "file": "bert.pdf",
+          "line": 1,
+          "page": 2,
+          "position": 6
+        },
+        {
+          "file": "bert.pdf",
+          "line": 76,
+          "page": 4,
+          "position": 24
+        },
+        {
+          "file": "bert.pdf",
+          "line": 91,
+          "page": 4,
+          "position": 25
+        },
+        {
+          "file": "bert.pdf",
+          "line": 37,
+          "page": 8,
+          "position": 49
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "bert-06",
+      "split": "dev",
+      "category": "comparison",
+      "question": "Compare BERT BASE and LARGE parameter counts.",
+      "expected": "110 million versus 340 million.",
+      "evidence": [
+        {
+          "page": 3,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "eters=110M) and BERTLARGE"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 380.93,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0,
+        "MRR@5": 0,
+        "NDCG@5": 0.0,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "bert.pdf",
+          "line": 113,
+          "page": 8,
+          "position": 54
+        },
+        {
+          "file": "bert.pdf",
+          "line": 84,
+          "page": 6,
+          "position": 36
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 107,
+          "page": 5,
+          "position": 33
+        },
+        {
+          "file": "bert.pdf",
+          "line": 77,
+          "page": 9,
+          "position": 58
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 58,
+          "page": 2,
+          "position": 10
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "bert-07",
+      "split": "dev",
+      "category": "result",
+      "question": "What GLUE score does the BERT abstract report?",
+      "expected": "80.5 percent.",
+      "evidence": [
+        {
+          "page": 1,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "GLUE score to 80.5%"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 392.36,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 0.3333333333333333,
+        "MRR@5": 0.3333333333333333,
+        "NDCG@5": 0.5,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "bert.pdf",
+          "line": 103,
+          "page": 5,
+          "position": 31
+        },
+        {
+          "file": "bert.pdf",
+          "line": 51,
+          "page": 6,
+          "position": 34
+        },
+        {
+          "file": "bert.pdf",
+          "line": 20,
+          "page": 1,
+          "position": 1
+        },
+        {
+          "file": "bert.pdf",
+          "line": 84,
+          "page": 6,
+          "position": 36
+        },
+        {
+          "file": "bert.pdf",
+          "line": 1,
+          "page": 1,
+          "position": 0
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "bert-08",
+      "split": "dev",
+      "category": "limitation",
+      "question": "Why can the BERT mask token cause a pretraining and fine-tuning mismatch?",
+      "expected": "The mask token is absent in fine-tuning.",
+      "evidence": [
+        {
+          "page": 4,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "mismatch between pre-training"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 379.67,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 1,
+        "Recall@5": 1.0,
+        "Precision@5": 0.2,
+        "MRR": 0.3333333333333333,
+        "MRR@5": 0.3333333333333333,
+        "NDCG@5": 0.5,
+        "Context coverage": 1.0
+      },
+      "passages": [
+        {
+          "file": "bert.pdf",
+          "line": 53,
+          "page": 16,
+          "position": 101
+        },
+        {
+          "file": "bert.pdf",
+          "line": 23,
+          "page": 16,
+          "position": 100
+        },
+        {
+          "file": "bert.pdf",
+          "line": 62,
+          "page": 4,
+          "position": 23
+        },
+        {
+          "file": "bert.pdf",
+          "line": 48,
+          "page": 14,
+          "position": 92
+        },
+        {
+          "file": "bert.pdf",
+          "line": 68,
+          "page": 1,
+          "position": 4
+        }
+      ],
+      "failed": ""
+    },
+    {
+      "id": "bert-09",
+      "split": "dev",
+      "category": "multi",
+      "question": "Which two corpora were used for BERT pretraining and what masking rate was used?",
+      "expected": "BooksCorpus and English Wikipedia, with 15 percent masking.",
+      "evidence": [
+        {
+          "page": 5,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "BooksCorpus (800M words)"
+        },
+        {
+          "page": 4,
+          "file": "bert.pdf",
+          "line": null,
+          "text": "15% of all WordPiece"
+        }
+      ],
+      "mode": "rerank",
+      "ms": 378.69,
+      "scores": {
+        "Hit@1": 0,
+        "Hit@5": 0,
+        "Recall@5": 0.0,
+        "Precision@5": 0.0,
+        "MRR": 0,
+        "MRR@5": 0,
+        "NDCG@5": null,
+        "Context coverage": 0.0
+      },
+      "passages": [
+        {
+          "file": "bert.pdf",
+          "line": 23,
+          "page": 16,
+          "position": 100
+        },
+        {
+          "file": "bert.pdf",
+          "line": 17,
+          "page": 14,
+          "position": 90
+        },
+        {
+          "file": "bert.pdf",
+          "line": 54,
+          "page": 12,
+          "position": 80
+        },
+        {
+          "file": "bert.pdf",
+          "line": 115,
+          "page": 16,
+          "position": 103
+        },
+        {
+          "file": "bert.pdf",
+          "line": 33,
+          "page": 14,
+          "position": 91
+        }
+      ],
+      "failed": "Incomplete retrieval"
+    },
+    {
+      "id": "bert-10",
+      "split": "dev",
+      "category": "missing",
+      "question": "What was the precise carbon tax paid for pretraining BERT?",
+      "expected": null,
+      "evidence": [],
+      "mode": "rerank",
+      "ms": 376.2,
+      "scores": {},
+      "passages": [
+        {
+          "file": "bert.pdf",
+          "line": 17,
+          "page": 14,
+          "position": 90
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 58,
+          "page": 2,
+          "position": 10
+        },
+        {
+          "file": "bert.pdf",
+          "line": 54,
+          "page": 12,
+          "position": 80
+        },
+        {
+          "file": "sbert.pdf",
+          "line": 156,
+          "page": 4,
+          "position": 25
+        },
+        {
+          "file": "bert.pdf",
+          "line": 37,
+          "page": 8,
+          "position": 49
+        }
+      ],
+      "failed": ""
+    }
+  ],
+  "csv": "id,mode,question,ms,failure,Context coverage,Hit@1,Hit@5,MRR,MRR@5,NDCG@5,Precision@5,Recall@5\r\nrag-01,bm25,What two forms of memory does retrieval-augmented generation combine?,35.94,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nrag-02,bm25,Which generator model and parameter count does the RAG paper specify?,40.22,Incomplete retrieval,0.0,0,0,0.08333333333333333,0,0.0,0.0,0.0\r\nrag-03,bm25,What architecture does the DPR retriever in RAG follow?,31.26,,1.0,0,1,0.25,0.25,0.43067655807339306,0.2,1.0\r\nrag-04,bm25,How does RAG-Token differ from RAG-Sequence in passage selection?,30.2,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0\r\nrag-05,bm25,Which search operation retrieves the top K documents for a RAG query?,31.51,Incomplete retrieval,0.0,0,0,0.16666666666666666,0,0.0,0.0,0.0\r\nrag-06,bm25,Which components are fine-tuned and which remain fixed in RAG?,29.97,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0\r\nrag-07,bm25,What NQ test score does RAG-Sequence achieve in Table 1?,199.49,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nrag-08,bm25,What factuality and bias risk remains with RAG's external knowledge?,29.8,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nrag-09,bm25,Which Wikipedia snapshot and generator does the RAG study use?,29.51,Incomplete retrieval,0.0,0,1,0.2,0.2,,0.2,0.5\r\nrag-10,bm25,What exact electricity bill in dollars did the RAG training run incur?,29.62,,,,,,,,,\r\nattention-01,bm25,What mechanisms does the Transformer dispense with in favor of attention?,29.59,,1.0,0,1,0.25,0.25,0.43067655807339306,0.2,1.0\r\nattention-02,bm25,How many identical layers form the Transformer encoder stack?,29.58,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nattention-03,bm25,\"How many parallel attention heads does the paper use, and what is each key dimension?\",29.97,,1.0,0,1,0.5,0.5,0.6309297535714575,0.2,1.0\r\nattention-04,bm25,How are query-key dot products scaled and converted into attention weights?,29.56,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nattention-05,bm25,How are the Transformer's fixed positional encodings constructed?,29.48,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nattention-06,bm25,What BLEU score did the Transformer achieve on WMT 2014 English to German?,29.77,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nattention-07,bm25,What extra sub-layer does the Transformer decoder have relative to the encoder?,29.6,,1.0,0,1,0.5,0.5,0.6309297535714575,0.2,1.0\r\nattention-08,bm25,What trade-off did label smoothing introduce for Transformer translation?,29.36,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nattention-09,bm25,How many heads did the Transformer use and how did it encode positions?,29.57,Incomplete retrieval,0.5,0,1,0.25,0.25,,0.2,0.5\r\nattention-10,bm25,What exact annual salary did the first Transformer author receive?,29.34,,,,,,,,,\r\nbert-01,bm25,What does BERT stand for?,29.55,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0\r\nbert-02,bm25,How large is BERT's WordPiece vocabulary?,29.44,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nbert-03,bm25,How many layers and attention heads are in BERT LARGE?,29.43,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0\r\nbert-04,bm25,What proportion of WordPiece tokens does BERT select for masked language modeling?,29.77,,1.0,0,1,0.3333333333333333,0.3333333333333333,0.5,0.2,1.0\r\nbert-05,bm25,How does BERT construct positive and random examples for next sentence prediction?,29.99,,1.0,0,1,0.3333333333333333,0.3333333333333333,0.5,0.2,1.0\r\nbert-06,bm25,Compare BERT BASE and LARGE parameter counts.,29.94,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0\r\nbert-07,bm25,What GLUE score does the BERT abstract report?,29.52,Incomplete retrieval,0.0,0,0,0.14285714285714285,0,0.0,0.0,0.0\r\nbert-08,bm25,Why can the BERT mask token cause a pretraining and fine-tuning mismatch?,30.0,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nbert-09,bm25,Which two corpora were used for BERT pretraining and what masking rate was used?,30.1,Incomplete retrieval,0.0,0,0,0,0,,0.0,0.0\r\nbert-10,bm25,What was the precise carbon tax paid for pretraining BERT?,29.59,,,,,,,,,\r\nrag-01,vector,What two forms of memory does retrieval-augmented generation combine?,31.1,Incomplete retrieval,0.0,0,0,0.16666666666666666,0,0.0,0.0,0.0\r\nrag-02,vector,Which generator model and parameter count does the RAG paper specify?,30.46,Incomplete retrieval,0.0,0,0,0.05555555555555555,0,0.0,0.0,0.0\r\nrag-03,vector,What architecture does the DPR retriever in RAG follow?,30.19,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nrag-04,vector,How does RAG-Token differ from RAG-Sequence in passage selection?,31.08,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0\r\nrag-05,vector,Which search operation retrieves the top K documents for a RAG query?,31.01,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0\r\nrag-06,vector,Which components are fine-tuned and which remain fixed in RAG?,30.33,Incomplete retrieval,0.0,0,0,0.07692307692307693,0,0.0,0.0,0.0\r\nrag-07,vector,What NQ test score does RAG-Sequence achieve in Table 1?,30.49,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nrag-08,vector,What factuality and bias risk remains with RAG's external knowledge?,30.14,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nrag-09,vector,Which Wikipedia snapshot and generator does the RAG study use?,31.74,Incomplete retrieval,0.0,0,0,0,0,,0.0,0.0\r\nrag-10,vector,What exact electricity bill in dollars did the RAG training run incur?,30.47,,,,,,,,,\r\nattention-01,vector,What mechanisms does the Transformer dispense with in favor of attention?,31.22,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0\r\nattention-02,vector,How many identical layers form the Transformer encoder stack?,32.58,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nattention-03,vector,\"How many parallel attention heads does the paper use, and what is each key dimension?\",31.79,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nattention-04,vector,How are query-key dot products scaled and converted into attention weights?,30.84,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nattention-05,vector,How are the Transformer's fixed positional encodings constructed?,30.74,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nattention-06,vector,What BLEU score did the Transformer achieve on WMT 2014 English to German?,31.6,Incomplete retrieval,0.0,0,0,0.16666666666666666,0,0.0,0.0,0.0\r\nattention-07,vector,What extra sub-layer does the Transformer decoder have relative to the encoder?,31.35,,1.0,0,1,0.5,0.5,0.6309297535714575,0.2,1.0\r\nattention-08,vector,What trade-off did label smoothing introduce for Transformer translation?,30.25,,1.0,0,1,0.5,0.5,0.6309297535714575,0.2,1.0\r\nattention-09,vector,How many heads did the Transformer use and how did it encode positions?,31.08,Incomplete retrieval,0.5,1,1,1.0,1.0,,0.2,0.5\r\nattention-10,vector,What exact annual salary did the first Transformer author receive?,30.99,,,,,,,,,\r\nbert-01,vector,What does BERT stand for?,30.52,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0\r\nbert-02,vector,How large is BERT's WordPiece vocabulary?,30.69,,1.0,0,1,0.3333333333333333,0.3333333333333333,0.5,0.2,1.0\r\nbert-03,vector,How many layers and attention heads are in BERT LARGE?,31.29,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nbert-04,vector,What proportion of WordPiece tokens does BERT select for masked language modeling?,30.77,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nbert-05,vector,How does BERT construct positive and random examples for next sentence prediction?,30.74,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0\r\nbert-06,vector,Compare BERT BASE and LARGE parameter counts.,30.96,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0\r\nbert-07,vector,What GLUE score does the BERT abstract report?,30.5,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0\r\nbert-08,vector,Why can the BERT mask token cause a pretraining and fine-tuning mismatch?,31.56,,0.0,0,1,0.2,0.2,0.38685280723454163,0.2,1.0\r\nbert-09,vector,Which two corpora were used for BERT pretraining and what masking rate was used?,31.24,Incomplete retrieval,0.0,0,0,0.0625,0,,0.0,0.0\r\nbert-10,vector,What was the precise carbon tax paid for pretraining BERT?,30.54,,,,,,,,,\r\nrag-01,hybrid,What two forms of memory does retrieval-augmented generation combine?,39.64,,1.0,0,1,0.5,0.5,0.6309297535714575,0.2,1.0\r\nrag-02,hybrid,Which generator model and parameter count does the RAG paper specify?,59.09,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0\r\nrag-03,hybrid,What architecture does the DPR retriever in RAG follow?,60.51,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nrag-04,hybrid,How does RAG-Token differ from RAG-Sequence in passage selection?,60.86,Incomplete retrieval,0.0,0,0,0.07142857142857142,0,0.0,0.0,0.0\r\nrag-05,hybrid,Which search operation retrieves the top K documents for a RAG query?,59.12,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0\r\nrag-06,hybrid,Which components are fine-tuned and which remain fixed in RAG?,59.73,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0\r\nrag-07,hybrid,What NQ test score does RAG-Sequence achieve in Table 1?,60.53,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nrag-08,hybrid,What factuality and bias risk remains with RAG's external knowledge?,60.45,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nrag-09,hybrid,Which Wikipedia snapshot and generator does the RAG study use?,59.18,Incomplete retrieval,0.0,0,0,0.1,0,,0.0,0.0\r\nrag-10,hybrid,What exact electricity bill in dollars did the RAG training run incur?,59.73,,,,,,,,,\r\nattention-01,hybrid,What mechanisms does the Transformer dispense with in favor of attention?,40.42,Incomplete retrieval,0.0,0,0,0.09090909090909091,0,0.0,0.0,0.0\r\nattention-02,hybrid,How many identical layers form the Transformer encoder stack?,39.74,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nattention-03,hybrid,\"How many parallel attention heads does the paper use, and what is each key dimension?\",40.98,,1.0,0,1,0.5,0.5,0.6309297535714575,0.2,1.0\r\nattention-04,hybrid,How are query-key dot products scaled and converted into attention weights?,40.06,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nattention-05,hybrid,How are the Transformer's fixed positional encodings constructed?,39.84,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nattention-06,hybrid,What BLEU score did the Transformer achieve on WMT 2014 English to German?,40.93,,1.0,0,1,0.5,0.5,0.6309297535714575,0.2,1.0\r\nattention-07,hybrid,What extra sub-layer does the Transformer decoder have relative to the encoder?,41.21,,1.0,0,1,0.5,0.5,0.6309297535714575,0.2,1.0\r\nattention-08,hybrid,What trade-off did label smoothing introduce for Transformer translation?,40.13,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nattention-09,hybrid,How many heads did the Transformer use and how did it encode positions?,40.45,Incomplete retrieval,0.5,1,1,1.0,1.0,,0.2,0.5\r\nattention-10,hybrid,What exact annual salary did the first Transformer author receive?,39.99,,,,,,,,,\r\nbert-01,hybrid,What does BERT stand for?,39.27,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0\r\nbert-02,hybrid,How large is BERT's WordPiece vocabulary?,40.13,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nbert-03,hybrid,How many layers and attention heads are in BERT LARGE?,39.94,,1.0,0,1,0.25,0.25,0.43067655807339306,0.2,1.0\r\nbert-04,hybrid,What proportion of WordPiece tokens does BERT select for masked language modeling?,40.87,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nbert-05,hybrid,How does BERT construct positive and random examples for next sentence prediction?,42.71,Incomplete retrieval,0.0,0,0,0.125,0,0.0,0.0,0.0\r\nbert-06,hybrid,Compare BERT BASE and LARGE parameter counts.,39.84,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0\r\nbert-07,hybrid,What GLUE score does the BERT abstract report?,58.19,,0.0,0,1,0.2,0.2,0.38685280723454163,0.2,1.0\r\nbert-08,hybrid,Why can the BERT mask token cause a pretraining and fine-tuning mismatch?,41.17,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nbert-09,hybrid,Which two corpora were used for BERT pretraining and what masking rate was used?,41.03,Incomplete retrieval,0.0,0,0,0,0,,0.0,0.0\r\nbert-10,hybrid,What was the precise carbon tax paid for pretraining BERT?,41.61,,,,,,,,,\r\nrag-01,rerank,What two forms of memory does retrieval-augmented generation combine?,393.53,,1.0,0,1,0.5,0.5,0.6309297535714575,0.2,1.0\r\nrag-02,rerank,Which generator model and parameter count does the RAG paper specify?,417.58,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0\r\nrag-03,rerank,What architecture does the DPR retriever in RAG follow?,423.21,,1.0,0,1,0.5,0.5,0.6309297535714575,0.2,1.0\r\nrag-04,rerank,How does RAG-Token differ from RAG-Sequence in passage selection?,438.83,,1.0,0,1,0.5,0.5,0.6309297535714575,0.2,1.0\r\nrag-05,rerank,Which search operation retrieves the top K documents for a RAG query?,404.34,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0\r\nrag-06,rerank,Which components are fine-tuned and which remain fixed in RAG?,402.04,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0\r\nrag-07,rerank,What NQ test score does RAG-Sequence achieve in Table 1?,400.81,Incomplete retrieval,0.0,0,0,0.125,0,0.0,0.0,0.0\r\nrag-08,rerank,What factuality and bias risk remains with RAG's external knowledge?,526.61,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nrag-09,rerank,Which Wikipedia snapshot and generator does the RAG study use?,400.61,Incomplete retrieval,0.0,0,0,0.125,0,,0.0,0.0\r\nrag-10,rerank,What exact electricity bill in dollars did the RAG training run incur?,400.97,,,,,,,,,\r\nattention-01,rerank,What mechanisms does the Transformer dispense with in favor of attention?,377.33,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nattention-02,rerank,How many identical layers form the Transformer encoder stack?,366.94,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nattention-03,rerank,\"How many parallel attention heads does the paper use, and what is each key dimension?\",377.67,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nattention-04,rerank,How are query-key dot products scaled and converted into attention weights?,365.82,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nattention-05,rerank,How are the Transformer's fixed positional encodings constructed?,368.73,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nattention-06,rerank,What BLEU score did the Transformer achieve on WMT 2014 English to German?,386.19,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nattention-07,rerank,What extra sub-layer does the Transformer decoder have relative to the encoder?,383.91,,1.0,0,1,0.5,0.5,0.6309297535714575,0.2,1.0\r\nattention-08,rerank,What trade-off did label smoothing introduce for Transformer translation?,366.59,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nattention-09,rerank,How many heads did the Transformer use and how did it encode positions?,378.92,Incomplete retrieval,0.5,1,1,1.0,1.0,,0.2,0.5\r\nattention-10,rerank,What exact annual salary did the first Transformer author receive?,363.17,,,,,,,,,\r\nbert-01,rerank,What does BERT stand for?,352.16,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0\r\nbert-02,rerank,How large is BERT's WordPiece vocabulary?,367.1,,1.0,0,1,0.5,0.5,0.6309297535714575,0.2,1.0\r\nbert-03,rerank,How many layers and attention heads are in BERT LARGE?,382.33,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nbert-04,rerank,What proportion of WordPiece tokens does BERT select for masked language modeling?,403.77,,1.0,1,1,1.0,1.0,1.0,0.2,1.0\r\nbert-05,rerank,How does BERT construct positive and random examples for next sentence prediction?,398.62,,1.0,0,1,0.25,0.25,0.43067655807339306,0.2,1.0\r\nbert-06,rerank,Compare BERT BASE and LARGE parameter counts.,380.93,Incomplete retrieval,0.0,0,0,0,0,0.0,0.0,0.0\r\nbert-07,rerank,What GLUE score does the BERT abstract report?,392.36,,1.0,0,1,0.3333333333333333,0.3333333333333333,0.5,0.2,1.0\r\nbert-08,rerank,Why can the BERT mask token cause a pretraining and fine-tuning mismatch?,379.67,,1.0,0,1,0.3333333333333333,0.3333333333333333,0.5,0.2,1.0\r\nbert-09,rerank,Which two corpora were used for BERT pretraining and what masking rate was used?,378.69,Incomplete retrieval,0.0,0,0,0,0,,0.0,0.0\r\nbert-10,rerank,What was the precise carbon tax paid for pretraining BERT?,376.2,,,,,,,,,\r\n"
+}

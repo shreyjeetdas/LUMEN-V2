@@ -1,0 +1,1282 @@
+{
+  "10": {
+    "baseline": {
+      "size": "10",
+      "runs": 3,
+      "peak_MiB": 626.8,
+      "questions_sha256": "9c3f10b965d3255eb7faf8208495436024a2a4aa1bfa3b006fe50dae7a0f3717",
+      "report": {
+        "bm25": {
+          "first_ms": 4.5899,
+          "median": 1.141,
+          "p95": 1.264,
+          "quality": {
+            "Recall@5": 1.0,
+            "Hit@1": 1.0,
+            "Hit@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0
+          },
+          "stages": {
+            "metadata": 0.167,
+            "chunk_queries": 10.0,
+            "load": 0.706,
+            "statistics": 0.053,
+            "planning": 0.091,
+            "bm25": 0.13,
+            "embedding": 0.0,
+            "vector": 0.0,
+            "fusion": 0.007,
+            "reranking": 0.0,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            1.149,
+            1.134,
+            1.12
+          ]
+        },
+        "vector": {
+          "first_ms": 18.5009,
+          "median": 9.906,
+          "p95": 10.66,
+          "quality": {
+            "Recall@5": 1.0,
+            "Hit@1": 1.0,
+            "Hit@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0
+          },
+          "stages": {
+            "metadata": 0.394,
+            "chunk_queries": 10.0,
+            "load": 0.807,
+            "planning": 0.119,
+            "bm25": 0.0,
+            "embedding": 7.257,
+            "vector": 1.158,
+            "fusion": 0.026,
+            "reranking": 0.0,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            9.991,
+            9.857,
+            9.89
+          ]
+        },
+        "hybrid": {
+          "first_ms": 10.3112,
+          "median": 10.125,
+          "p95": 18.373,
+          "quality": {
+            "Recall@5": 1.0,
+            "Hit@1": 1.0,
+            "Hit@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0
+          },
+          "stages": {
+            "metadata": 0.388,
+            "chunk_queries": 10.0,
+            "load": 0.805,
+            "statistics": 0.072,
+            "planning": 0.116,
+            "bm25": 0.199,
+            "embedding": 7.232,
+            "vector": 1.196,
+            "fusion": 0.021,
+            "reranking": 0.0,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            10.15,
+            9.903,
+            10.125
+          ]
+        },
+        "rerank": {
+          "first_ms": 86.0128,
+          "median": 51.312,
+          "p95": 58.949,
+          "quality": {
+            "Recall@5": 1.0,
+            "Hit@1": 1.0,
+            "Hit@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0
+          },
+          "stages": {
+            "metadata": 0.43,
+            "chunk_queries": 10.0,
+            "load": 0.843,
+            "statistics": 0.074,
+            "planning": 0.128,
+            "bm25": 0.204,
+            "embedding": 7.53,
+            "vector": 1.189,
+            "fusion": 0.022,
+            "reranking": 40.165,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            51.891,
+            49.884,
+            50.792
+          ]
+        }
+      },
+      "corpus_sha256": "7b87ffb0a244a0c8b91e59dcdbff439e2a001ed4bb1d1c9d68955db523074e35"
+    },
+    "optimized": {
+      "size": "10",
+      "runs": 3,
+      "peak_MiB": 628.5,
+      "questions_sha256": "9c3f10b965d3255eb7faf8208495436024a2a4aa1bfa3b006fe50dae7a0f3717",
+      "report": {
+        "bm25": {
+          "first_ms": 2.3039,
+          "median": 0.374,
+          "p95": 0.523,
+          "quality": {
+            "Recall@5": 1.0,
+            "Hit@1": 1.0,
+            "Hit@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0
+          },
+          "stages": {
+            "metadata": 0.108,
+            "chunk_queries": 1.0,
+            "load": 0.13,
+            "statistics": 0.0,
+            "planning": 0.034,
+            "bm25": 0.074,
+            "embedding": 0.0,
+            "vector": 0.0,
+            "fusion": 0.005,
+            "reranking": 0.0,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            0.403,
+            0.363,
+            0.374
+          ]
+        },
+        "vector": {
+          "first_ms": 17.0118,
+          "median": 8.944,
+          "p95": 9.472,
+          "quality": {
+            "Recall@5": 1.0,
+            "Hit@1": 1.0,
+            "Hit@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0
+          },
+          "stages": {
+            "metadata": 0.311,
+            "chunk_queries": 1.0,
+            "load": 0.211,
+            "planning": 0.055,
+            "bm25": 0.0,
+            "embedding": 7.04,
+            "vector": 1.24,
+            "fusion": 0.028,
+            "reranking": 0.0,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            8.552,
+            9.034,
+            9.0
+          ]
+        },
+        "hybrid": {
+          "first_ms": 9.366,
+          "median": 9.146,
+          "p95": 17.837,
+          "quality": {
+            "Recall@5": 1.0,
+            "Hit@1": 1.0,
+            "Hit@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0
+          },
+          "stages": {
+            "metadata": 0.307,
+            "chunk_queries": 1.0,
+            "load": 0.212,
+            "planning": 0.055,
+            "bm25": 0.132,
+            "embedding": 7.131,
+            "vector": 1.2,
+            "fusion": 0.024,
+            "reranking": 0.0,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            9.031,
+            9.22,
+            9.218
+          ]
+        },
+        "rerank": {
+          "first_ms": 85.0239,
+          "median": 53.868,
+          "p95": 59.291,
+          "quality": {
+            "Recall@5": 1.0,
+            "Hit@1": 1.0,
+            "Hit@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0
+          },
+          "stages": {
+            "metadata": 0.356,
+            "chunk_queries": 1.0,
+            "load": 0.221,
+            "planning": 0.059,
+            "bm25": 0.134,
+            "embedding": 7.441,
+            "vector": 1.219,
+            "fusion": 0.026,
+            "reranking": 43.677,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            52.907,
+            55.568,
+            53.868
+          ]
+        }
+      },
+      "corpus_sha256": "7b87ffb0a244a0c8b91e59dcdbff439e2a001ed4bb1d1c9d68955db523074e35"
+    }
+  },
+  "100": {
+    "baseline": {
+      "size": "100",
+      "runs": 3,
+      "peak_MiB": 644.2,
+      "questions_sha256": "9c3f10b965d3255eb7faf8208495436024a2a4aa1bfa3b006fe50dae7a0f3717",
+      "report": {
+        "bm25": {
+          "first_ms": 14.3603,
+          "median": 8.349,
+          "p95": 9.039,
+          "quality": {
+            "Recall@5": 0.9,
+            "Hit@1": 0.9,
+            "Hit@5": 0.9,
+            "MRR": 0.912143,
+            "NDCG@5": 0.9
+          },
+          "stages": {
+            "metadata": 0.457,
+            "chunk_queries": 100.0,
+            "load": 6.689,
+            "statistics": 0.32,
+            "planning": 0.536,
+            "bm25": 0.526,
+            "embedding": 0.0,
+            "vector": 0.0,
+            "fusion": 0.019,
+            "reranking": 0.0,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            8.427,
+            8.328,
+            8.348
+          ]
+        },
+        "vector": {
+          "first_ms": 26.4876,
+          "median": 16.846,
+          "p95": 17.708,
+          "quality": {
+            "Recall@5": 1.0,
+            "Hit@1": 0.9,
+            "Hit@5": 1.0,
+            "MRR": 0.95,
+            "NDCG@5": 0.963093
+          },
+          "stages": {
+            "metadata": 0.679,
+            "chunk_queries": 100.0,
+            "load": 6.821,
+            "planning": 0.555,
+            "bm25": 0.0,
+            "embedding": 7.243,
+            "vector": 1.332,
+            "fusion": 0.043,
+            "reranking": 0.0,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            16.748,
+            16.854,
+            16.894
+          ]
+        },
+        "hybrid": {
+          "first_ms": 17.5561,
+          "median": 17.739,
+          "p95": 27.019,
+          "quality": {
+            "Recall@5": 1.0,
+            "Hit@1": 0.95,
+            "Hit@5": 1.0,
+            "MRR": 0.966667,
+            "NDCG@5": 0.975
+          },
+          "stages": {
+            "metadata": 0.669,
+            "chunk_queries": 100.0,
+            "load": 6.809,
+            "statistics": 0.343,
+            "planning": 0.554,
+            "bm25": 0.674,
+            "embedding": 7.331,
+            "vector": 1.345,
+            "fusion": 0.049,
+            "reranking": 0.0,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            17.488,
+            18.38,
+            17.969
+          ]
+        },
+        "rerank": {
+          "first_ms": 113.0867,
+          "median": 80.503,
+          "p95": 89.782,
+          "quality": {
+            "Recall@5": 1.0,
+            "Hit@1": 0.85,
+            "Hit@5": 1.0,
+            "MRR": 0.886667,
+            "NDCG@5": 0.913685
+          },
+          "stages": {
+            "metadata": 0.753,
+            "chunk_queries": 100.0,
+            "load": 7.08,
+            "statistics": 0.351,
+            "planning": 0.571,
+            "bm25": 0.701,
+            "embedding": 7.732,
+            "vector": 1.304,
+            "fusion": 0.048,
+            "reranking": 60.688,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            81.017,
+            79.883,
+            80.224
+          ]
+        }
+      },
+      "corpus_sha256": "ae7f6581271087bdd049563c0b09caa8e24f0ae3f6ae841e93507aaf9c520a3a"
+    },
+    "optimized": {
+      "size": "100",
+      "runs": 3,
+      "peak_MiB": 643.7,
+      "questions_sha256": "9c3f10b965d3255eb7faf8208495436024a2a4aa1bfa3b006fe50dae7a0f3717",
+      "report": {
+        "bm25": {
+          "first_ms": 3.4342,
+          "median": 1.142,
+          "p95": 1.953,
+          "quality": {
+            "Recall@5": 1.0,
+            "Hit@1": 1.0,
+            "Hit@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0
+          },
+          "stages": {
+            "metadata": 0.391,
+            "chunk_queries": 1.0,
+            "load": 0.5,
+            "statistics": 0.0,
+            "planning": 0.047,
+            "bm25": 0.161,
+            "embedding": 0.0,
+            "vector": 0.0,
+            "fusion": 0.02,
+            "reranking": 0.0,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            1.141,
+            1.151,
+            1.134
+          ]
+        },
+        "vector": {
+          "first_ms": 20.5597,
+          "median": 10.06,
+          "p95": 11.372,
+          "quality": {
+            "Recall@5": 1.0,
+            "Hit@1": 0.9,
+            "Hit@5": 1.0,
+            "MRR": 0.95,
+            "NDCG@5": 0.963093
+          },
+          "stages": {
+            "metadata": 0.621,
+            "chunk_queries": 1.0,
+            "load": 0.612,
+            "planning": 0.066,
+            "bm25": 0.0,
+            "embedding": 7.201,
+            "vector": 1.264,
+            "fusion": 0.048,
+            "reranking": 0.0,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            9.808,
+            10.105,
+            10.16
+          ]
+        },
+        "hybrid": {
+          "first_ms": 10.7085,
+          "median": 10.325,
+          "p95": 19.737,
+          "quality": {
+            "Recall@5": 1.0,
+            "Hit@1": 1.0,
+            "Hit@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0
+          },
+          "stages": {
+            "metadata": 0.63,
+            "chunk_queries": 1.0,
+            "load": 0.621,
+            "planning": 0.067,
+            "bm25": 0.289,
+            "embedding": 7.224,
+            "vector": 1.212,
+            "fusion": 0.054,
+            "reranking": 0.0,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            10.27,
+            10.31,
+            10.42
+          ]
+        },
+        "rerank": {
+          "first_ms": 106.6711,
+          "median": 76.698,
+          "p95": 83.431,
+          "quality": {
+            "Recall@5": 1.0,
+            "Hit@1": 1.0,
+            "Hit@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0
+          },
+          "stages": {
+            "metadata": 0.687,
+            "chunk_queries": 1.0,
+            "load": 0.641,
+            "planning": 0.069,
+            "bm25": 0.292,
+            "embedding": 7.444,
+            "vector": 1.289,
+            "fusion": 0.053,
+            "reranking": 64.709,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            77.284,
+            75.452,
+            77.127
+          ]
+        }
+      },
+      "corpus_sha256": "ae7f6581271087bdd049563c0b09caa8e24f0ae3f6ae841e93507aaf9c520a3a"
+    }
+  },
+  "500": {
+    "baseline": {
+      "size": "500",
+      "runs": 3,
+      "peak_MiB": 653.8,
+      "questions_sha256": "9c3f10b965d3255eb7faf8208495436024a2a4aa1bfa3b006fe50dae7a0f3717",
+      "report": {
+        "bm25": {
+          "first_ms": 43.3098,
+          "median": 39.23,
+          "p95": 42.846,
+          "quality": {
+            "Recall@5": 0.95,
+            "Hit@1": 0.95,
+            "Hit@5": 0.95,
+            "MRR": 0.95,
+            "NDCG@5": 0.95
+          },
+          "stages": {
+            "metadata": 1.777,
+            "chunk_queries": 500.0,
+            "load": 32.095,
+            "statistics": 1.479,
+            "planning": 2.515,
+            "bm25": 2.529,
+            "embedding": 0.0,
+            "vector": 0.0,
+            "fusion": 0.026,
+            "reranking": 0.0,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            39.09,
+            38.959,
+            39.381
+          ]
+        },
+        "vector": {
+          "first_ms": 74.4043,
+          "median": 46.352,
+          "p95": 49.681,
+          "quality": {
+            "Recall@5": 1.0,
+            "Hit@1": 0.85,
+            "Hit@5": 1.0,
+            "MRR": 0.891667,
+            "NDCG@5": 0.918068
+          },
+          "stages": {
+            "metadata": 1.982,
+            "chunk_queries": 500.0,
+            "load": 32.146,
+            "planning": 2.51,
+            "bm25": 0.0,
+            "embedding": 7.458,
+            "vector": 1.53,
+            "fusion": 0.048,
+            "reranking": 0.0,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            46.548,
+            46.318,
+            46.008
+          ]
+        },
+        "hybrid": {
+          "first_ms": 49.5601,
+          "median": 49.253,
+          "p95": 63.086,
+          "quality": {
+            "Recall@5": 0.95,
+            "Hit@1": 0.95,
+            "Hit@5": 0.95,
+            "MRR": 0.95625,
+            "NDCG@5": 0.95
+          },
+          "stages": {
+            "metadata": 1.964,
+            "chunk_queries": 500.0,
+            "load": 31.873,
+            "statistics": 1.495,
+            "planning": 2.495,
+            "bm25": 2.845,
+            "embedding": 7.534,
+            "vector": 1.647,
+            "fusion": 0.049,
+            "reranking": 0.0,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            49.447,
+            49.725,
+            48.761
+          ]
+        },
+        "rerank": {
+          "first_ms": 136.6595,
+          "median": 117.009,
+          "p95": 126.56,
+          "quality": {
+            "Recall@5": 0.85,
+            "Hit@1": 0.85,
+            "Hit@5": 0.85,
+            "MRR": 0.868393,
+            "NDCG@5": 0.85
+          },
+          "stages": {
+            "metadata": 2.071,
+            "chunk_queries": 500.0,
+            "load": 32.674,
+            "statistics": 1.512,
+            "planning": 2.526,
+            "bm25": 2.927,
+            "embedding": 7.763,
+            "vector": 1.657,
+            "fusion": 0.049,
+            "reranking": 65.773,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            117.133,
+            117.422,
+            116.21
+          ]
+        }
+      },
+      "corpus_sha256": "857b1e410c6b141d9c6aaa041e76b215c9f26680b3a47c4b94194c7cd5d26927"
+    },
+    "optimized": {
+      "size": "500",
+      "runs": 3,
+      "peak_MiB": 652.3,
+      "questions_sha256": "9c3f10b965d3255eb7faf8208495436024a2a4aa1bfa3b006fe50dae7a0f3717",
+      "report": {
+        "bm25": {
+          "first_ms": 9.359,
+          "median": 4.457,
+          "p95": 8.686,
+          "quality": {
+            "Recall@5": 1.0,
+            "Hit@1": 1.0,
+            "Hit@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0
+          },
+          "stages": {
+            "metadata": 1.596,
+            "chunk_queries": 1.0,
+            "load": 2.147,
+            "statistics": 0.0,
+            "planning": 0.099,
+            "bm25": 0.539,
+            "embedding": 0.0,
+            "vector": 0.0,
+            "fusion": 0.022,
+            "reranking": 0.0,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            4.457,
+            4.492,
+            4.448
+          ]
+        },
+        "vector": {
+          "first_ms": 41.3115,
+          "median": 13.901,
+          "p95": 18.678,
+          "quality": {
+            "Recall@5": 1.0,
+            "Hit@1": 0.85,
+            "Hit@5": 1.0,
+            "MRR": 0.891667,
+            "NDCG@5": 0.918068
+          },
+          "stages": {
+            "metadata": 1.969,
+            "chunk_queries": 1.0,
+            "load": 2.46,
+            "planning": 0.121,
+            "bm25": 0.0,
+            "embedding": 7.485,
+            "vector": 1.454,
+            "fusion": 0.051,
+            "reranking": 0.0,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            13.808,
+            14.149,
+            13.818
+          ]
+        },
+        "hybrid": {
+          "first_ms": 15.5831,
+          "median": 14.864,
+          "p95": 27.904,
+          "quality": {
+            "Recall@5": 1.0,
+            "Hit@1": 1.0,
+            "Hit@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0
+          },
+          "stages": {
+            "metadata": 1.987,
+            "chunk_queries": 1.0,
+            "load": 2.444,
+            "planning": 0.119,
+            "bm25": 0.94,
+            "embedding": 7.461,
+            "vector": 1.426,
+            "fusion": 0.057,
+            "reranking": 0.0,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            15.075,
+            14.631,
+            14.909
+          ]
+        },
+        "rerank": {
+          "first_ms": 99.3545,
+          "median": 81.099,
+          "p95": 88.942,
+          "quality": {
+            "Recall@5": 1.0,
+            "Hit@1": 1.0,
+            "Hit@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0
+          },
+          "stages": {
+            "metadata": 2.066,
+            "chunk_queries": 1.0,
+            "load": 2.564,
+            "planning": 0.124,
+            "bm25": 0.939,
+            "embedding": 7.61,
+            "vector": 1.626,
+            "fusion": 0.058,
+            "reranking": 63.875,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            82.283,
+            79.13,
+            78.86
+          ]
+        }
+      },
+      "corpus_sha256": "857b1e410c6b141d9c6aaa041e76b215c9f26680b3a47c4b94194c7cd5d26927"
+    }
+  },
+  "1000": {
+    "baseline": {
+      "size": "1000",
+      "runs": 3,
+      "peak_MiB": 656.6,
+      "questions_sha256": "9c3f10b965d3255eb7faf8208495436024a2a4aa1bfa3b006fe50dae7a0f3717",
+      "report": {
+        "bm25": {
+          "first_ms": 85.75,
+          "median": 78.861,
+          "p95": 84.184,
+          "quality": {
+            "Recall@5": 0.95,
+            "Hit@1": 0.95,
+            "Hit@5": 0.95,
+            "MRR": 0.95,
+            "NDCG@5": 0.95
+          },
+          "stages": {
+            "metadata": 3.423,
+            "chunk_queries": 1000.0,
+            "load": 64.815,
+            "statistics": 2.858,
+            "planning": 5.277,
+            "bm25": 4.611,
+            "embedding": 0.0,
+            "vector": 0.0,
+            "fusion": 0.027,
+            "reranking": 0.0,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            79.247,
+            78.321,
+            79.42
+          ]
+        },
+        "vector": {
+          "first_ms": 92.9055,
+          "median": 84.363,
+          "p95": 89.825,
+          "quality": {
+            "Recall@5": 0.85,
+            "Hit@1": 0.85,
+            "Hit@5": 0.85,
+            "MRR": 0.871726,
+            "NDCG@5": 0.85
+          },
+          "stages": {
+            "metadata": 3.646,
+            "chunk_queries": 1000.0,
+            "load": 65.205,
+            "planning": 5.293,
+            "bm25": 0.0,
+            "embedding": 7.454,
+            "vector": 1.834,
+            "fusion": 0.049,
+            "reranking": 0.0,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            85.147,
+            84.075,
+            84.601
+          ]
+        },
+        "hybrid": {
+          "first_ms": 89.0588,
+          "median": 90.285,
+          "p95": 112.418,
+          "quality": {
+            "Recall@5": 0.95,
+            "Hit@1": 0.9,
+            "Hit@5": 0.95,
+            "MRR": 0.929167,
+            "NDCG@5": 0.931546
+          },
+          "stages": {
+            "metadata": 3.594,
+            "chunk_queries": 1000.0,
+            "load": 65.428,
+            "statistics": 2.932,
+            "planning": 5.287,
+            "bm25": 5.331,
+            "embedding": 7.568,
+            "vector": 1.869,
+            "fusion": 0.055,
+            "reranking": 0.0,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            90.34,
+            90.786,
+            89.866
+          ]
+        },
+        "rerank": {
+          "first_ms": 175.366,
+          "median": 157.053,
+          "p95": 172.166,
+          "quality": {
+            "Recall@5": 0.85,
+            "Hit@1": 0.85,
+            "Hit@5": 0.85,
+            "MRR": 0.868056,
+            "NDCG@5": 0.85
+          },
+          "stages": {
+            "metadata": 3.754,
+            "chunk_queries": 1000.0,
+            "load": 65.648,
+            "statistics": 3.035,
+            "planning": 5.373,
+            "bm25": 5.491,
+            "embedding": 7.618,
+            "vector": 1.984,
+            "fusion": 0.057,
+            "reranking": 65.191,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            157.321,
+            156.595,
+            157.74
+          ]
+        }
+      },
+      "corpus_sha256": "d461156dd74710dcf36d3cb6084a692844d162c7ed9a88096224966ecef993b7"
+    },
+    "optimized": {
+      "size": "1000",
+      "runs": 3,
+      "peak_MiB": 653.6,
+      "questions_sha256": "9c3f10b965d3255eb7faf8208495436024a2a4aa1bfa3b006fe50dae7a0f3717",
+      "report": {
+        "bm25": {
+          "first_ms": 17.9522,
+          "median": 8.841,
+          "p95": 16.94,
+          "quality": {
+            "Recall@5": 1.0,
+            "Hit@1": 1.0,
+            "Hit@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0
+          },
+          "stages": {
+            "metadata": 3.09,
+            "chunk_queries": 1.0,
+            "load": 4.19,
+            "statistics": 0.0,
+            "planning": 0.225,
+            "bm25": 1.091,
+            "embedding": 0.0,
+            "vector": 0.0,
+            "fusion": 0.023,
+            "reranking": 0.0,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            8.957,
+            8.855,
+            8.707
+          ]
+        },
+        "vector": {
+          "first_ms": 26.7157,
+          "median": 18.856,
+          "p95": 27.149,
+          "quality": {
+            "Recall@5": 0.85,
+            "Hit@1": 0.85,
+            "Hit@5": 0.85,
+            "MRR": 0.871726,
+            "NDCG@5": 0.85
+          },
+          "stages": {
+            "metadata": 3.662,
+            "chunk_queries": 1.0,
+            "load": 4.956,
+            "planning": 0.278,
+            "bm25": 0.0,
+            "embedding": 7.529,
+            "vector": 1.845,
+            "fusion": 0.055,
+            "reranking": 0.0,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            19.224,
+            18.77,
+            18.826
+          ]
+        },
+        "hybrid": {
+          "first_ms": 19.84,
+          "median": 20.389,
+          "p95": 38.933,
+          "quality": {
+            "Recall@5": 1.0,
+            "Hit@1": 0.95,
+            "Hit@5": 1.0,
+            "MRR": 0.975,
+            "NDCG@5": 0.981546
+          },
+          "stages": {
+            "metadata": 3.575,
+            "chunk_queries": 1.0,
+            "load": 4.651,
+            "planning": 0.251,
+            "bm25": 1.68,
+            "embedding": 7.598,
+            "vector": 1.891,
+            "fusion": 0.066,
+            "reranking": 0.0,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            20.044,
+            20.389,
+            20.932
+          ]
+        },
+        "rerank": {
+          "first_ms": 106.9037,
+          "median": 80.609,
+          "p95": 94.627,
+          "quality": {
+            "Recall@5": 1.0,
+            "Hit@1": 1.0,
+            "Hit@5": 1.0,
+            "MRR": 1.0,
+            "NDCG@5": 1.0
+          },
+          "stages": {
+            "metadata": 3.827,
+            "chunk_queries": 1.0,
+            "load": 5.113,
+            "planning": 0.27,
+            "bm25": 1.681,
+            "embedding": 7.67,
+            "vector": 1.842,
+            "fusion": 0.068,
+            "reranking": 57.169,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            80.309,
+            80.609,
+            79.996
+          ]
+        }
+      },
+      "corpus_sha256": "d461156dd74710dcf36d3cb6084a692844d162c7ed9a88096224966ecef993b7"
+    }
+  },
+  "independent": {
+    "baseline": {
+      "size": "independent",
+      "runs": 3,
+      "peak_MiB": 671.1,
+      "questions_sha256": "61efadf7ed19ee310b5c48d7fe989ad60dafc439434f7cbba6e20031c5bb0ed4",
+      "report": {
+        "bm25": {
+          "first_ms": 89.5243,
+          "median": 75.46,
+          "p95": 78.078,
+          "quality": {
+            "Recall@5": 0.96,
+            "Hit@1": 0.92,
+            "Hit@5": 0.96,
+            "MRR": 0.936667,
+            "NDCG@5": 0.9375
+          },
+          "stages": {
+            "metadata": 3.37,
+            "chunk_queries": 1000.0,
+            "load": 63.972,
+            "statistics": 1.782,
+            "planning": 4.117,
+            "bm25": 3.401,
+            "embedding": 0.0,
+            "vector": 0.0,
+            "fusion": 0.027,
+            "reranking": 0.0,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            75.486,
+            75.211,
+            75.516
+          ]
+        },
+        "vector": {
+          "first_ms": 89.1168,
+          "median": 83.918,
+          "p95": 87.065,
+          "quality": {
+            "Recall@5": 0.88,
+            "Hit@1": 0.92,
+            "Hit@5": 0.92,
+            "MRR": 0.922538,
+            "NDCG@5": 0.9
+          },
+          "stages": {
+            "metadata": 3.687,
+            "chunk_queries": 1000.0,
+            "load": 65.358,
+            "planning": 4.221,
+            "bm25": 0.0,
+            "embedding": 7.719,
+            "vector": 1.78,
+            "fusion": 0.05,
+            "reranking": 0.0,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            83.833,
+            83.637,
+            84.347
+          ]
+        },
+        "hybrid": {
+          "first_ms": 86.9284,
+          "median": 87.125,
+          "p95": 99.26,
+          "quality": {
+            "Recall@5": 0.92,
+            "Hit@1": 0.9,
+            "Hit@5": 0.94,
+            "MRR": 0.923452,
+            "NDCG@5": 0.903273
+          },
+          "stages": {
+            "metadata": 3.584,
+            "chunk_queries": 1000.0,
+            "load": 64.671,
+            "statistics": 1.843,
+            "planning": 4.217,
+            "bm25": 3.865,
+            "embedding": 7.716,
+            "vector": 1.804,
+            "fusion": 0.059,
+            "reranking": 0.0,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            87.744,
+            86.892,
+            86.753
+          ]
+        },
+        "rerank": {
+          "first_ms": 158.9666,
+          "median": 134.88,
+          "p95": 152.698,
+          "quality": {
+            "Recall@5": 0.99,
+            "Hit@1": 0.98,
+            "Hit@5": 1.0,
+            "MRR": 0.99,
+            "NDCG@5": 0.990773
+          },
+          "stages": {
+            "metadata": 3.812,
+            "chunk_queries": 1000.0,
+            "load": 66.267,
+            "statistics": 1.845,
+            "planning": 4.249,
+            "bm25": 3.943,
+            "embedding": 7.851,
+            "vector": 1.985,
+            "fusion": 0.059,
+            "reranking": 44.561,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            134.901,
+            135.821,
+            134.321
+          ]
+        }
+      },
+      "corpus_sha256": "f421d68073716b216578c5e400ee55d9274734ffd64e89286883794ed258fe28"
+    },
+    "optimized": {
+      "size": "independent",
+      "runs": 3,
+      "peak_MiB": 668.4,
+      "questions_sha256": "61efadf7ed19ee310b5c48d7fe989ad60dafc439434f7cbba6e20031c5bb0ed4",
+      "report": {
+        "bm25": {
+          "first_ms": 15.0108,
+          "median": 9.108,
+          "p95": 12.71,
+          "quality": {
+            "Recall@5": 0.96,
+            "Hit@1": 0.92,
+            "Hit@5": 0.96,
+            "MRR": 0.94,
+            "NDCG@5": 0.940773
+          },
+          "stages": {
+            "metadata": 3.205,
+            "chunk_queries": 1.0,
+            "load": 4.347,
+            "statistics": 0.0,
+            "planning": 0.236,
+            "bm25": 1.148,
+            "embedding": 0.0,
+            "vector": 0.0,
+            "fusion": 0.024,
+            "reranking": 0.0,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            9.294,
+            8.97,
+            9.332
+          ]
+        },
+        "vector": {
+          "first_ms": 32.4869,
+          "median": 19.213,
+          "p95": 23.292,
+          "quality": {
+            "Recall@5": 0.88,
+            "Hit@1": 0.92,
+            "Hit@5": 0.92,
+            "MRR": 0.922538,
+            "NDCG@5": 0.9
+          },
+          "stages": {
+            "metadata": 3.722,
+            "chunk_queries": 1.0,
+            "load": 4.836,
+            "planning": 0.255,
+            "bm25": 0.0,
+            "embedding": 7.907,
+            "vector": 1.748,
+            "fusion": 0.052,
+            "reranking": 0.0,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            20.304,
+            19.877,
+            18.849
+          ]
+        },
+        "hybrid": {
+          "first_ms": 20.8602,
+          "median": 20.204,
+          "p95": 24.52,
+          "quality": {
+            "Recall@5": 0.92,
+            "Hit@1": 0.9,
+            "Hit@5": 0.94,
+            "MRR": 0.918452,
+            "NDCG@5": 0.898267
+          },
+          "stages": {
+            "metadata": 3.665,
+            "chunk_queries": 1.0,
+            "load": 4.666,
+            "planning": 0.246,
+            "bm25": 1.53,
+            "embedding": 7.642,
+            "vector": 1.836,
+            "fusion": 0.066,
+            "reranking": 0.0,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            20.469,
+            20.098,
+            20.17
+          ]
+        },
+        "rerank": {
+          "first_ms": 96.5356,
+          "median": 65.987,
+          "p95": 83.315,
+          "quality": {
+            "Recall@5": 0.99,
+            "Hit@1": 0.98,
+            "Hit@5": 1.0,
+            "MRR": 0.99,
+            "NDCG@5": 0.990773
+          },
+          "stages": {
+            "metadata": 3.797,
+            "chunk_queries": 1.0,
+            "load": 4.97,
+            "planning": 0.257,
+            "bm25": 1.531,
+            "embedding": 7.933,
+            "vector": 1.893,
+            "fusion": 0.069,
+            "reranking": 42.851,
+            "expansion": 0.0
+          },
+          "warm_run_medians_ms": [
+            65.377,
+            66.16,
+            66.075
+          ]
+        }
+      },
+      "corpus_sha256": "f421d68073716b216578c5e400ee55d9274734ffd64e89286883794ed258fe28"
+    }
+  }
+}
